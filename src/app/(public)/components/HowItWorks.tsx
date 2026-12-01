@@ -1,15 +1,15 @@
 'use client';
 import type { CSSProperties } from 'react';
 import { useTranslations } from 'next-intl';
-import { Check, Plug, Sparkles } from 'lucide-react';
-import { SiFacebook, SiInstagram, SiWhatsapp } from 'react-icons/si';
+import { Check, Plug } from 'lucide-react';
+import { SiFacebook, SiGoogle, SiInstagram, SiWhatsapp } from 'react-icons/si';
 import SpiderMascot from '@/components/brand/SpiderMascot';
 import { useInView } from './useInView';
 import classes from './HowItWorks.module.css';
 
 /**
  * Three steps on one thread. When the section scrolls in, the thread draws across and each
- * step plays its small scene once: connect → read → you decide. Reduced motion: still scenes.
+ * step plays its small scene once: we connect → we run → you see your page. Reduced motion: still scenes.
  */
 export default function HowItWorks() {
   const t = useTranslations('public.how');
@@ -44,11 +44,12 @@ export default function HowItWorks() {
       <li style={step(2)}>
         <span className={classes.knot} aria-hidden>3</span>
         <div className={classes.scene} aria-hidden="true">
-          <span className={classes.chips}>
-            <span className={classes.chipHold}>{t('chipHold')}</span>
-            <span className={classes.chipLook}>{t('chipLook')}</span>
-            <span className={classes.chipDraft}><Sparkles size={12} /> {t('chipDraft')}</span>
+          <span className={classes.phone}>
+            <strong>{t('chipHold')}</strong>
+            <span className={classes.fresh}>{t('chipLook')}</span>
+            <span className={classes.bar} /><span className={classes.bar} />
           </span>
+          <span className={classes.gKey}><SiGoogle /></span>
         </div>
         <h3>{t('decideTitle')}</h3>
         <p>{t('decideBody')}</p>

@@ -1,12 +1,18 @@
 /* DeepVisor public landing. Inherits DesignSurface tokens (--ui-*), so light/dark follow the app. */
 .landing { --ease-out: cubic-bezier(.23, 1, .32, 1); --ease-in-out: cubic-bezier(.77, 0, .175, 1); max-width: 1208px; margin: 0 auto; padding: 0 28px; }
 
-/* ---- Hero ------------------------------------------------------------------------- */
-.hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 64px; align-items: center; padding: 72px 0 56px; }
-.heroCopy h1 { font: 600 clamp(40px, 4.2vw, 60px)/1.06 var(--font-display), sans-serif; letter-spacing: -.04em; margin: 0 0 24px; text-wrap: balance; }
-.heroCopy h1 span { color: var(--ui-accent); }
-.lede { font-size: 18px; color: var(--ui-muted); max-width: 52ch; line-height: 1.7; margin: 0; }
-.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+/* ---- Hero: navy band, the spider web beside the promise, ad accounts gliding below ---- */
+.heroBand { --ease-out: cubic-bezier(.23, 1, .32, 1); background: radial-gradient(1100px 620px at 78% 40%, #0d4c96 0%, transparent 62%), linear-gradient(160deg, #07182d, #0a3c78); color: #edf4ff; overflow: hidden; }
+.hero { max-width: 1208px; margin: 0 auto; padding: 64px 28px 56px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center; }
+.heroCopy h1 { font: 600 clamp(40px, 4.4vw, 62px)/1.05 var(--font-display), sans-serif; letter-spacing: -.04em; margin: 0 0 24px; text-wrap: balance; color: #fff; }
+.heroCopy h1 span { color: #9cc4ff; }
+.lede { font-size: 18px; color: #c6d7ee; max-width: 52ch; line-height: 1.7; margin: 0; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 32px; }
+.ghost { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: var(--dv-radius-md); background: #0d2e58; color: #fff; font-size: 14px; font-weight: 700; text-decoration: none;
+  box-shadow: 0 3px 0 #021022, inset 0 1px 0 #ffffff1f; transition: background-color 150ms ease, transform 160ms var(--ease-out), box-shadow 160ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .ghost:hover { background: #12396b; } }
+.ghost:active { transform: translateY(2px); box-shadow: 0 1px 0 #021022, inset 0 1px 0 #ffffff1f; }
+.heroBand :focus-visible { outline: 3px solid #bdceff; outline-offset: 3px; }
 
 /* ---- Sections --------------------------------------------------------------------- */
 .section { padding: 96px 0 0; }
@@ -33,7 +39,7 @@
 .ribbon { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 14px 18px; border: 1px solid var(--ui-line); border-radius: 999px;
   background: var(--ui-panel); color: var(--ui-text); text-decoration: none; box-shadow: var(--ui-shadow-raised);
   transition: border-color 200ms ease, transform 200ms var(--ease-out); }
-.ribbonChip { padding: 4px 10px; border-radius: 999px; background: #e1ecff; color: #0a3c78; font-size: 12px; font-weight: 750; text-transform: uppercase; letter-spacing: .03em; }
+.ribbonChip { padding: 3px 10px; border-radius: 8px; background: #e1ecff; color: #0a3c78; font-size: 13px; font-weight: 750; }
 .ribbonText { flex: 1; min-width: 200px; font-weight: 600; }
 .ribbonLink { display: inline-flex; align-items: center; gap: 6px; color: var(--ui-accent); font-weight: 750; }
 .ribbonLink svg { transition: transform 200ms var(--ease-out); }
@@ -41,26 +47,11 @@
 .ribbon:focus-visible { outline: 3px solid var(--ui-accent); outline-offset: 3px; }
 
 /* Today: four real capabilities. */
-.today { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-.today li { padding: 22px; border: 1px solid var(--ui-line); border-radius: var(--ui-radius-lg); background: var(--ui-panel); box-shadow: var(--ui-shadow-raised); }
-.todayTop { display: flex; align-items: center; justify-content: space-between; }
-.todayIcon { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: #e1ecff; color: #0a3c78; }
-.todayChip { padding: 3px 9px; border-radius: 999px; background: var(--ui-positive-soft); color: var(--ui-positive); font-size: 12px; font-weight: 750; }
+.today { list-style: none; margin: 48px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.today li { padding: 22px; border: 1px solid var(--ui-line-strong); border-radius: var(--ui-radius-lg); background: var(--ui-panel); box-shadow: 0 4px 0 var(--ui-line-strong); }
+.todayIcon { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: #e1ecff; color: #0a3c78; box-shadow: inset 0 -2px 0 #c3d6f5; }
 .today h3 { margin: 18px 0 8px; font-size: 18px; font-weight: 700; letter-spacing: -.015em; }
 .today p { margin: 0; color: var(--ui-muted); font-size: 15px; line-height: 1.6; }
-
-/* The web band: where DeepVisor is going, full width and navy so it stands out. */
-.webBand { margin-top: 112px; background: radial-gradient(1200px 600px at 75% 50%, #0d4c96 0%, transparent 60%), linear-gradient(140deg, #061f3d, #0a3c78); color: #edf4ff; overflow: hidden; }
-.webInner { max-width: 1208px; margin: 0 auto; padding: 88px 28px; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 48px; align-items: center; }
-.webCopy h2 { font: 600 clamp(30px, 3.2vw, 44px)/1.12 var(--font-display), sans-serif; letter-spacing: -.035em; margin: 8px 0 16px; text-wrap: balance; color: #fff; }
-.webCopy > p:not(.eyebrow) { color: #c6d7ee; font-size: 17px; line-height: 1.7; margin: 0 0 24px; max-width: 52ch; }
-.eyebrow { margin: 0; font-size: 13px; font-weight: 750; letter-spacing: .06em; text-transform: uppercase; color: #9cc4ff; }
-.assistant { display: grid; gap: 8px; margin: 0 0 28px; max-width: 460px; }
-.assistant p { margin: 0; padding: 10px 14px; border-radius: 14px; font-size: 14px; line-height: 1.5; }
-.you { justify-self: end; background: #ffffff; color: #0f2a4d; border-bottom-right-radius: 4px; }
-.spiderSays { display: flex; align-items: flex-start; gap: 10px; background: #ffffff14; border: 1px solid #ffffff26; border-bottom-left-radius: 4px; }
-.spiderSays em { margin-left: auto; align-self: center; font-style: normal; font-size: 11px; font-weight: 750; letter-spacing: .03em; text-transform: uppercase; color: #9cc4ff; white-space: nowrap; }
-.webBand :focus-visible { outline: 3px solid #bdceff; outline-offset: 3px; }
 
 /* FAQ */
 .faq { border-top: 1px solid var(--ui-line); }
@@ -86,31 +77,28 @@
 @keyframes stepIn { from { opacity: 0; transform: translateY(4px); filter: blur(2px); } }
 @media (prefers-reduced-motion: reduce) {
   .heroCopy > *, .faq details[open] p { animation: fade 200ms ease both; }
-  .faq summary::after, .textLink svg, .ribbon, .ribbonLink svg { transition: none; }
+  .faq summary::after, .ribbon, .ribbonLink svg, .ghost { transition: none; }
 }
 @keyframes fade { from { opacity: 0; } }
 
 /* ---- Responsive ------------------------------------------------------------------- */
 @media (max-width: 1000px) {
   .hero { grid-template-columns: 1fr; gap: 40px; padding-top: 48px; }
+  .hero > figure { max-width: 480px; }
   .heroCopy { max-width: 640px; }
   .split { grid-template-columns: 1fr; gap: 32px; }
   .today { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .webInner { grid-template-columns: 1fr; }
 }
 @media (max-width: 767px) {
   .landing { padding: 0 16px; }
-  .hero { padding: 32px 0 40px; gap: 32px; }
+  .hero { padding: 32px 16px 40px; gap: 32px; }
   .heroCopy h1 { font-size: 44px; line-height: 1.06; }
   .lede { font-size: 16px; }
   .actions { flex-direction: column; }
-  .actions > a { width: 100%; }
+  .actions > a { width: 100%; justify-content: center; }
   .section { padding-top: 64px; }
   .ribbon { border-radius: 18px; }
   .today { grid-template-columns: 1fr; }
-  .webBand { margin-top: 80px; }
-  .webInner { grid-template-columns: 1fr; padding: 56px 16px; gap: 32px; }
-  .assistant { max-width: none; }
   .reading { grid-template-columns: 32px minmax(0, 1fr); gap: 12px; padding: 18px 16px; }
   .finalCta { margin-top: 80px; }
   .finalInner { grid-template-columns: 1fr; padding: 48px 16px; gap: 20px; }

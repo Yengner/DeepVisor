@@ -51,7 +51,7 @@ type ActiveBusinessContext = {
   organizationName: string;
   organizationType: OrganizationType;
   businessId: string;
-  role: 'owner' | 'admin' | 'member';
+  role: 'owner' | 'admin' | 'member' | 'viewer';
 };
 
 async function requireActiveBusinessContextOrFail(): Promise<ApiResponse<ActiveBusinessContext>> {
@@ -650,6 +650,9 @@ export async function updateOnboardingProgress(input: {
 
     const contextRes = await requireActiveBusinessContextOrFail();
     if (!contextRes.success) return contextRes;
+    if (!['owner', 'admin'].includes(contextRes.data.role)) {
+      return fail('Onboarding requires an owner or admin', ErrorCode.FORBIDDEN);
+    }
 
     if (!Number.isInteger(input.step) || input.step < 0 || input.step > 2 ||
       (input.completed !== undefined && typeof input.completed !== 'boolean') ||

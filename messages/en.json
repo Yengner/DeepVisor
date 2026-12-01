@@ -306,7 +306,7 @@
       "vision": "Vision",
       "faq": "FAQ",
       "login": "Log in",
-      "start": "Start free beta",
+      "start": "Talk to us",
       "openMenu": "Open menu",
       "closeMenu": "Close menu",
       "home": "DeepVisor home",
@@ -326,18 +326,18 @@
       "dataDeletion": "Data deletion"
     },
     "meta": {
-      "title": "DeepVisor: see which ads bring you customers",
-      "description": "DeepVisor reads your Facebook & Instagram ads and shows, in plain words, how many people messaged you, what each one cost, and how many became customers. In English or Spanish. Free during beta.",
+      "title": "DeepVisor: we run your ads, you watch them work",
+      "description": "We run your Facebook & Instagram ads for you. You get your own private DeepVisor page showing, in plain words, what your ads bring in. In English or Spanish.",
       "featuresTitle": "Features | DeepVisor",
       "featuresDescription": "What DeepVisor does for your Facebook & Instagram ads today.",
       "visionTitle": "Vision | DeepVisor",
       "visionDescription": "Where DeepVisor is going: one simple place to run advertising on every platform, yourself or with an AI assistant."
     },
     "hero": {
-      "title": "See which of your Facebook & Instagram ads <accent>bring you customers.</accent>",
-      "lede": "DeepVisor reads your ads and tells you, in plain words, how many people messaged you, what each one cost, and how many became customers. In English or Spanish. Free while in beta.",
-      "start": "Start free beta",
-      "vision": "See where we’re going"
+      "title": "We run your ads. <accent>You watch them work.</accent>",
+      "lede": "We handle your Facebook & Instagram ads, with Google, TikTok and more on the way. You get your own private DeepVisor page that shows, in plain words, what your ads bring in. Check it on your phone anytime, in English or Spanish.",
+      "talk": "Talk to us",
+      "how": "See how it works"
     },
     "ribbon": {
       "chip": "Coming",
@@ -356,30 +356,28 @@
       "draftBody": "Review it before it goes live."
     },
     "today": {
-      "title": "What you get today.",
-      "intro": "Connect your Facebook & Instagram ads and see what they really bring in.",
-      "chip": "Today",
+      "title": "Your page, on your phone.",
+      "intro": "Your own DeepVisor page with your business name on it. View only, in plain words, always up to date.",
       "conversationsTitle": "Conversations, not jargon",
-      "conversationsBody": "See how many people messaged you on WhatsApp, Messenger or Instagram from your ads, and what each one cost.",
+      "conversationsBody": "How many people messaged you on WhatsApp, Messenger or Instagram from your ads, and what each one cost.",
       "customersTitle": "How many became customers",
-      "customersBody": "Once a week, tell DeepVisor about how many turned into customers. It shows what each new customer cost you.",
-      "quickAdTitle": "Your next ad in a minute",
-      "quickAdBody": "Add a photo or video. DeepVisor drafts the ad from your best one, in English and Spanish. You review it before anything goes live.",
+      "customersBody": "What each new customer cost you, from the bookings we confirm with you each week.",
+      "adsTitle": "Every ad, with its real photo or video",
+      "adsBody": "See each ad that’s running, what it spent and what it brought in.",
       "languageTitle": "English or Spanish",
-      "languageBody": "Use DeepVisor in the language you’re most comfortable with. Everyone on your team picks their own."
+      "languageBody": "Read your page in the language you’re most comfortable with. Everyone picks their own."
     },
     "how": {
       "title": "How it works.",
       "connected": "Connected",
-      "connectTitle": "Connect your ads",
-      "connectBody": "Link your Facebook & Instagram ad account in a few clicks. DeepVisor can see your ads, never change them.",
-      "readTitle": "DeepVisor reads them",
-      "readBody": "Every ad, every message and every dollar, updated through the day.",
-      "decideTitle": "You decide",
-      "decideBody": "See what’s working, what needs a look, and a ready draft for your next ad. Nothing changes without you.",
-      "chipHold": "Hold",
-      "chipLook": "Worth a look",
-      "chipDraft": "Draft ready"
+      "connectTitle": "We connect your ad accounts",
+      "connectBody": "You give us access to your Facebook & Instagram ad account once. DeepVisor brings it into one place.",
+      "readTitle": "We run and watch your ads",
+      "readBody": "We launch, check and improve your ads, with DeepVisor reading every ad, message and dollar through the day.",
+      "decideTitle": "You see your progress",
+      "decideBody": "Open your private page anytime: what ran, what it cost and how many people reached out. Sign in with Google; nothing to learn.",
+      "chipHold": "Your page",
+      "chipLook": "Updated today"
     },
     "honest": {
       "title": "Honest answers.",
@@ -397,34 +395,30 @@
     "web": {
       "today": "Today",
       "coming": "Coming",
-      "caption": "DeepVisor at the center, with a thread to each ad platform. Facebook & Instagram (Meta) is connected today; Google Ads, YouTube, TikTok, ChatGPT, LinkedIn, Snapchat and Pinterest are coming.",
-      "eyebrow": "Where DeepVisor is going",
-      "title": "One center. A thread to every place you advertise.",
-      "body": "That’s why DeepVisor is a spider. Today it’s connected to Facebook & Instagram. Next it reaches Google, TikTok, ChatGPT and more, so all your ads run from one place, with an assistant that works for you.",
-      "cta": "Explore the vision",
-      "assistantYou": "I want more customers this month with $500.",
-      "assistantSpider": "Here’s a plan across Instagram and Google. I’ll only change what you approve."
+      "caption": "DeepVisor at the center, with a thread to each ad platform. Facebook & Instagram (Meta) is connected today; Google Ads, YouTube, TikTok, ChatGPT, LinkedIn, Snapchat and Pinterest are coming."
     },
     "faq": {
       "title": "Questions.",
-      "freeQ": "Is DeepVisor free?",
-      "freeA": "Yes, while it’s in beta.",
-      "changeQ": "Can DeepVisor change my ads?",
-      "changeA": "No. Today it only reads your account. Quick ad prepares drafts; you publish them yourself.",
+      "costQ": "How much does it cost?",
+      "costA": "One simple monthly price, agreed with you before we start.",
+      "seeQ": "Can I see everything you do?",
+      "seeA": "Yes. Your page shows every ad that’s running, what it cost and what it brought in. Look anytime; you can’t break anything.",
       "whoQ": "Who is it for?",
-      "whoA": "Any business that runs ads, no marketing background needed. We’re starting with local businesses that get customers through messages.",
+      "whoA": "Local businesses that get customers through messages and calls, like salons, barbershops and spas.",
+      "selfQ": "Can I run my own ads instead?",
+      "selfA": "Yes. You can <link>use DeepVisor yourself</link>, free while in beta.",
       "spanishQ": "Is it in Spanish?",
-      "spanishA": "Yes. Switch with the EN | ES button at the top. Each person on your team picks their own language.",
+      "spanishA": "Yes. Switch with the EN | ES button at the top. Each person picks their own language.",
       "websiteQ": "Do I need a website?",
       "websiteA": "No. If customers reach you on WhatsApp, Messenger or Instagram, that’s enough.",
-      "platformsQ": "Which platforms does it support?",
-      "platformsA": "Facebook and Instagram (Meta) today. Google, TikTok, ChatGPT and more are on the way.",
+      "platformsQ": "Which platforms do you cover?",
+      "platformsA": "Facebook and Instagram (Meta) today. Google, TikTok, YouTube and more are on the way.",
       "dataQ": "What do you do with my data?",
-      "dataA": "Use it to run DeepVisor for you. We never sell it, and you can delete it any time."
+      "dataA": "Use it to run your ads and your page. We never sell it, and you can have it deleted any time."
     },
     "final": {
-      "title": "Give your ads a clearer direction.",
-      "start": "Start free beta"
+      "title": "Ready to see your ads working?",
+      "start": "Talk to us"
     },
     "features": {
       "title": "Everything you need to see. Nothing you don’t.",
@@ -515,6 +509,33 @@
       "roadLater2": "Automation within your limits",
       "roadLater3": "Teams and agencies",
       "finalTitle": "Start with your Facebook & Instagram ads today."
+    },
+    "strip": {
+      "label": "Example ad accounts DeepVisor brings together",
+      "salon": "Hair salon",
+      "nails": "Nail studio",
+      "barber": "Barbershop",
+      "lash": "Lash studio",
+      "gym": "Gym",
+      "instagram": "Instagram ads",
+      "facebook": "Facebook ads",
+      "whatsapp": "WhatsApp ads",
+      "messenger": "Messenger ads"
+    },
+    "contact": {
+      "title": "Talk to us.",
+      "intro": "Tell us about your business. We’ll get back to you by text or email.",
+      "name": "Your name",
+      "contact": "Phone or email",
+      "business": "Business name (optional)",
+      "message": "Anything we should know? (optional)",
+      "send": "Send",
+      "sending": "Sending…",
+      "sent": "Thanks! We’ll be in touch soon.",
+      "error": "Something went wrong. Please try again.",
+      "invalid": "Please add your name and a phone number or email.",
+      "tooMany": "We already have your message. Please wait a bit before sending another.",
+      "privacy": "We only use this to reply to you."
     }
   },
   "leads": {
@@ -825,7 +846,8 @@
       "roles": {
         "owner": "Owner",
         "admin": "Admin",
-        "member": "Member"
+        "member": "Member",
+        "viewer": "View only"
       }
     },
     "danger": {
@@ -3005,6 +3027,31 @@
       "expiring": "{count, plural, =0 {Expires today} one {Expires tomorrow} other {Expires in # days}}. Sign in again so data keeps updating.",
       "signInNeeded": "Meta stopped accepting it. {count, plural, =0 {Your ad data isn’t updating.} one {Ad data for you and # client isn’t updating.} other {Ad data for you and # clients isn’t updating.}}",
       "action": "Open Connections"
+    },
+    "access": {
+      "title": "Client access",
+      "intro": "Give this business a private, view-only page. They can see their ads and results; they can’t change anything.",
+      "email": "Client’s email",
+      "create": "Create link",
+      "creating": "Creating…",
+      "newLink": "New link for {email}. It works once and expires in 7 days.",
+      "copy": "Copy link",
+      "copied": "Copied",
+      "share": "Share",
+      "text": "Text it",
+      "emailIt": "Email it",
+      "messageSubject": "Your {business} page on DeepVisor",
+      "message": "Here’s your private page for {business} on DeepVisor: {link}",
+      "pending": "Links not opened yet",
+      "expiresOn": "Expires {date}",
+      "expiredOn": "Expired",
+      "revokedLink": "Cancelled",
+      "cancel": "Cancel",
+      "viewers": "Can view this business",
+      "none": "No one has opened a link yet.",
+      "remove": "Remove",
+      "errorEmail": "Enter a valid email.",
+      "errorFailed": "That didn’t work. Try again."
     }
   },
   "whoWhen": {
@@ -3116,5 +3163,34 @@
       "change": "Change number or tracking",
       "offHelp": "With tracking on, new chats from your ads show up here. You can log phone calls below either way."
     }
+  },
+  "invite": {
+    "metaTitle": "Your DeepVisor page",
+    "title": "Your {business} page is ready.",
+    "titlePlain": "Your DeepVisor page is ready.",
+    "body": "Open it to see your ads and what they bring in. It’s view only, so nothing here can change your ads.",
+    "open": "Open my page",
+    "opening": "Opening…",
+    "signIn": "Already set up? Sign in",
+    "missing": "This link doesn’t work.",
+    "used": "This link was already used.",
+    "revoked": "This link was cancelled.",
+    "expired": "This link has expired.",
+    "askNew": "Ask the person who manages your ads to send you a new one.",
+    "hasWorkspace": "This email already has its own DeepVisor account. Ask for a link to a different email.",
+    "failed": "Your page couldn’t be opened. Ask the person who manages your ads to send a new link."
+  },
+  "clientWelcome": {
+    "metaTitle": "Welcome",
+    "title": "Welcome. This is your {business} page.",
+    "titlePlain": "Welcome to your DeepVisor page.",
+    "googleTitle": "Sign in anytime with Google",
+    "googleBody": "Add your Google account so you can open your page from any phone or computer, without a new link.",
+    "add": "Add Google",
+    "adding": "Opening Google…",
+    "skip": "Not now",
+    "error": "Google couldn’t be added. Try again.",
+    "linked": "Google is added. Next time, sign in with Google.",
+    "continue": "Go to my page"
   }
 }

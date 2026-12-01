@@ -46,20 +46,20 @@
 .web[data-seen] .center { opacity: 1; scale: 1; }
 
 .nodes { list-style: none; margin: 0; padding: 0; }
+/* A platform DeepVisor reads today is a raised tile on a solid ledge; coming ones sit flat and
+   quiet. The status is spoken to screen readers, not printed. */
 .nodes li {
   position: absolute; left: var(--x); top: var(--y); translate: -50% -50%;
-  display: flex; align-items: center; gap: 7px; padding: 7px 11px; border-radius: 999px;
+  display: flex; align-items: center; gap: 7px; padding: 7px 12px; border-radius: 10px;
   background: var(--chip-bg); border: 1px solid var(--chip-line); color: var(--chip-text);
   font-size: 13px; font-weight: 650; white-space: nowrap;
   opacity: 0; scale: .92;
   transition: opacity 360ms var(--ease-out), scale 360ms var(--ease-out), border-color 200ms ease;
   transition-delay: calc(350ms + var(--i) * 70ms), calc(350ms + var(--i) * 70ms), 0s;
 }
-.nodes li svg { font-size: 15px; flex: none; }
-.status { font-size: 11px; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; opacity: .7; }
-.nodes li[data-live] { background: #fff; border-color: #fff; color: #082d56; box-shadow: 0 8px 24px #0065fc40; }
-.nodes li[data-live] svg { color: #0866ff; }
-.nodes li[data-live] .status { color: #137a3f; opacity: 1; }
+.nodes li svg { font-size: 15px; flex: none; opacity: .8; }
+.nodes li[data-live] { background: #fff; border-color: #fff; color: #082d56; font-weight: 750; box-shadow: 0 4px 0 #021022; }
+.nodes li[data-live] svg { color: #0866ff; opacity: 1; }
 .web[data-seen] .nodes li { opacity: 1; scale: 1; }
 @media (hover: hover) and (pointer: fine) { .nodes li:not([data-live]):hover { border-color: var(--thread-live); } }
 
@@ -67,7 +67,7 @@
 
 @media (max-width: 600px) {
   .nodes li { padding: 6px 8px; gap: 5px; font-size: 12px; }
-  .nodes li:not([data-live]) .name, .nodes li:not([data-live]) .status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .nodes li:not([data-live]) .name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .nodes li svg { font-size: 16px; }
   /* Meta sits on the left edge: anchor its icon on the point so the label runs inward, not off-screen. */
   .nodes li[data-live] { translate: -18px -50%; }

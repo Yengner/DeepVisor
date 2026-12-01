@@ -306,7 +306,7 @@
       "vision": "Visión",
       "faq": "Preguntas",
       "login": "Iniciar sesión",
-      "start": "Empieza gratis",
+      "start": "Habla con nosotros",
       "openMenu": "Abrir menú",
       "closeMenu": "Cerrar menú",
       "home": "Inicio de DeepVisor",
@@ -326,18 +326,18 @@
       "dataDeletion": "Eliminación de datos"
     },
     "meta": {
-      "title": "DeepVisor: descubre qué anuncios te traen clientes",
-      "description": "DeepVisor lee tus anuncios de Facebook e Instagram y te muestra, con palabras simples, cuántas personas te escribieron, cuánto costó cada una y cuántas se volvieron clientes. En inglés o español. Gratis durante la beta.",
+      "title": "DeepVisor: nosotros manejamos tus anuncios, tú ves los resultados",
+      "description": "Manejamos tus anuncios de Facebook e Instagram por ti. Tienes tu propia página privada de DeepVisor que muestra, en palabras simples, lo que tus anuncios te traen. En inglés o español.",
       "featuresTitle": "Funciones | DeepVisor",
       "featuresDescription": "Lo que DeepVisor hace hoy por tus anuncios de Facebook e Instagram.",
       "visionTitle": "Visión | DeepVisor",
       "visionDescription": "Hacia dónde va DeepVisor: un solo lugar simple para manejar tu publicidad en todas las plataformas, tú mismo o con un asistente de IA."
     },
     "hero": {
-      "title": "Descubre qué anuncios de Facebook e Instagram <accent>te traen clientes.</accent>",
-      "lede": "DeepVisor lee tus anuncios y te dice, con palabras simples, cuántas personas te escribieron, cuánto costó cada una y cuántas se volvieron clientes. En inglés o español. Gratis mientras está en beta.",
-      "start": "Empieza gratis",
-      "vision": "Mira hacia dónde vamos"
+      "title": "Nosotros manejamos tus anuncios. <accent>Tú ves cómo funcionan.</accent>",
+      "lede": "Nos encargamos de tus anuncios de Facebook e Instagram, y pronto de Google, TikTok y más. Tienes tu propia página privada de DeepVisor que muestra, en palabras simples, lo que tus anuncios te traen. Revísala en tu teléfono cuando quieras, en inglés o español.",
+      "talk": "Habla con nosotros",
+      "how": "Mira cómo funciona"
     },
     "ribbon": {
       "chip": "Próximamente",
@@ -356,30 +356,28 @@
       "draftBody": "Revísalo antes de publicarlo."
     },
     "today": {
-      "title": "Lo que obtienes hoy.",
-      "intro": "Conecta tus anuncios de Facebook e Instagram y mira lo que de verdad te traen.",
-      "chip": "Hoy",
-      "conversationsTitle": "Conversaciones, sin tecnicismos",
-      "conversationsBody": "Mira cuántas personas te escribieron por WhatsApp, Messenger o Instagram gracias a tus anuncios, y cuánto costó cada una.",
-      "customersTitle": "Cuántas se volvieron clientes",
-      "customersBody": "Una vez a la semana, dile a DeepVisor más o menos cuántas se volvieron clientes. Te muestra cuánto te costó cada cliente nuevo.",
-      "quickAdTitle": "Tu próximo anuncio en un minuto",
-      "quickAdBody": "Sube una foto o un video. DeepVisor prepara el anuncio a partir del que mejor te funcionó, en inglés y español. Tú lo revisas antes de publicar nada.",
+      "title": "Tu página, en tu teléfono.",
+      "intro": "Tu propia página de DeepVisor con el nombre de tu negocio. Solo para ver, en palabras simples, siempre al día.",
+      "conversationsTitle": "Conversaciones, no tecnicismos",
+      "conversationsBody": "Cuántas personas te escribieron por WhatsApp, Messenger o Instagram gracias a tus anuncios, y cuánto costó cada una.",
+      "customersTitle": "Cuántos se volvieron clientes",
+      "customersBody": "Cuánto te costó cada cliente nuevo, según las citas que confirmamos contigo cada semana.",
+      "adsTitle": "Cada anuncio, con su foto o video real",
+      "adsBody": "Mira cada anuncio activo, cuánto gastó y qué te trajo.",
       "languageTitle": "Inglés o español",
-      "languageBody": "Usa DeepVisor en el idioma en que te sientas más cómodo. Cada persona de tu equipo elige el suyo."
+      "languageBody": "Lee tu página en el idioma que prefieras. Cada persona elige el suyo."
     },
     "how": {
       "title": "Cómo funciona.",
       "connected": "Conectado",
-      "connectTitle": "Conecta tus anuncios",
-      "connectBody": "Vincula tu cuenta publicitaria de Facebook e Instagram en unos clics. DeepVisor puede ver tus anuncios, nunca cambiarlos.",
-      "readTitle": "DeepVisor los lee",
-      "readBody": "Cada anuncio, cada mensaje y cada dólar, actualizados durante el día.",
-      "decideTitle": "Tú decides",
-      "decideBody": "Mira qué funciona, qué merece una revisión y un borrador listo para tu próximo anuncio. Nada cambia sin ti.",
-      "chipHold": "Mantener",
-      "chipLook": "Vale la pena revisar",
-      "chipDraft": "Borrador listo"
+      "connectTitle": "Conectamos tus cuentas publicitarias",
+      "connectBody": "Nos das acceso a tu cuenta publicitaria de Facebook e Instagram una sola vez. DeepVisor la reúne en un solo lugar.",
+      "readTitle": "Manejamos y vigilamos tus anuncios",
+      "readBody": "Lanzamos, revisamos y mejoramos tus anuncios, con DeepVisor leyendo cada anuncio, mensaje y dólar durante el día.",
+      "decideTitle": "Tú ves tu progreso",
+      "decideBody": "Abre tu página privada cuando quieras: qué se publicó, cuánto costó y cuántas personas te escribieron. Entra con Google; no hay nada que aprender.",
+      "chipHold": "Tu página",
+      "chipLook": "Actualizada hoy"
     },
     "honest": {
       "title": "Respuestas honestas.",
@@ -397,34 +395,30 @@
     "web": {
       "today": "Hoy",
       "coming": "Pronto",
-      "caption": "DeepVisor en el centro, con un hilo hacia cada plataforma de anuncios. Facebook e Instagram (Meta) está conectado hoy; Google Ads, YouTube, TikTok, ChatGPT, LinkedIn, Snapchat y Pinterest vienen en camino.",
-      "eyebrow": "Hacia dónde va DeepVisor",
-      "title": "Un centro. Un hilo hacia cada lugar donde anuncias.",
-      "body": "Por eso DeepVisor es una araña. Hoy está conectada a Facebook e Instagram. Después llegará a Google, TikTok, ChatGPT y más, para que manejes todos tus anuncios desde un solo lugar, con un asistente que trabaja para ti.",
-      "cta": "Explora la visión",
-      "assistantYou": "Quiero más clientes este mes con $500.",
-      "assistantSpider": "Aquí tienes un plan entre Instagram y Google. Solo cambiaré lo que tú apruebes."
+      "caption": "DeepVisor en el centro, con un hilo hacia cada plataforma de anuncios. Facebook e Instagram (Meta) está conectado hoy; Google Ads, YouTube, TikTok, ChatGPT, LinkedIn, Snapchat y Pinterest vienen en camino."
     },
     "faq": {
       "title": "Preguntas.",
-      "freeQ": "¿DeepVisor es gratis?",
-      "freeA": "Sí, mientras está en beta.",
-      "changeQ": "¿DeepVisor puede cambiar mis anuncios?",
-      "changeA": "No. Hoy solo lee tu cuenta. Anuncio rápido prepara borradores; tú los publicas.",
+      "costQ": "¿Cuánto cuesta?",
+      "costA": "Un precio mensual sencillo, acordado contigo antes de empezar.",
+      "seeQ": "¿Puedo ver todo lo que hacen?",
+      "seeA": "Sí. Tu página muestra cada anuncio activo, cuánto costó y qué te trajo. Mírala cuando quieras; no puedes romper nada.",
       "whoQ": "¿Para quién es?",
-      "whoA": "Para cualquier negocio que anuncia, sin necesidad de saber de marketing. Empezamos con negocios locales que consiguen clientes por mensajes.",
+      "whoA": "Negocios locales que consiguen clientes por mensajes y llamadas, como salones, barberías y spas.",
+      "selfQ": "¿Puedo manejar mis propios anuncios?",
+      "selfA": "Sí. Puedes <link>usar DeepVisor tú mismo</link>, gratis mientras está en beta.",
       "spanishQ": "¿Está en español?",
-      "spanishA": "Sí. Cambia con el botón EN | ES de arriba. Cada persona de tu equipo elige su propio idioma.",
-      "websiteQ": "¿Necesito una página web?",
+      "spanishA": "Sí. Cambia con el botón EN | ES de arriba. Cada persona elige su idioma.",
+      "websiteQ": "¿Necesito un sitio web?",
       "websiteA": "No. Si tus clientes te escriben por WhatsApp, Messenger o Instagram, es suficiente.",
-      "platformsQ": "¿Qué plataformas acepta?",
-      "platformsA": "Facebook e Instagram (Meta) hoy. Google, TikTok, ChatGPT y más vienen en camino.",
+      "platformsQ": "¿Qué plataformas manejan?",
+      "platformsA": "Facebook e Instagram (Meta) hoy. Google, TikTok, YouTube y más vienen en camino.",
       "dataQ": "¿Qué hacen con mis datos?",
-      "dataA": "Los usamos para que DeepVisor funcione para ti. Nunca los vendemos y puedes borrarlos cuando quieras."
+      "dataA": "Los usamos para manejar tus anuncios y tu página. Nunca los vendemos y puedes pedir que se borren cuando quieras."
     },
     "final": {
-      "title": "Dale a tus anuncios un rumbo más claro.",
-      "start": "Empieza gratis"
+      "title": "¿Listo para ver tus anuncios funcionar?",
+      "start": "Habla con nosotros"
     },
     "features": {
       "title": "Todo lo que necesitas ver. Nada que no.",
@@ -515,6 +509,33 @@
       "roadLater2": "Automatización dentro de tus límites",
       "roadLater3": "Equipos y agencias",
       "finalTitle": "Empieza hoy con tus anuncios de Facebook e Instagram."
+    },
+    "strip": {
+      "label": "Ejemplos de cuentas publicitarias que DeepVisor reúne",
+      "salon": "Salón de belleza",
+      "nails": "Estudio de uñas",
+      "barber": "Barbería",
+      "lash": "Estudio de pestañas",
+      "gym": "Gimnasio",
+      "instagram": "Anuncios de Instagram",
+      "facebook": "Anuncios de Facebook",
+      "whatsapp": "Anuncios de WhatsApp",
+      "messenger": "Anuncios de Messenger"
+    },
+    "contact": {
+      "title": "Habla con nosotros.",
+      "intro": "Cuéntanos de tu negocio. Te responderemos por mensaje de texto o correo.",
+      "name": "Tu nombre",
+      "contact": "Teléfono o correo",
+      "business": "Nombre del negocio (opcional)",
+      "message": "¿Algo que debamos saber? (opcional)",
+      "send": "Enviar",
+      "sending": "Enviando…",
+      "sent": "¡Gracias! Te contactaremos pronto.",
+      "error": "Algo salió mal. Inténtalo de nuevo.",
+      "invalid": "Escribe tu nombre y un teléfono o correo.",
+      "tooMany": "Ya tenemos tu mensaje. Espera un poco antes de enviar otro.",
+      "privacy": "Solo usamos esto para responderte."
     }
   },
   "leads": {
@@ -825,7 +846,8 @@
       "roles": {
         "owner": "Dueño(a)",
         "admin": "Administrador(a)",
-        "member": "Miembro"
+        "member": "Miembro",
+        "viewer": "Solo lectura"
       }
     },
     "danger": {
@@ -3005,6 +3027,31 @@
       "expiring": "{count, plural, =0 {Vence hoy} one {Vence mañana} other {Vence en # días}}. Vuelve a iniciar sesión para que los datos sigan actualizándose.",
       "signInNeeded": "Meta dejó de aceptarlo. {count, plural, =0 {Tus datos de anuncios no se actualizan.} one {Los datos de anuncios tuyos y de # cliente no se actualizan.} other {Los datos de anuncios tuyos y de # clientes no se actualizan.}}",
       "action": "Abrir Conexiones"
+    },
+    "access": {
+      "title": "Acceso del cliente",
+      "intro": "Dale a este negocio una página privada, solo para ver. Puede ver sus anuncios y resultados; no puede cambiar nada.",
+      "email": "Correo del cliente",
+      "create": "Crear enlace",
+      "creating": "Creando…",
+      "newLink": "Nuevo enlace para {email}. Funciona una vez y expira en 7 días.",
+      "copy": "Copiar enlace",
+      "copied": "Copiado",
+      "share": "Compartir",
+      "text": "Enviar por mensaje",
+      "emailIt": "Enviar por correo",
+      "messageSubject": "Tu página de {business} en DeepVisor",
+      "message": "Aquí está tu página privada de {business} en DeepVisor: {link}",
+      "pending": "Enlaces sin abrir",
+      "expiresOn": "Expira el {date}",
+      "expiredOn": "Expirado",
+      "revokedLink": "Cancelado",
+      "cancel": "Cancelar",
+      "viewers": "Pueden ver este negocio",
+      "none": "Nadie ha abierto un enlace todavía.",
+      "remove": "Quitar",
+      "errorEmail": "Escribe un correo válido.",
+      "errorFailed": "No funcionó. Inténtalo de nuevo."
     }
   },
   "whoWhen": {
@@ -3116,5 +3163,34 @@
       "change": "Cambiar número o seguimiento",
       "offHelp": "Con el seguimiento activado, los chats nuevos de tus anuncios aparecen aquí. De cualquier forma puedes registrar llamadas abajo."
     }
+  },
+  "invite": {
+    "metaTitle": "Tu página de DeepVisor",
+    "title": "Tu página de {business} está lista.",
+    "titlePlain": "Tu página de DeepVisor está lista.",
+    "body": "Ábrela para ver tus anuncios y lo que te traen. Es solo para ver, así que nada aquí puede cambiar tus anuncios.",
+    "open": "Abrir mi página",
+    "opening": "Abriendo…",
+    "signIn": "¿Ya la configuraste? Inicia sesión",
+    "missing": "Este enlace no funciona.",
+    "used": "Este enlace ya se usó.",
+    "revoked": "Este enlace fue cancelado.",
+    "expired": "Este enlace expiró.",
+    "askNew": "Pide a la persona que maneja tus anuncios que te envíe uno nuevo.",
+    "hasWorkspace": "Este correo ya tiene su propia cuenta de DeepVisor. Pide un enlace para otro correo.",
+    "failed": "No se pudo abrir tu página. Pide a la persona que maneja tus anuncios un enlace nuevo."
+  },
+  "clientWelcome": {
+    "metaTitle": "Bienvenido",
+    "title": "Bienvenido. Esta es tu página de {business}.",
+    "titlePlain": "Bienvenido a tu página de DeepVisor.",
+    "googleTitle": "Entra cuando quieras con Google",
+    "googleBody": "Agrega tu cuenta de Google para abrir tu página desde cualquier teléfono o computadora, sin un enlace nuevo.",
+    "add": "Agregar Google",
+    "adding": "Abriendo Google…",
+    "skip": "Ahora no",
+    "error": "No se pudo agregar Google. Inténtalo de nuevo.",
+    "linked": "Google quedó agregado. La próxima vez, entra con Google.",
+    "continue": "Ir a mi página"
   }
 }

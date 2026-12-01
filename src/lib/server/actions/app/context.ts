@@ -12,7 +12,7 @@ type RequiredAppContext = {
   organizationName: string;
   organizationType: OrganizationType;
   businessId: string;
-  role: 'owner' | 'admin' | 'member';
+  role: 'owner' | 'admin' | 'member' | 'viewer';
   onboarding: {
     id: string;
     onboarding_completed: boolean;

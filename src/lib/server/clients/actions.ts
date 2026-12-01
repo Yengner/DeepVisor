@@ -1,6 +1,6 @@
 'use server';
 
-import { cookies } from 'next/headers';
+import { cookies, headers } from 'next/headers';
 import { revalidatePath } from 'next/cache';
 import { getLocale } from 'next-intl/server';
 import { requireUserId } from '@/lib/server/actions/user/session';
@@ -10,6 +10,7 @@ import { BUSINESS_CATEGORY_OPTIONS } from '@/lib/shared/onboarding/businessProfi
 import { accountNumber, feeCents, SERVICE_LEVELS } from '@/lib/shared/clients/model';
 import { clientsDb, getOperator } from './operator';
 import { startClientSync, stopClientSync, syncedClientAccount } from './sharedSync';
+import { createInvite, inviteUrl, normalizeInviteEmail, removeViewer, revokeInvites } from './invites';
 
 type ClientActionError = 'notAllowed' | 'name' | 'fee' | 'date' | 'taken' | 'account' | 'noConnection' | 'ownConnection' | 'syncFailed' | 'failed';
 /** `error` and `warning` are message keys under `clients.error`. */
@@ -154,4 +155,46 @@ export async function unlinkClientAccount(businessId: unknown, externalAccountId
   if (error) return { ok: false, error: 'failed' };
   revalidatePath('/', 'layout');
   return { ok: true, businessId: business };
+}
+
+export type InviteActionResult = { ok: true; url: string; email: string } | { ok: false; error: 'notAllowed' | 'email' | 'failed' };
+
+/** A new one-time, view-only sign-in link for a client business. The link is shown once. */
+export async function createClientInvite(businessId: unknown, email: unknown): Promise<InviteActionResult> {
+  const business = await managedBusiness(businessId);
+  if (!business) return { ok: false, error: 'notAllowed' };
+  const address = normalizeInviteEmail(email);
+  if (!address) return { ok: false, error: 'email' };
+  try {
+    const token = await createInvite({ businessId: business, email: address, createdBy: await requireUserId() });
+    revalidatePath(`/clients/${business}`);
+    return { ok: true, email: address, url: inviteUrl(await baseUrl(), token) };
+  } catch (error) {
+    console.error('Client link could not be created:', error);
+    return { ok: false, error: 'failed' };
+  }
+}
+
+export async function cancelClientInvite(businessId: unknown, inviteId: unknown): Promise<ClientActionResult> {
+  const business = await managedBusiness(businessId);
+  if (!business || typeof inviteId !== 'string') return { ok: false, error: 'notAllowed' };
+  try { await revokeInvites(business, inviteId); } catch { return { ok: false, error: 'failed' }; }
+  revalidatePath(`/clients/${business}`);
+  return { ok: true, businessId: business };
+}
+
+/** Ends a person's view-only access. Their login stays; they just can't see this business. */
+export async function removeClientViewer(businessId: unknown, userId: unknown): Promise<ClientActionResult> {
+  const business = await managedBusiness(businessId);
+  if (!business || typeof userId !== 'string') return { ok: false, error: 'notAllowed' };
+  try { await removeViewer(business, userId); } catch { return { ok: false, error: 'failed' }; }
+  revalidatePath(`/clients/${business}`);
+  return { ok: true, businessId: business };
+}
+
+/** The site address for links: the configured one, else the address this request came to. */
+async function baseUrl(): Promise<string> {
+  if (process.env.NEXT_PUBLIC_BASE_URL) return process.env.NEXT_PUBLIC_BASE_URL;
+  const head = await headers();
+  return `${head.get('x-forwarded-proto') ?? 'https'}://${head.get('host')}`;
 }

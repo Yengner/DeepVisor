@@ -37,7 +37,7 @@ export type SettingsData = {
     created_at: string | null;
     updated_at: string | null;
   };
-  role: 'owner' | 'admin' | 'member';
+  role: 'owner' | 'admin' | 'member' | 'viewer';
   business: BusinessValues;
   businessLoadFailed: boolean;
   promotedServices: string[];

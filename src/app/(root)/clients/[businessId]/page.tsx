@@ -4,6 +4,8 @@ import { getLocale, getTranslations } from 'next-intl/server';
 import DesignSurface from '@/components/design/DesignSurface';
 import OpenBusinessButton from '@/components/clients/OpenBusinessButton';
 import { EngagementForm, LinkedAccounts } from '@/components/clients/ClientForms';
+import { ClientAccess } from '@/components/clients/ClientAccess';
+import { loadClientAccess } from '@/lib/server/clients/invites';
 import { getRequiredAppContext } from '@/lib/server/actions/app/context';
 import { loadPortfolio } from '@/lib/server/clients/load';
 import { adsManagerLink } from '@/lib/shared/insights/health';
@@ -24,7 +26,10 @@ export default async function ClientPage({ params }: { params: Promise<{ busines
   if (!portfolio) redirect('/dashboard');
   const business = portfolio.businesses.find((item) => item.businessId === businessId);
   if (!business?.engagement) notFound();
-  const [t, locale] = await Promise.all([getTranslations('clients'), getLocale()]);
+  const [t, tAccess, locale, access] = await Promise.all([
+    getTranslations('clients'), getTranslations('clients.access'), getLocale(),
+    loadClientAccess(business.businessId).catch(() => null),
+  ]);
   const synced = business.synced;
   const sync = synced ? {
     accountNumber: accountNumber(synced.externalAccountId) ?? '',
@@ -50,6 +55,13 @@ export default async function ClientPage({ params }: { params: Promise<{ busines
           <p className={styles.muted}>{t('accounts.hint')}</p>
           <LinkedAccounts businessId={business.businessId} links={business.links.map((link) => ({ ...link, href: adsManagerLink(link.externalAccountId) }))} available={portfolio.unlinked} sync={sync} />
         </section>
+        {access && (
+          <section className={styles.card}>
+            <h2 className={styles.name}>{tAccess('title')}</h2>
+            <p className={styles.muted}>{tAccess('intro')}</p>
+            <ClientAccess businessId={business.businessId} businessName={business.name} access={access} />
+          </section>
+        )}
         <section className={styles.card}>
           <h2 className={styles.name}>{t('feeTitle')}</h2>
           <p className={styles.muted}>{t('feeHint')}</p>

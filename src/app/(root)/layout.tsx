@@ -13,6 +13,7 @@ import { loadOverviewSync } from '@/lib/server/dashboard/overview/load';
 import AccountSignals from '@/components/integrations/AccountSignals';
 import { loadSwitcher } from '@/lib/server/clients/switcher';
 import BusinessTabSync from '@/components/clients/BusinessTabSync';
+import { ViewOnlyProvider } from '@/components/clients/ViewOnly';
 import Topbar from '@/components/layout/topBar/TopBar';
 import Sidebar from '@/components/layout/LeftSidebar';
 import { getRequiredAppContext } from '@/lib/server/actions/app/context';
@@ -36,7 +37,9 @@ function resolvePlatformTheme(value: string | null | undefined): 'default' | 'me
 }
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const { user, businessId, organizationName } = await getRequiredAppContext();
+  const { user, businessId, organizationName, role } = await getRequiredAppContext();
+  // A client's view-only login: its own business, no background writes, no management tools.
+  const viewOnly = role === 'viewer';
   const selection = await resolveCurrentSelection(businessId);
   const selectedPlatform = selection.selectedPlatformId
     ? await getPlatformDetails(selection.selectedPlatformId, businessId)
@@ -53,9 +56,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     : null;
 
   const switcher = await loadSwitcher(user.id).catch(() => null);
-  const showAssistant = assistantEnabled();
+  const showAssistant = assistantEnabled() && !viewOnly;
   const assistant = !showAssistant ? null : await loadAssistantAccount({ businessId, adAccountId: selection.selectedAdAccountId }).catch(() => null);
   return (
+    <ViewOnlyProvider viewOnly={viewOnly}>
     <div className="app-platform-shell h-dvh flex flex-col" data-platform-theme={platformTheme}>
       <BusinessTabSync businessId={businessId} />
       <header className="app-platform-header w-full z-50 flex-shrink-0">
@@ -63,17 +67,18 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       </header>
 
       <div className="flex min-h-0 flex-1 overflow-hidden">
-        <Sidebar showInsightsPreview={showInsightsPreview} showAgency={agencyEnabled()} showClients={Boolean(switcher?.isOperator)} />
+        <Sidebar showInsightsPreview={showInsightsPreview && !viewOnly} showAgency={agencyEnabled() && !viewOnly} showClients={Boolean(switcher?.isOperator)} />
 
         <AiAssistantDrawer key={selection.selectedAdAccountId} payload={assistant} enabled={showAssistant}><main className="app-platform-main relative min-h-0 min-w-0 mx-auto flex-1 space-y-5 overflow-y-auto pb-[calc(9rem+env(safe-area-inset-bottom))] pl-0 pr-0 pt-3 md:space-y-6 md:pb-24 md:pl-[3.75rem] md:pr-3 md:pt-4">
           <div className="app-status-region">
-            <AutomaticMetaSync key={`sync:${selection.selectedAdAccountId}`} accountId={selection.selectedAdAccountId} />
+            {!viewOnly && <AutomaticMetaSync key={`sync:${selection.selectedAdAccountId}`} accountId={selection.selectedAdAccountId} />}
             <AccountSignals key={`signals:${selection.selectedAdAccountId}`} accountId={selection.selectedAdAccountId} enabled={process.env.DEEPVISOR_META_WEBHOOKS === 'true'} />
-            {hasInsights ? <InsightsPopup key={`insights:${selection.selectedAdAccountId}`} accountId={selection.selectedAdAccountId} /> : lifecycleEnabled() && <LifecyclePopup key={`lifecycle:${selection.selectedAdAccountId}`} accountId={selection.selectedAdAccountId} />}
+            {viewOnly ? null : hasInsights ? <InsightsPopup key={`insights:${selection.selectedAdAccountId}`} accountId={selection.selectedAdAccountId} /> : lifecycleEnabled() && <LifecyclePopup key={`lifecycle:${selection.selectedAdAccountId}`} accountId={selection.selectedAdAccountId} />}
           </div>
           <AccountSetupGate key={`account-setup:${selection.selectedAdAccountId}`} state={accountSetup}>{children}</AccountSetupGate>
         </main></AiAssistantDrawer>
       </div>
     </div>
+    </ViewOnlyProvider>
   );
 }
