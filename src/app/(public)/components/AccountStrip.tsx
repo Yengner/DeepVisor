@@ -1,27 +1,40 @@
 import type { CSSProperties } from 'react';
 import { getTranslations } from 'next-intl/server';
 import type { IconType } from 'react-icons';
-import { SiFacebook, SiInstagram, SiMessenger, SiWhatsapp } from 'react-icons/si';
+import {
+  SiFacebook, SiGoogleads, SiGooglemaps, SiInstagram, SiLinkedin, SiMessenger, SiOpenai, SiPinterest, SiReddit,
+  SiSnapchat, SiSpotify, SiThreads, SiTiktok, SiWhatsapp, SiYelp, SiYoutube,
+} from 'react-icons/si';
 import classes from './AccountStrip.module.css';
 
 /**
- * Example ad accounts, one per kind of local business, gliding past under the hero as raised
- * tiles. Only platforms DeepVisor handles today, so no status labels are needed (planned
- * platforms live in the spider web). Labels only, no numbers: nothing here reads as a real
- * result. The list is drawn twice for a seamless loop; the copy is hidden from assistive tech.
+ * Example ad accounts across the platforms DeepVisor brings together, one kind of local business
+ * each, gliding past under the hero as raised tiles. Labels only, no numbers: nothing here reads
+ * as a real result. Which platforms work today is stated in the hero and the spider web.
+ * The list is drawn twice for a seamless loop; the copy is hidden from assistive tech.
  * Reduced motion: a still row you can scroll sideways.
  */
-type Business = 'salon' | 'barber' | 'nails' | 'lash' | 'gym';
-type Platform = 'instagram' | 'whatsapp' | 'facebook' | 'messenger';
+type Business = 'salon' | 'barber' | 'nails' | 'lash' | 'gym' | 'spa' | 'restaurant' | 'dental' | 'boutique'
+  | 'realtor' | 'coffee' | 'plumber' | 'auto' | 'foodTruck' | 'venue' | 'lawFirm';
+type Platform = 'instagram' | 'whatsapp' | 'facebook' | 'messenger' | 'google' | 'maps' | 'youtube' | 'tiktok'
+  | 'snapchat' | 'pinterest' | 'linkedin' | 'threads' | 'reddit' | 'yelp' | 'spotify' | 'chatgpt';
 const accounts: { business: Business; platform: Platform; icon: IconType }[] = [
   { business: 'salon', platform: 'instagram', icon: SiInstagram },
+  { business: 'spa', platform: 'google', icon: SiGoogleads },
+  { business: 'restaurant', platform: 'tiktok', icon: SiTiktok },
   { business: 'barber', platform: 'whatsapp', icon: SiWhatsapp },
+  { business: 'dental', platform: 'youtube', icon: SiYoutube },
+  { business: 'boutique', platform: 'pinterest', icon: SiPinterest },
+  { business: 'plumber', platform: 'yelp', icon: SiYelp },
   { business: 'nails', platform: 'facebook', icon: SiFacebook },
+  { business: 'foodTruck', platform: 'maps', icon: SiGooglemaps },
+  { business: 'gym', platform: 'snapchat', icon: SiSnapchat },
+  { business: 'realtor', platform: 'linkedin', icon: SiLinkedin },
   { business: 'lash', platform: 'messenger', icon: SiMessenger },
-  { business: 'gym', platform: 'instagram', icon: SiInstagram },
-  { business: 'salon', platform: 'whatsapp', icon: SiWhatsapp },
-  { business: 'barber', platform: 'facebook', icon: SiFacebook },
-  { business: 'nails', platform: 'instagram', icon: SiInstagram },
+  { business: 'auto', platform: 'reddit', icon: SiReddit },
+  { business: 'coffee', platform: 'threads', icon: SiThreads },
+  { business: 'venue', platform: 'spotify', icon: SiSpotify },
+  { business: 'lawFirm', platform: 'chatgpt', icon: SiOpenai },
 ];
 
 export default async function AccountStrip() {

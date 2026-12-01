@@ -8,7 +8,7 @@
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
   mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
 }
-.track { display: flex; width: max-content; animation: glide 52s linear infinite; }
+.track { display: flex; width: max-content; animation: glide 104s linear infinite; }
 @media (hover: hover) and (pointer: fine) { .viewport:hover .track { animation-play-state: paused; } }
 .row { display: flex; gap: 14px; margin: 0; padding: 0 7px; list-style: none; }
 
@@ -26,6 +26,16 @@
 .icon[data-platform="instagram"] { color: #d6249f; }
 .icon[data-platform="facebook"], .icon[data-platform="messenger"] { color: #0866ff; }
 .icon[data-platform="whatsapp"] { color: #128a3e; }
+.icon[data-platform="google"] { color: #1a73e8; }
+.icon[data-platform="maps"] { color: #188038; }
+.icon[data-platform="youtube"] { color: #e62117; }
+.icon[data-platform="tiktok"], .icon[data-platform="threads"], .icon[data-platform="chatgpt"] { color: #000; }
+.icon[data-platform="snapchat"] { color: #000; background: #fffc00; }
+.icon[data-platform="pinterest"] { color: #e60023; }
+.icon[data-platform="linkedin"] { color: #0a66c2; }
+.icon[data-platform="reddit"] { color: #ff4500; }
+.icon[data-platform="yelp"] { color: #d32323; }
+.icon[data-platform="spotify"] { color: #169c46; }
 .text { display: grid; gap: 2px; min-width: 0; }
 .text strong { font-size: 15px; font-weight: 750; letter-spacing: -.01em; white-space: nowrap; }
 .text span { font-size: 13px; font-weight: 550; color: #9fb8d9; white-space: nowrap; }
@@ -40,5 +50,5 @@
 }
 @media (max-width: 767px) {
   .card { min-width: 196px; }
-  .track { animation-duration: 44s; }
+  .track { animation-duration: 88s; }
 }
