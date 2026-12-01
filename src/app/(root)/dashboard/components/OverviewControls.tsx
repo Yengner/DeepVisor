@@ -1,7 +1,8 @@
 "use client";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { ActionIcon, Alert, Button, Tooltip } from "@mantine/core";
+import { ActionIcon, Alert, Button, Text, Tooltip } from "@mantine/core";
+import { useViewOnly } from "@/components/clients/ViewOnly";
 import { useLocale, useTranslations } from "next-intl";
 import RangeSwitch from "@/components/design/RangeSwitch";
 import { IconRefresh, IconBrandFacebook, IconBrandInstagram, IconBrandMeta } from "@tabler/icons-react";
@@ -36,6 +37,7 @@ export function PeriodControl({ period }: { period: Period }) {
  * which data it refreshes and how current it is.
  */
 export function RefreshOverview({ disabled = false, onCompleted, label: labelProp, updatedAt, visibleLabel = false }: { disabled?: boolean; onCompleted?: () => void; label?: string; updatedAt?: string | null; /** Show the label as text instead of an icon-only button. */ visibleLabel?: boolean }) {
+  const viewOnly = useViewOnly();
   const t = useTranslations("controls");
   const intl = useLocale() === "es" ? "es-US" : "en-US";
   const label = labelProp ?? t("refreshMeta");
@@ -92,6 +94,8 @@ export function RefreshOverview({ disabled = false, onCompleted, label: labelPro
       pending.current = false;
     }
   };
+  // A client's view-only login sees when data last updated, but refreshing is the manager's job.
+  if (viewOnly) return updatedAt !== undefined ? <Text size="sm" c="dimmed">{updatedLabel(updatedAt)}</Text> : null;
   return (
     <div>
       {updatedAt !== undefined ? (

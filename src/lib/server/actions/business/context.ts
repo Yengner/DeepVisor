@@ -6,8 +6,9 @@ import { createAdminClient } from '@/lib/server/supabase/admin';
 import { createServerClient } from '@/lib/server/supabase/server';
 import type { Database } from '@/lib/shared/types/supabase';
 
-type BusinessRole = 'owner' | 'admin' | 'member';
-type OrganizationRole = BusinessRole | 'viewer';
+import type { BusinessRole } from '@/lib/shared/business/access';
+
+type OrganizationRole = BusinessRole;
 type OrganizationType = Database['public']['Enums']['organization_type'];
 
 type BusinessOnboarding = {
@@ -60,10 +61,11 @@ export type OrganizationBusinessContext = {
 };
 
 function normalizeOrganizationRole(role: string | null | undefined): BusinessRole {
-  if (role === 'owner' || role === 'admin' || role === 'member') {
+  if (role === 'owner' || role === 'admin' || role === 'member' || role === 'viewer') {
     return role;
   }
-  return 'member';
+  // Unknown roles get the least access.
+  return 'viewer';
 }
 
 function firstJoinedOrganization(value: JoinedMembershipRow['organizations']): JoinedOrganizationRow {

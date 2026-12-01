@@ -9,6 +9,7 @@ import { Tooltip } from '@mantine/core';
 import { IconFlask, IconLogout } from '@tabler/icons-react';
 import { clientHandleSignOut } from '@/lib/client';
 import { clientsNavItem, isAppNavItemActive, primaryNavFor, secondaryNavItems } from './navigation';
+import { useViewOnly } from '@/components/clients/ViewOnly';
 
 type RailItemProps = {
   active: boolean;
@@ -89,6 +90,7 @@ function DevInsightsNavigation({ expanded }: { expanded: boolean }) {
 
 export default function Sidebar({ showInsightsPreview, showAgency = false, showClients = false }: { showInsightsPreview: boolean; showAgency?: boolean; showClients?: boolean }) {
   const [isExpanded, setIsExpanded] = useState(false);
+  const viewOnly = useViewOnly();
   const t = useTranslations('nav');
   const router = useRouter();
   const pathname = usePathname();
@@ -110,7 +112,7 @@ export default function Sidebar({ showInsightsPreview, showAgency = false, showC
           <BrandLockup inverse compact={!isExpanded} />
         </Link>
         <nav className="space-y-1.5">
-          {[...(showClients ? [clientsNavItem] : []), ...primaryNavFor(showAgency)].map((item) => {
+          {[...(showClients ? [clientsNavItem] : []), ...primaryNavFor(showAgency, viewOnly)].map((item) => {
             const active = isAppNavItemActive(pathname, item.route);
             return (
               <RailItem

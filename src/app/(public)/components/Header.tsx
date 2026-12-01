@@ -76,7 +76,7 @@ const Header: FC = () => {
         <div className={classes.actions}>
           <LanguageSwitch />
           <Link href="/login" className={classes.login}>{t("login")}</Link>
-          <Link href="/sign-up" className={classes.cta}>
+          <Link href="/#contact" className={classes.cta}>
             {t("start")} <ArrowRight size={15} aria-hidden="true" />
           </Link>
           <button ref={toggleRef} type="button" className={classes.menuButton}

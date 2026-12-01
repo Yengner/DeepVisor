@@ -64,7 +64,7 @@ export default function SpiderWeb({ tone = 'dark' }: { tone?: 'dark' | 'light' }
               onPointerEnter={() => setFocus(i)} onPointerLeave={() => setFocus(null)}>
               <Icon aria-hidden />
               <span className={classes.name}>{name}</span>
-              <span className={classes.status}>{live ? t('today') : t('coming')}</span>
+              <span className={classes.srOnly}>{live ? t('today') : t('coming')}</span>
             </li>
           );
         })}

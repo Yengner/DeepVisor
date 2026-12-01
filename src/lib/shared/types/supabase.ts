@@ -1095,6 +1095,91 @@ export type Database = {
   }
   public: {
     Tables: {
+      client_invites: {
+        Row: {
+          business_id: string
+          created_at: string
+          created_by: string | null
+          email: string
+          expires_at: string
+          id: string
+          revoked_at: string | null
+          token_hash: string
+          used_at: string | null
+          used_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          business_id: string
+          created_at?: string
+          created_by?: string | null
+          email: string
+          expires_at: string
+          id?: string
+          revoked_at?: string | null
+          token_hash: string
+          used_at?: string | null
+          used_by?: string | null
+        }
+        Update: {
+          business_id?: string
+          created_at?: string
+          created_by?: string | null
+          email?: string
+          expires_at?: string
+          id?: string
+          revoked_at?: string | null
+          token_hash?: string
+          used_at?: string | null
+          used_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "client_invites_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "business_profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      contact_requests: {
+        Row: {
+          business: string | null
+          contact: string
+          created_at: string
+          handled_at: string | null
+          id: string
+          ip_hash: string | null
+          locale: string | null
+          message: string | null
+          name: string
+        }
+        ComputedFields: never
+        Insert: {
+          business?: string | null
+          contact: string
+          created_at?: string
+          handled_at?: string | null
+          id?: string
+          ip_hash?: string | null
+          locale?: string | null
+          message?: string | null
+          name: string
+        }
+        Update: {
+          business?: string | null
+          contact?: string
+          created_at?: string
+          handled_at?: string | null
+          id?: string
+          ip_hash?: string | null
+          locale?: string | null
+          message?: string | null
+          name?: string
+        }
+        Relationships: []
+      }
       meta_data_deletion_requests: {
         Row: {
           business_id: string | null
@@ -8559,6 +8644,10 @@ export type Database = {
           p_object?: string
           p_sent?: string
         }
+        Returns: string
+      }
+      redeem_client_invite: {
+        Args: { p_token_hash: string; p_user: string }
         Returns: string
       }
       renew_meta_read: {

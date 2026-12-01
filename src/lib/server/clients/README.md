@@ -43,6 +43,24 @@ the operator is its owner through a membership marked `kind = 'managed'`.
 - **Scheduled refresh:** once the cron job in `supabase/cron/automatic_meta_refresh.sql` is on,
   client accounts refresh every 2 hours like any connected account.
 
-Not built: ending or transferring a client, client or team logins.
-Migration: `supabase/migrations/20261126033445_client_businesses.sql` (applied 2026-11-25). On a
+- **Client logins (view only):** on Business details, "Client access" makes a one-time link for an
+  email (`invites.ts`, table `client_invites`, only a SHA-256 of the token is stored, 7 days). The
+  operator sends it from their own phone or email (Copy, Share, Text it, Email it); DeepVisor sends
+  nothing. Opening `/invite/<token>` only shows a confirm page, so chat-app link previews can't use
+  it; "Open my page" (`inviteActions.ts`, a same-origin server action) creates or reuses the login,
+  runs `redeem_client_invite` (atomic: unused, not cancelled, not expired; refuses an email that
+  already owns a workspace), and signs in with a one-time magic-link token. The person becomes a
+  `viewer` of that business only, then `/welcome` offers Google (Supabase manual linking, enabled
+  in the dashboard) so they can sign in later without a link. "Remove" ends access.
+- **What a viewer can do:** read pages only. The request proxy refuses every session API write from
+  a viewer-only login except its own notification, seen, saved-view and report-email state
+  (`shared/business/viewerGuard.ts`, deny by default, so new routes are covered), and redirects
+  management pages (Connections, All businesses, Quick ad, drafts…) to the overview. Server actions
+  that change business data require an owner or admin (`requireManagerContext` or an explicit role
+  check). Screens hide actions through `components/clients/ViewOnly.tsx`; that is cosmetic, never
+  the protection. Background refresh, the assistant and popups don't run for viewers.
+
+Not built: ending or transferring a client, team logins.
+Migrations: `supabase/migrations/20261126033445_client_businesses.sql` (applied 2026-11-25) and
+`20261201130214_client_access_and_contact.sql` (client links and the landing contact form, applied 2026-12-01). On a
 database without it, or without an `operator_workspaces` row, the feature stays hidden.

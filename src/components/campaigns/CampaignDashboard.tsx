@@ -3,6 +3,7 @@ import product from '@/components/product/Product.module.css';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
+import { useViewOnly } from '@/components/clients/ViewOnly';
 import {
   ActionIcon,
   Alert,
@@ -110,6 +111,7 @@ function getPlatformColor(platformName: string): string {
 }
 
 export default function CampaignDashboard(props: CampaignDashboardProps) {
+  const viewOnly = useViewOnly();
   const {
     campaigns,
     platform,
@@ -592,6 +594,7 @@ export default function CampaignDashboard(props: CampaignDashboardProps) {
                 </section>
               </div>
 
+              {!viewOnly && (
               <Group gap="sm" wrap="wrap" className={classes.actionGroup}>
                 {activeTab === 'campaigns' ? (
                   <>
@@ -637,6 +640,7 @@ export default function CampaignDashboard(props: CampaignDashboardProps) {
                   }} />
                 </div>
               </Group>
+              )}
             </Group>
 
             <Group justify="space-between" align="center" gap="md" wrap="wrap" mt="md">

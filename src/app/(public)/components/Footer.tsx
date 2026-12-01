@@ -15,7 +15,7 @@ const Footer: FC = () => {
         { label: t("nav.features"), href: "/features" },
         { label: t("nav.vision"), href: "/vision" },
         { label: t("nav.faq"), href: "/#faq" },
-        { label: t("nav.start"), href: "/sign-up" },
+        { label: t("nav.start"), href: "/#contact" },
       ],
     },
     {

@@ -1,0 +1,31 @@
+.form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; padding: 24px; border: 1px solid var(--ui-line-strong); border-radius: var(--ui-radius-lg); background: var(--ui-panel); box-shadow: 0 4px 0 var(--ui-line-strong); }
+.form label { display: grid; gap: 6px; font-size: 14px; font-weight: 650; color: var(--ui-text); }
+.wide { grid-column: 1 / -1; }
+.form input, .form textarea {
+  width: 100%; min-height: 48px; padding: 12px 14px; border: 1px solid var(--ui-line-strong); border-radius: 12px;
+  background: var(--ui-bg); color: var(--ui-text); font: inherit; font-size: 16px; font-weight: 500;
+  transition: border-color 150ms ease;
+}
+.form textarea { resize: vertical; min-height: 96px; }
+.form input:focus-visible, .form textarea:focus-visible { outline: 3px solid var(--ui-accent); outline-offset: 1px; border-color: var(--ui-accent); }
+.trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.foot { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.foot button {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 22px; border: 0;
+  background: var(--dv-action); color: var(--dv-action-text); font: inherit; font-size: 16px; font-weight: 700; cursor: pointer;
+  box-shadow: 0 3px 0 var(--dv-action-hover); border-radius: var(--dv-radius-md);
+  transition: background-color 150ms ease, transform 160ms cubic-bezier(.23, 1, .32, 1), box-shadow 160ms cubic-bezier(.23, 1, .32, 1);
+}
+@media (hover: hover) and (pointer: fine) { .foot button:hover { background: var(--dv-action-hover); } }
+.foot button:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--dv-action-hover); }
+.foot button:disabled { opacity: .7; cursor: progress; }
+.foot button:focus-visible { outline: 3px solid var(--ui-accent); outline-offset: 3px; }
+.note { margin: 0; font-size: 14px; color: var(--ui-muted); }
+.problem { grid-column: 1 / -1; margin: 0; color: var(--ui-negative); font-weight: 650; }
+.sent { display: flex; align-items: center; gap: 10px; margin: 0; padding: 24px; border: 1px solid var(--ui-line); border-radius: var(--ui-radius-lg);
+  background: var(--ui-positive-soft); color: var(--ui-positive); font-size: 17px; font-weight: 700; }
+@media (max-width: 767px) {
+  .form { grid-template-columns: 1fr; padding: 18px 16px; }
+  .foot button { width: 100%; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) { .foot button { transition: none; } }

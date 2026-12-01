@@ -1,4 +1,5 @@
 import type { Icon } from '@tabler/icons-react';
+import { isManagerPage } from '@/lib/shared/business/viewerGuard';
 import {
   IconBell,
   IconBuildingStore,
@@ -48,14 +49,17 @@ export const mobileBottomNavItems: AppNavItem[] = [
   { nameKey: 'notifications', shortKey: 'notificationsShort', icon: IconBell, route: '/notifications' },
 ];
 
-/** Navigation with Agency Control inserted after Leads (desktop) or in Leads' tab (phones) when enabled. */
-export function primaryNavFor(agency: boolean): AppNavItem[] {
-  if (!agency) return primaryNavItems;
-  const at = primaryNavItems.findIndex(item => item.route === '/leads') + 1;
-  return [...primaryNavItems.slice(0, at), agencyNavItem, ...primaryNavItems.slice(at)];
+/** Navigation with Agency Control inserted after Leads (desktop) or in Leads' tab (phones) when enabled.
+ *  A view-only client login never sees management pages (Connections, Agency). */
+export function primaryNavFor(agency: boolean, viewOnly = false): AppNavItem[] {
+  const items = viewOnly || !agency ? primaryNavItems : (() => {
+    const at = primaryNavItems.findIndex(item => item.route === '/leads') + 1;
+    return [...primaryNavItems.slice(0, at), agencyNavItem, ...primaryNavItems.slice(at)];
+  })();
+  return viewOnly ? items.filter(item => !isManagerPage(item.route)) : items;
 }
-export function mobileNavFor(agency: boolean): AppNavItem[] {
-  return agency ? mobileBottomNavItems.map(item => item.route === '/leads' ? { ...agencyNavItem, shortKey: 'agencyShort' } : item) : mobileBottomNavItems;
+export function mobileNavFor(agency: boolean, viewOnly = false): AppNavItem[] {
+  return agency && !viewOnly ? mobileBottomNavItems.map(item => item.route === '/leads' ? { ...agencyNavItem, shortKey: 'agencyShort' } : item) : mobileBottomNavItems;
 }
 
 export function isAppNavItemActive(pathname: string | null, route: string): boolean {

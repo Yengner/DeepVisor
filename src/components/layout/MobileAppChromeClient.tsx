@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
+import { useViewOnly } from '@/components/clients/ViewOnly';
 import {
   ActionIcon,
   Avatar,
@@ -69,6 +70,7 @@ export default function MobileAppChromeClient({
   showAssistant = false,
   switcher = null,
 }: MobileAppChromeClientProps) {
+  const viewOnly = useViewOnly();
   const t = useTranslations('nav');
   const router = useRouter();
   const pathname = usePathname();
@@ -98,7 +100,7 @@ export default function MobileAppChromeClient({
       pathname?.startsWith('/settings/')
     ));
 
-  const drawerNavItems = [...(switcher?.isOperator ? [clientsNavItem] : []), ...primaryNavFor(showAgency), ...secondaryNavItems];
+  const drawerNavItems = [...(switcher?.isOperator ? [clientsNavItem] : []), ...primaryNavFor(showAgency, viewOnly), ...secondaryNavItems];
   const activeDrawerRoute = drawerNavItems
     .filter((item) => isAppNavItemActive(pathname, item.route))
     .sort((left, right) => right.route.length - left.route.length)[0]?.route;
@@ -134,7 +136,7 @@ export default function MobileAppChromeClient({
           />
         </div>
 
-        {showAssistant && <ActionIcon size={44} variant="subtle" color="gray" aria-label={t('askDeepVisor')} onClick={openDeepVisor} style={{ color: '#f5f9ff' }}>
+        {showAssistant && !viewOnly && <ActionIcon size={44} variant="subtle" color="gray" aria-label={t('askDeepVisor')} onClick={openDeepVisor} style={{ color: '#f5f9ff' }}>
           <IconSparkles size={21} aria-hidden />
         </ActionIcon>}
 
@@ -251,7 +253,7 @@ export default function MobileAppChromeClient({
       <Portal>
         <nav className={`${bottomNav.bar} md:hidden`} aria-label={t('primaryMobileNavigation')}>
           <ul className={bottomNav.list}>
-            {mobileNavFor(showAgency).map((item) => {
+            {mobileNavFor(showAgency, viewOnly).map((item) => {
               const active = isMobileBottomItemActive(item.route);
               const unread = item.route === '/notifications' ? notificationCount : 0;
 

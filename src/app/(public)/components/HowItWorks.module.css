@@ -23,7 +23,7 @@
 /* Scenes: small, quiet, play once after their step appears. */
 .scene { display: flex; align-items: center; gap: 10px; min-height: 64px; margin-top: 18px; padding: 12px 14px;
   border: 1px solid var(--ui-line); border-radius: 14px; background: var(--ui-panel); box-shadow: var(--ui-shadow-raised); }
-.scene > *, .rows > span, .chips > span { transition: opacity 400ms var(--ease-out), transform 400ms var(--ease-out); }
+.scene > *, .rows > span { transition: opacity 400ms var(--ease-out), transform 400ms var(--ease-out); }
 
 .logos { display: inline-flex; gap: 6px; font-size: 22px; color: #0866ff; }
 .logos svg:last-child { color: #d62976; }
@@ -40,16 +40,6 @@
 .rows span:nth-child(2) { width: 80%; } .rows span:nth-child(3) { width: 60%; }
 .steps[data-seen] .rows span { opacity: 1; transform: none; }
 
-.chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.chips > span { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 750;
-  opacity: 0; transform: translateY(6px); }
-.chips > span:nth-child(1) { transition-delay: calc(var(--s) * 180ms + 300ms); }
-.chips > span:nth-child(2) { transition-delay: calc(var(--s) * 180ms + 420ms); }
-.chips > span:nth-child(3) { transition-delay: calc(var(--s) * 180ms + 540ms); }
-.steps[data-seen] .chips > span { opacity: 1; transform: none; }
-.chipHold { background: var(--ui-positive-soft); color: var(--ui-positive); }
-.chipLook { background: var(--ui-warning-soft); color: var(--ui-warning); }
-.chipDraft { background: #e1ecff; color: #0a3c78; }
 
 @media (max-width: 767px) {
   .steps { grid-template-columns: 1fr; gap: 32px; margin-top: 32px; }
@@ -63,5 +53,16 @@
 
 /* Reduced motion: everything visible, a short fade only. */
 @media (prefers-reduced-motion: reduce) {
-  .steps::before, .steps li, .plug, .connected, .rows span, .chips > span { transform: none; transition: opacity 240ms ease; transition-delay: 0s; }
+  .steps::before, .steps li, .plug, .connected, .rows span, .phone, .gKey { transform: none; transition: opacity 240ms ease; transition-delay: 0s; }
 }
+
+/* Step 3: the client's own page as a tiny phone on a ledge, and the Google key they sign in with. */
+.phone { display: grid; gap: 4px; width: 132px; padding: 8px 10px 10px; border: 1.5px solid #0a3c78; border-radius: 12px; background: var(--ui-panel); box-shadow: 0 3px 0 #0a3c78; }
+.phone strong { font-size: 12px; font-weight: 750; color: var(--ui-text); }
+.fresh { display: flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 600; color: var(--ui-positive); }
+.fresh::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.bar { height: 6px; border-radius: 3px; background: #dbe6f5; }
+.bar + .bar { width: 62%; }
+.gKey { display: grid; place-items: center; width: 40px; height: 40px; border: 1.5px solid var(--ui-line-strong); border-radius: 10px; background: var(--ui-panel); color: #1a73e8; font-size: 18px; box-shadow: 0 3px 0 var(--ui-line-strong); }
+.steps:not([data-seen]) :is(.phone, .gKey) { opacity: 0; transform: translateY(6px); }
+.gKey { transition-delay: calc(var(--s) * 180ms + 380ms); }

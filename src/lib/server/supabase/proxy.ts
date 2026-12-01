@@ -3,6 +3,7 @@ import 'server-only'
 import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
 import { AUTO_LOCALE, isLocale, LOCALE_COOKIE, LOCALE_COOKIE_OPTIONS, LOCALE_USER_COOKIE } from '@/i18n/locales'
+import { isManagerPage, isViewerOnly, needsViewerCheck, viewerMayWrite } from '@/lib/shared/business/viewerGuard'
 
 const PUBLIC_ROUTES = new Set([
     '/',
@@ -35,6 +36,8 @@ function redirectWithSupabaseCookies(
 
     return response;
 }
+
+export { needsViewerCheck }
 
 export async function updateSession(request: NextRequest) {
     let supabaseResponse = NextResponse.next({
@@ -89,13 +92,39 @@ export async function updateSession(request: NextRequest) {
     }
 
     const pathname = normalizePathname(request.nextUrl.pathname);
+
+    // Read only when needed: API writes and management pages.
+    const viewerOnly = async () => {
+        const { data, error } = await supabase.from('organization_memberships').select('role').eq('user_id', user!.id)
+        // Fail closed: a login whose memberships can't be read is treated as view-only.
+        return Boolean(error) || isViewerOnly((data ?? []).map((row) => String(row.role)))
+    }
+
+    // API writes: only the view-only client check runs here; each route still authenticates.
+    if (pathname.startsWith('/api/')) {
+        if (user && !viewerMayWrite(pathname)) {
+            if (await viewerOnly()) {
+                const refused = NextResponse.json({ success: false, error: { code: 'FORBIDDEN', message: 'View-only access' } }, { status: 403 })
+                supabaseResponse.cookies.getAll().forEach((cookie) => refused.cookies.set(cookie.name, cookie.value, cookie))
+                return refused
+            }
+        }
+        return supabaseResponse
+    }
+
     const isLoginPage = pathname.startsWith('/login');
     const isSignUpPage = pathname.startsWith('/sign-up');
-    const isPublicRoute = PUBLIC_ROUTES.has(pathname);
+    // Client sign-in links work before sign-in; the page itself never uses the link.
+    const isPublicRoute = PUBLIC_ROUTES.has(pathname) || /^\/invite\/[^/]+$/.test(pathname);
 
     // Handle unauthenticated user trying to access protected routes
     if (!user && !isLoginPage && !isSignUpPage && !isPublicRoute) {
         return redirectWithSupabaseCookies(request, supabaseResponse, '/login');
+    }
+
+    // A view-only client never sees management pages; its overview is the whole app for it.
+    if (user && isManagerPage(pathname) && await viewerOnly()) {
+        return redirectWithSupabaseCookies(request, supabaseResponse, '/dashboard');
     }
 
     // Keep auth pages out of the way for signed-in users, but allow public marketing pages.
