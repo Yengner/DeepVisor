@@ -43,6 +43,8 @@ describe('isManagerPage', () => {
     const { isManagerPage } = await import('./viewerGuard');
     expect(isManagerPage('/integration')).toBe(true);
     expect(isManagerPage('/clients/abc')).toBe(true);
+    expect(isManagerPage('/creatives/abc')).toBe(true);
+    expect(isManagerPage('/team')).toBe(false);
     expect(isManagerPage('/campaigns/quick')).toBe(true);
     expect(isManagerPage('/campaigns')).toBe(false);
     expect(isManagerPage('/campaigns/reports/abc')).toBe(false);

@@ -60,7 +60,18 @@ the operator is its owner through a membership marked `kind = 'managed'`.
   check). Screens hide actions through `components/clients/ViewOnly.tsx`; that is cosmetic, never
   the protection. Background refresh, the assistant and popups don't run for viewers.
 
-Not built: ending or transferring a client, team logins.
+- **Creatives** (`server/creatives`, tables `creatives`, `creative_assignments`, `creative_work_logs`,
+  server-only): the operator's filmers, photographers, editors and ad people. `/creatives` lists
+  them with contact details; `/creatives/<id>` edits the profile, assigns businesses and shows all
+  their work. Business details has a **Creative team** section to assign people and log work (what,
+  when, who, optional https link). Assigning and unassigning are logged automatically and private.
+  Every query is scoped to the operator's workspace; actions accept only businesses the operator owns.
+- **Your team** (`/team`): what the business owner sees on a client business: each creative's
+  name, role and photo, and work entries marked "Show to the business owner". Phone, email, rate,
+  private notes and private entries never load there. Creatives have no login (by design for now).
+
+Not built: ending or transferring a client, team logins, creative logins.
 Migrations: `supabase/migrations/20261126033445_client_businesses.sql` (applied 2026-11-25) and
-`20261201130214_client_access_and_contact.sql` (client links and the landing contact form, applied 2026-12-01). On a
+`20261201130214_client_access_and_contact.sql` (client links and the landing contact form, applied 2026-12-01),
+and `20261201234151_creatives.sql` (applied 2026-12-01). On a
 database without it, or without an `operator_workspaces` row, the feature stays hidden.

@@ -6,6 +6,9 @@ import OpenBusinessButton from '@/components/clients/OpenBusinessButton';
 import { EngagementForm, LinkedAccounts } from '@/components/clients/ClientForms';
 import { ClientAccess } from '@/components/clients/ClientAccess';
 import { loadClientAccess } from '@/lib/server/clients/invites';
+import { TeamPanel, WorkLogList } from '@/components/creatives/CreativeForms';
+import { listCreatives, loadBusinessTeam } from '@/lib/server/creatives/store';
+import { getOperator } from '@/lib/server/clients/operator';
 import { getRequiredAppContext } from '@/lib/server/actions/app/context';
 import { loadPortfolio } from '@/lib/server/clients/load';
 import { adsManagerLink } from '@/lib/shared/insights/health';
@@ -26,9 +29,12 @@ export default async function ClientPage({ params }: { params: Promise<{ busines
   if (!portfolio) redirect('/dashboard');
   const business = portfolio.businesses.find((item) => item.businessId === businessId);
   if (!business?.engagement) notFound();
-  const [t, tAccess, locale, access] = await Promise.all([
-    getTranslations('clients'), getTranslations('clients.access'), getLocale(),
+  const operator = await getOperator(user.id);
+  const [t, tAccess, tCreatives, locale, access, team, creatives] = await Promise.all([
+    getTranslations('clients'), getTranslations('clients.access'), getTranslations('creatives'), getLocale(),
     loadClientAccess(business.businessId).catch(() => null),
+    loadBusinessTeam(business.businessId, { ownerView: false }).catch(() => null),
+    operator ? listCreatives(operator.organizationId).catch(() => null) : null,
   ]);
   const synced = business.synced;
   const sync = synced ? {
@@ -55,6 +61,15 @@ export default async function ClientPage({ params }: { params: Promise<{ busines
           <p className={styles.muted}>{t('accounts.hint')}</p>
           <LinkedAccounts businessId={business.businessId} links={business.links.map((link) => ({ ...link, href: adsManagerLink(link.externalAccountId) }))} available={portfolio.unlinked} sync={sync} />
         </section>
+        {team && creatives && (
+          <section className={styles.card}>
+            <h2 className={styles.name}>{tCreatives('teamTitle')}</h2>
+            <p className={styles.muted}>{tCreatives('teamIntro')}</p>
+            <TeamPanel businessId={business.businessId} team={team.team} creatives={creatives.map(({ id, name, active }) => ({ id, name, active }))} />
+            <h3 className={styles.name}>{tCreatives('logTitle')}</h3>
+            <WorkLogList logs={team.logs} locale={locale} manage />
+          </section>
+        )}
         {access && (
           <section className={styles.card}>
             <h2 className={styles.name}>{tAccess('title')}</h2>
