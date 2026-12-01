@@ -4,7 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
-import { useViewOnly } from '@/components/clients/ViewOnly';
+import { useShowTeam, useViewOnly } from '@/components/clients/ViewOnly';
 import {
   ActionIcon,
   Avatar,
@@ -30,6 +30,8 @@ import { clientHandleSignOut } from '@/lib/client';
 import type { NotificationFeedItem } from '@/lib/shared';
 import {
   clientsNavItem,
+  creativesNavItem,
+  teamNavItem,
   isAppNavItemActive,
   mobileNavFor,
   primaryNavFor,
@@ -71,6 +73,7 @@ export default function MobileAppChromeClient({
   switcher = null,
 }: MobileAppChromeClientProps) {
   const viewOnly = useViewOnly();
+  const showTeam = useShowTeam();
   const t = useTranslations('nav');
   const router = useRouter();
   const pathname = usePathname();
@@ -100,7 +103,7 @@ export default function MobileAppChromeClient({
       pathname?.startsWith('/settings/')
     ));
 
-  const drawerNavItems = [...(switcher?.isOperator ? [clientsNavItem] : []), ...primaryNavFor(showAgency, viewOnly), ...secondaryNavItems];
+  const drawerNavItems = [...(switcher?.isOperator ? [clientsNavItem, creativesNavItem] : []), ...primaryNavFor(showAgency, viewOnly), ...(showTeam ? [teamNavItem] : []), ...secondaryNavItems];
   const activeDrawerRoute = drawerNavItems
     .filter((item) => isAppNavItemActive(pathname, item.route))
     .sort((left, right) => right.route.length - left.route.length)[0]?.route;

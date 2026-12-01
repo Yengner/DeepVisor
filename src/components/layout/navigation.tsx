@@ -10,10 +10,12 @@ import {
   IconPresentation,
   IconPuzzle,
   IconSettings,
+  IconUsers,
+  IconUsersGroup,
 } from '@tabler/icons-react';
 
 /** Message keys under `nav` in messages/*.json. */
-export type NavKey = 'overview' | 'clients' | 'leads' | 'agency' | 'agencyShort' | 'campaigns' | 'reports' | 'connections' | 'notifications' | 'notificationsShort' | 'profile' | 'settings';
+export type NavKey = 'overview' | 'clients' | 'creatives' | 'team' | 'leads' | 'agency' | 'agencyShort' | 'campaigns' | 'reports' | 'connections' | 'notifications' | 'notificationsShort' | 'profile' | 'settings';
 export type AppNavItem = {
   nameKey: NavKey;
   shortKey: NavKey;
@@ -26,6 +28,10 @@ export const agencyNavItem: AppNavItem = { nameKey: 'agency', shortKey: 'agency'
 
 /** All businesses: shown only to someone who manages client businesses. */
 export const clientsNavItem: AppNavItem = { nameKey: 'clients', shortKey: 'clients', icon: IconBuildingStore, route: '/clients' };
+/** Creatives: the operator's filmers, editors and ad people. Operators only. */
+export const creativesNavItem: AppNavItem = { nameKey: 'creatives', shortKey: 'creatives', icon: IconUsersGroup, route: '/creatives' };
+/** Your team: who works on this business and the work shared with its owner. Client businesses only. */
+export const teamNavItem: AppNavItem = { nameKey: 'team', shortKey: 'team', icon: IconUsers, route: '/team' };
 
 export const primaryNavItems: AppNavItem[] = [
   { nameKey: 'overview', shortKey: 'overview', icon: IconHome2, route: '/dashboard' },

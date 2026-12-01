@@ -12,6 +12,7 @@ import AccountSetupGate, { type AccountSetupState } from '@/components/integrati
 import { loadOverviewSync } from '@/lib/server/dashboard/overview/load';
 import AccountSignals from '@/components/integrations/AccountSignals';
 import { loadSwitcher } from '@/lib/server/clients/switcher';
+import { isManagedClient } from '@/lib/server/clients/operator';
 import BusinessTabSync from '@/components/clients/BusinessTabSync';
 import { ViewOnlyProvider } from '@/components/clients/ViewOnly';
 import Topbar from '@/components/layout/topBar/TopBar';
@@ -56,10 +57,12 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     : null;
 
   const switcher = await loadSwitcher(user.id).catch(() => null);
+  // "Your team" belongs to client businesses: their owner, and the operator looking at one.
+  const showTeam = viewOnly || await isManagedClient(businessId).catch(() => false);
   const showAssistant = assistantEnabled() && !viewOnly;
   const assistant = !showAssistant ? null : await loadAssistantAccount({ businessId, adAccountId: selection.selectedAdAccountId }).catch(() => null);
   return (
-    <ViewOnlyProvider viewOnly={viewOnly}>
+    <ViewOnlyProvider viewOnly={viewOnly} showTeam={showTeam}>
     <div className="app-platform-shell h-dvh flex flex-col" data-platform-theme={platformTheme}>
       <BusinessTabSync businessId={businessId} />
       <header className="app-platform-header w-full z-50 flex-shrink-0">
