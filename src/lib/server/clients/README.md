@@ -70,8 +70,18 @@ the operator is its owner through a membership marked `kind = 'managed'`.
   name, role and photo, and work entries marked "Show to the business owner". Phone, email, rate,
   private notes and private entries never load there. Creatives have no login (by design for now).
 
+- **Books** (`server/books`, table `ledger_entries`, server-only): money in from businesses and out
+  to creatives or expenses, each `due` or `paid` (with day and method). `/books` shows a month
+  (counted on the payment day), every amount still owed regardless of month, and the monthly fees
+  agreed in each engagement. Business details and each creative's page show their own payments.
+  Logging work with "Pay them" adds a `due` creative-pay entry linked to that job. Rules and totals
+  are pure in `shared/books/model.ts`. Actions accept only the operator's own businesses, creatives
+  and jobs. The fee form's "We make their content" is the existing `content_addon` flag.
+- **Navigation:** operators see an **Admin** group (All businesses, Creatives, Books) above **This
+  business** (what the business's owner sees). Owners and view-only clients see only the second.
+
 Not built: ending or transferring a client, team logins, creative logins.
 Migrations: `supabase/migrations/20261126033445_client_businesses.sql` (applied 2026-11-25) and
 `20261201130214_client_access_and_contact.sql` (client links and the landing contact form, applied 2026-12-01),
-and `20261201234151_creatives.sql` (applied 2026-12-01). On a
+`20261201234151_creatives.sql` (applied 2026-12-01) and `20261202003151_bookkeeping.sql` (applied 2026-12-02). On a
 database without it, or without an `operator_workspaces` row, the feature stays hidden.

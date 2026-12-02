@@ -97,13 +97,14 @@ export async function setAssignment(input: { operatorOrg: string; creativeId: st
   fail(logged.error);
 }
 
-export async function addWorkLog(input: { operatorOrg: string; businessId: string; creativeId: string | null; entry: WorkEntryInput; userId: string }): Promise<void> {
-  const { error } = await clientsDb().from('creative_work_logs').insert({
+export async function addWorkLog(input: { operatorOrg: string; businessId: string; creativeId: string | null; entry: WorkEntryInput; userId: string }): Promise<string> {
+  const { data, error } = await clientsDb().from('creative_work_logs').insert({
     operator_organization_id: input.operatorOrg, business_id: input.businessId, creative_id: input.creativeId, kind: 'work',
     happened_on: input.entry.happenedOn, summary: input.entry.summary, details: input.entry.details, link_url: input.entry.linkUrl,
     shared: input.entry.shared, created_by: input.userId,
-  });
+  }).select('id').single();
   fail(error);
+  return (data as { id: string }).id;
 }
 
 export async function setLogShared(operatorOrg: string, logId: string, shared: boolean): Promise<string | null> {

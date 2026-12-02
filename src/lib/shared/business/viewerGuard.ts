@@ -47,7 +47,7 @@ export function viewerMayWrite(pathname: string): boolean {
 
 /** Management pages a view-only client is sent away from (to its overview). */
 const MANAGER_PAGES = [
-  '/agency', '/calendar', '/clients', '/creatives', '/decisions', '/integration', '/onboarding', '/insights/preview',
+  '/agency', '/books', '/calendar', '/clients', '/creatives', '/decisions', '/integration', '/onboarding', '/insights/preview',
   '/campaigns/create', '/campaigns/drafts', '/campaigns/intelligence', '/campaigns/organize',
   '/campaigns/quick', '/campaigns/rerun', '/campaigns/reviews',
 ];

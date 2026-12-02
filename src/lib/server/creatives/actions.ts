@@ -5,10 +5,12 @@ import { requireUserId } from '@/lib/server/actions/user/session';
 import { listUserBusinesses } from '@/lib/server/actions/business/context';
 import { getOperator } from '@/lib/server/clients/operator';
 import { parseCreative, parseWorkEntry, type ParseError } from '@/lib/shared/creatives/model';
+import { parseAmount } from '@/lib/shared/books/model';
+import { addEntry } from '@/lib/server/books/store';
 import { addWorkLog, createCreative, deleteWorkLog, getCreative, setAssignment, setLogShared, updateCreative } from './store';
 
 /** `error` is a message key under `creatives.error`. */
-export type CreativeActionResult = { ok: true; id?: string } | { ok: false; error: ParseError | 'notAllowed' | 'failed' };
+export type CreativeActionResult = { ok: true; id?: string } | { ok: false; error: ParseError | 'amount' | 'notAllowed' | 'failed' };
 
 const uuid = (value: unknown): value is string => typeof value === 'string' && /^[0-9a-f-]{36}$/i.test(value);
 
@@ -70,12 +72,24 @@ export async function logWorkAction(businessId: unknown, creativeId: unknown, in
   const operator = await operatorFor();
   const business = operator && await ownedBusiness(operator.userId, businessId);
   if (!operator || !business) return { ok: false, error: 'notAllowed' };
-  const entry = parseWorkEntry(input ?? {}, new Date().toISOString().slice(0, 10));
+  const today = new Date().toISOString().slice(0, 10);
+  const entry = parseWorkEntry(input ?? {}, today);
   if (typeof entry === 'string') return { ok: false, error: entry };
+  // Optional: what the creative is owed for this job. It goes in the books as due.
+  const hasPay = typeof input?.payAmount === 'string' ? input.payAmount.trim() !== '' : input?.payAmount != null;
+  const payCents = hasPay ? parseAmount(input.payAmount) : null;
+  if (hasPay && (payCents === null || creativeId === null)) return { ok: false, error: 'amount' };
   return guarded(async () => {
     // The creative is optional (work by the agency itself), but must be one of the operator's.
     if (creativeId !== null && (!uuid(creativeId) || !(await getCreative(operator.org, creativeId)))) return { ok: false, error: 'notAllowed' };
-    await addWorkLog({ operatorOrg: operator.org, businessId: business, creativeId: creativeId as string | null, entry, userId: operator.userId });
+    const workLogId = await addWorkLog({ operatorOrg: operator.org, businessId: business, creativeId: creativeId as string | null, entry, userId: operator.userId });
+    if (payCents !== null && typeof creativeId === 'string') {
+      await addEntry(operator.org, {
+        direction: 'out', category: 'creative_pay', businessId: business, creativeId, workLogId, amountCents: payCents,
+        status: 'due', entryOn: entry.happenedOn, method: null, note: entry.summary.slice(0, 500),
+      }, operator.userId, today);
+      revalidatePath('/books');
+    }
     refresh(`/clients/${business}`, '/team', ...(creativeId ? [`/creatives/${creativeId}`] : []));
     return { ok: true };
   });

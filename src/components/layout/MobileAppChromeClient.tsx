@@ -16,6 +16,7 @@ import {
   NavLink,
   Portal,
   Stack,
+  Text,
   ThemeIcon,
 } from '@mantine/core';
 import {
@@ -29,9 +30,9 @@ import { BrandLockup, BrandMark } from '@/components/brand/Brand';
 import { clientHandleSignOut } from '@/lib/client';
 import type { NotificationFeedItem } from '@/lib/shared';
 import {
-  clientsNavItem,
-  creativesNavItem,
+  adminNavItems,
   teamNavItem,
+  type AppNavItem,
   isAppNavItemActive,
   mobileNavFor,
   primaryNavFor,
@@ -103,7 +104,43 @@ export default function MobileAppChromeClient({
       pathname?.startsWith('/settings/')
     ));
 
-  const drawerNavItems = [...(switcher?.isOperator ? [clientsNavItem, creativesNavItem] : []), ...primaryNavFor(showAgency, viewOnly), ...(showTeam ? [teamNavItem] : []), ...secondaryNavItems];
+  const adminItems = switcher?.isOperator ? adminNavItems : [];
+  const businessItems = [...primaryNavFor(showAgency, viewOnly), ...(showTeam ? [teamNavItem] : []), ...secondaryNavItems];
+  const drawerNavItems = [...adminItems, ...businessItems];
+  const renderDrawerItem = (item: AppNavItem) => {
+              const active = item.route === activeDrawerRoute;
+
+              return (
+              <NavLink
+                key={item.route}
+                label={t(item.nameKey)}
+                leftSection={
+                  <ThemeIcon
+                    variant={active ? 'filled' : 'light'}
+                    style={{
+                      backgroundColor: active
+                        ? accentColor
+                        : accentSoft,
+                      color: active ? '#fff' : accentStrong,
+                    }}
+                  >
+                    <item.icon size={18} />
+                  </ThemeIcon>
+                }
+                active={active}
+                onClick={() => navigate(item.route)}
+                styles={{
+                  root: {
+                    borderRadius: 6,
+                  },
+                  label: {
+                    color: textStrong,
+                    fontWeight: 700,
+                  },
+                }}
+              />
+              );
+            };
   const activeDrawerRoute = drawerNavItems
     .filter((item) => isAppNavItemActive(pathname, item.route))
     .sort((left, right) => right.route.length - left.route.length)[0]?.route;
@@ -191,53 +228,21 @@ export default function MobileAppChromeClient({
             variant="drawer"
           />
 
-          <Button
+          {!viewOnly && <Button
             leftSection={<IconPlus size={18} />}
             fullWidth
             justify="flex-start"
             onClick={() => navigate('/campaigns/create')}
           >
             {t('newCampaign')}
-          </Button>
+          </Button>}
 
           <Divider />
 
-          <Stack gap={4}>
-            {drawerNavItems.map((item) => {
-              const active = item.route === activeDrawerRoute;
-
-              return (
-              <NavLink
-                key={item.route}
-                label={t(item.nameKey)}
-                leftSection={
-                  <ThemeIcon
-                    variant={active ? 'filled' : 'light'}
-                    style={{
-                      backgroundColor: active
-                        ? accentColor
-                        : accentSoft,
-                      color: active ? '#fff' : accentStrong,
-                    }}
-                  >
-                    <item.icon size={18} />
-                  </ThemeIcon>
-                }
-                active={active}
-                onClick={() => navigate(item.route)}
-                styles={{
-                  root: {
-                    borderRadius: 6,
-                  },
-                  label: {
-                    color: textStrong,
-                    fontWeight: 700,
-                  },
-                }}
-              />
-              );
-            })}
-          </Stack>
+          {adminItems.length > 0 && <Text size="xs" fw={800} c="dimmed" px={6}>{t('adminSection')}</Text>}
+          {adminItems.length > 0 && <Stack gap={4}>{adminItems.map(renderDrawerItem)}</Stack>}
+          {adminItems.length > 0 && <><Divider /><Text size="xs" fw={800} c="dimmed" px={6}>{t('businessSection')}</Text></>}
+          <Stack gap={4}>{businessItems.map(renderDrawerItem)}</Stack>
 
           <Divider />
 
