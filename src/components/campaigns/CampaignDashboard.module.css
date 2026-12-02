@@ -121,7 +121,7 @@
 @media (max-width: 760px) {
   .titleBlock { width: 100%; }
   /* One swipeable row so the cards start above the fold. */
-  .summary { flex-wrap: nowrap; overflow-x: auto; gap: 8px; margin-inline: -4px; padding: 0 4px 4px; scroll-snap-type: x proximity; scrollbar-width: none; }
+  .summary { flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; gap: 8px; margin-inline: -4px; padding: 0 4px 4px; scroll-snap-type: x proximity; scrollbar-width: none; }
   .summary::-webkit-scrollbar { display: none; }
   .summaryTile { flex: 0 0 auto; min-width: 104px; padding: 8px 12px; scroll-snap-align: start; }
   .tileValue { font-size: 16px; }

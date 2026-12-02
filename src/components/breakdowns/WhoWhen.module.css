@@ -26,7 +26,7 @@
 .audienceChart { width: 100%; height: 260px; min-width: 0; }
 .tooltip { min-width: 150px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); font-size: 13px; }
 .tooltip div { display: flex; justify-content: space-between; gap: 18px; }
-.heatScroll { overflow-x: auto; padding: 3px; }
+.heatScroll { overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; padding: 3px; }
 .heatGrid { display: grid; grid-template-columns: 36px repeat(24, minmax(11px, 1fr)); gap: 6px 3px; min-width: 430px; }
 .heatRow { display: contents; }
 .hourLabel { overflow: visible; font-size: 11px; white-space: nowrap; color: var(--muted); }
