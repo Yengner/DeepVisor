@@ -21,7 +21,6 @@ import {
 } from '@mantine/core';
 import {
   IconLogout,
-  IconPlus,
   IconSettings,
   IconSparkles,
 } from '@tabler/icons-react';
@@ -228,14 +227,6 @@ export default function MobileAppChromeClient({
             variant="drawer"
           />
 
-          {!viewOnly && <Button
-            leftSection={<IconPlus size={18} />}
-            fullWidth
-            justify="flex-start"
-            onClick={() => navigate('/campaigns/create')}
-          >
-            {t('newCampaign')}
-          </Button>}
 
           <Divider />
 
