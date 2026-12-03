@@ -13,7 +13,14 @@ import { isPlaceholderEmail } from '@/lib/shared/clients/placeholderEmail';
  * Give a client a view-only page: make a one-time link and send it from your own phone or email.
  * The link is shown once, right after it's made; DeepVisor keeps only a hash of it.
  */
-export function ClientAccess({ businessId, businessName, access }: { businessId: string; businessName: string; access: Access }) {
+type Template = 'welcome' | 'renewed' | 'report';
+/** The words for each language, made on the server so a page in one language can be sent in the other. */
+export type AccessCopy = Record<'en' | 'es', {
+  presets: Record<Template, string>;
+  greetings: Record<Template, { title: string; body: string }>;
+}>;
+
+export function ClientAccess({ businessId, businessName, access, copy }: { businessId: string; businessName: string; access: Access; copy: AccessCopy }) {
   const t = useTranslations('clients.access');
   const locale = useLocale();
   const router = useRouter();
@@ -22,12 +29,15 @@ export function ClientAccess({ businessId, businessName, access }: { businessId:
   const [error, setError] = useState<string | null>(null);
   const [link, setLink] = useState<{ url: string; email: string } | null>(null);
   // The words that go with the link. Pick a preset, tweak it if you like; the private link is added under it.
-  const [template, setTemplate] = useState<'welcome' | 'renewed' | 'report'>('welcome');
-  const preset = (key: 'welcome' | 'renewed' | 'report') => t(`templates.${key}.text`, { business: businessName });
-  const [text, setText] = useState(() => preset('welcome'));
+  const [template, setTemplate] = useState<Template>('welcome');
+  // The language their page opens in, and the one the message is written in.
+  const [language, setLanguage] = useState<'en' | 'es'>(locale === 'es' ? 'es' : 'en');
+  const [text, setText] = useState(() => copy[locale === 'es' ? 'es' : 'en'].presets.welcome);
   // The page they land on greets them with the same words: the preset rides along in the link.
-  const tInvite = useTranslations('invite');
-  const sendUrl = link ? (template === 'welcome' ? link.url : `${link.url}?m=${template}`) : '';
+  const params = new URLSearchParams();
+  if (template !== 'welcome') params.set('m', template);
+  params.set('l', language);
+  const sendUrl = link ? `${link.url}?${params}` : '';
   const message = link ? `${text.trim()}\n\n${sendUrl}` : '';
   const date = (iso: string) => new Intl.DateTimeFormat(locale, { month: 'short', day: 'numeric' }).format(new Date(iso));
   const act = (work: () => Promise<{ ok: boolean }>) => start(async () => {
@@ -60,15 +70,19 @@ export function ClientAccess({ businessId, businessName, access }: { businessId:
 
       <Stack gap="xs">
         <Text fw={700} size="sm">{t('messageTitle')}</Text>
+        <Text size="xs" c="dimmed">{t('language')}</Text>
+        <SegmentedControl fullWidth size="sm" aria-label={t('language')} value={language}
+          onChange={(value) => { const next = value as 'en' | 'es'; setLanguage(next); setText(copy[next].presets[template]); }}
+          data={[{ value: 'en', label: 'English' }, { value: 'es', label: 'Español' }]} />
         <SegmentedControl fullWidth size="sm" aria-label={t('messageTitle')} value={template}
-          onChange={(value) => { const key = value as typeof template; setTemplate(key); setText(preset(key)); }}
+          onChange={(value) => { const key = value as Template; setTemplate(key); setText(copy[language].presets[key]); }}
           data={(['welcome', 'renewed', 'report'] as const).map((key) => ({ value: key, label: t(`templates.${key}.name`) }))} />
         <Textarea autosize minRows={4} maxRows={8} maxLength={600} aria-label={t('messageTitle')} value={text} onChange={(event) => setText(event.currentTarget.value)} />
         <Text size="sm" c="dimmed">{link ? sendUrl : t('linkGoesHere')}</Text>
         <Stack gap={2} p="sm" style={{ border: '1px solid var(--dv-card-border)', borderRadius: 12 }}>
           <Text size="xs" c="dimmed">{t('opensTo')}</Text>
-          <Text fw={700}>{template === 'welcome' ? tInvite('title', { business: businessName }) : tInvite(`${template}.title`, { business: businessName })}</Text>
-          <Text size="sm">{template === 'welcome' ? tInvite('body') : tInvite(`${template}.body`)}</Text>
+          <Text fw={700}>{copy[language].greetings[template].title}</Text>
+          <Text size="sm">{copy[language].greetings[template].body}</Text>
         </Stack>
       </Stack>
 

@@ -39,7 +39,8 @@
     "team": "Your team",
     "books": "Books",
     "adminSection": "Admin",
-    "businessSection": "This business"
+    "businessSection": "This business",
+    "menu": "Menu"
   },
   "metrics": {
     "spend": "Spend",
@@ -3118,7 +3119,8 @@
       "newLinkNoEmail": "New link. It works once and expires in 7 days.",
       "noEmail": "Link without an email",
       "openedByLink": "Someone who opened a link",
-      "emailHint": "Leave it empty to just send the link."
+      "emailHint": "Leave it empty to just send the link.",
+      "language": "Language of their page"
     }
   },
   "whoWhen": {

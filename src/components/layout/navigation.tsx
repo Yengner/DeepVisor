@@ -67,10 +67,12 @@ export function primaryNavFor(agency: boolean, viewOnly = false): AppNavItem[] {
   })();
   return viewOnly ? items.filter(item => !isManagerPage(item.route)) : items;
 }
-export function mobileNavFor(agency: boolean, viewOnly = false): AppNavItem[] {
-  if (!agency || viewOnly) return mobileBottomNavItems;
-  const at = mobileBottomNavItems.findIndex(item => item.route === '/dashboard') + 1;
-  return [...mobileBottomNavItems.slice(0, at), { ...agencyNavItem, shortKey: 'agencyShort' }, ...mobileBottomNavItems.slice(at)];
+/**
+ * The four tabs on phones. A fifth, "Menu", is drawn by the tab bar itself and opens the drawer, where
+ * Agency Control, Connections, the admin tools and account links live, so the bar is always five equal tabs.
+ */
+export function mobileNavFor(): AppNavItem[] {
+  return mobileBottomNavItems;
 }
 
 export function isAppNavItemActive(pathname: string | null, route: string): boolean {
