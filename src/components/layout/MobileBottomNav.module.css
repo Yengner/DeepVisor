@@ -14,13 +14,14 @@
   color: var(--dv-text-muted); font-size: 11px; font-weight: 600; line-height: 1.2; text-decoration: none;
   -webkit-tap-highlight-color: transparent; transition: color 150ms ease, transform 160ms var(--ease-out);
 }
+.menuTab { width: 100%; border: 0; background: none; font-family: inherit; cursor: pointer; }
 .tab::before {
   content: ''; position: absolute; top: -1px; left: 50%; width: 28px; height: 3px; border-radius: 0 0 3px 3px;
   background: var(--dv-primary); transform: translateX(-50%) scaleX(0);
   transition: transform 220ms var(--ease-out);
 }
-.tab[aria-current="page"] { color: var(--dv-primary-strong); font-weight: 700; }
-.tab[aria-current="page"]::before { transform: translateX(-50%) scaleX(1); }
+.tab[aria-current="page"], .menuTab[aria-current="true"] { color: var(--dv-primary-strong); font-weight: 700; }
+.tab[aria-current="page"]::before, .menuTab[aria-current="true"]::before { transform: translateX(-50%) scaleX(1); }
 .tab:active { transform: scale(.96); }
 .tab:focus-visible { outline: 3px solid var(--dv-primary); outline-offset: -3px; }
 .label { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

@@ -39,7 +39,8 @@
     "team": "Tu equipo",
     "books": "Cuentas",
     "adminSection": "Administración",
-    "businessSection": "Este negocio"
+    "businessSection": "Este negocio",
+    "menu": "Menú"
   },
   "metrics": {
     "spend": "Gasto",
@@ -3118,7 +3119,8 @@
       "newLinkNoEmail": "Nuevo enlace. Funciona una vez y vence en 7 días.",
       "noEmail": "Enlace sin correo",
       "openedByLink": "Alguien que abrió un enlace",
-      "emailHint": "Déjalo vacío para solo enviar el enlace."
+      "emailHint": "Déjalo vacío para solo enviar el enlace.",
+      "language": "Idioma de su página"
     }
   },
   "whoWhen": {

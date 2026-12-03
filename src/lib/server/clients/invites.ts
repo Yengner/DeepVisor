@@ -119,7 +119,7 @@ export type RedeemFailure = 'missing' | 'used' | 'revoked' | 'expired' | 'hasWor
  * (atomically, in `redeem_client_invite`), and returns a one-time sign-in token for that login.
  * The caller exchanges it for the session cookie.
  */
-export async function redeemInvite(token: string): Promise<{ ok: true; businessId: string; signInHash: string } | { ok: false; error: RedeemFailure }> {
+export async function redeemInvite(token: string): Promise<{ ok: true; businessId: string; userId: string; signInHash: string } | { ok: false; error: RedeemFailure }> {
   if (!isInviteToken(token)) return { ok: false, error: 'missing' };
   const tokenHash = hashInviteToken(token);
   const found = await clientsDb().from('client_invites').select('email,used_at,revoked_at,expires_at').eq('token_hash', tokenHash).maybeSingle();
@@ -145,5 +145,5 @@ export async function redeemInvite(token: string): Promise<{ ok: true; businessI
     if (message.includes('INVITE_NOT_FOUND')) return { ok: false, error: 'missing' };
     return { ok: false, error: 'failed' };
   }
-  return { ok: true, businessId: String(redeemed.data), signInHash: link.data.properties.hashed_token };
+  return { ok: true, businessId: String(redeemed.data), userId: link.data.user.id, signInHash: link.data.properties.hashed_token };
 }

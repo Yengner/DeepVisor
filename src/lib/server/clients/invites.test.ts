@@ -61,7 +61,7 @@ describe('redeemInvite', () => {
   });
 
   it('makes the person a viewer and returns a sign-in token', async () => {
-    expect(await redeemInvite(token)).toEqual({ ok: true, businessId: 'biz-1', signInHash: 'signin-hash' });
+    expect(await redeemInvite(token)).toEqual({ ok: true, businessId: 'biz-1', userId: 'user-1', signInHash: 'signin-hash' });
     expect(m.rpc).toHaveBeenCalledWith('redeem_client_invite', { p_token_hash: hashInviteToken(token), p_user: 'user-1' });
   });
 

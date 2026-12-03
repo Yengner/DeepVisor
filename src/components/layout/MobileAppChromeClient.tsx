@@ -21,6 +21,7 @@ import {
 } from '@mantine/core';
 import {
   IconLogout,
+  IconMenu2,
   IconSettings,
   IconSparkles,
 } from '@tabler/icons-react';
@@ -252,7 +253,7 @@ export default function MobileAppChromeClient({
       <Portal>
         <nav className={`${bottomNav.bar} md:hidden`} aria-label={t('primaryMobileNavigation')}>
           <ul className={bottomNav.list}>
-            {mobileNavFor(showAgency, viewOnly).map((item) => {
+            {mobileNavFor().map((item) => {
               const active = isMobileBottomItemActive(item.route);
               const unread = item.route === '/notifications' ? notificationCount : 0;
 
@@ -273,6 +274,13 @@ export default function MobileAppChromeClient({
                 </li>
               );
             })}
+            <li>
+              <button type="button" className={`${bottomNav.tab} ${bottomNav.menuTab}`} aria-haspopup="dialog" aria-expanded={drawerOpened}
+                aria-current={drawerOpened ? 'true' : undefined} onClick={() => setDrawerOpened(true)}>
+                <span className={bottomNav.icon}><IconMenu2 size={22} stroke={drawerOpened ? 2.1 : 1.7} aria-hidden /></span>
+                <span className={bottomNav.label}>{t('menu')}</span>
+              </button>
+            </li>
           </ul>
         </nav>
       </Portal>

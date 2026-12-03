@@ -4,7 +4,7 @@ import { getLocale, getTranslations } from 'next-intl/server';
 import DesignSurface from '@/components/design/DesignSurface';
 import OpenBusinessButton from '@/components/clients/OpenBusinessButton';
 import { EngagementForm, LinkedAccounts } from '@/components/clients/ClientForms';
-import { ClientAccess } from '@/components/clients/ClientAccess';
+import { ClientAccess, type AccessCopy } from '@/components/clients/ClientAccess';
 import { loadClientAccess } from '@/lib/server/clients/invites';
 import { TeamPanel, WorkLogList } from '@/components/creatives/CreativeForms';
 import { listCreatives, loadBusinessTeam } from '@/lib/server/creatives/store';
@@ -40,6 +40,19 @@ export default async function ClientPage({ params }: { params: Promise<{ busines
     operator ? listCreatives(operator.organizationId).catch(() => null) : null,
     operator && business.engagement ? listEntries(operator.organizationId, { businessId: business.businessId }).catch(() => null) : null,
   ]);
+  // The link's words in both languages, so a page in one language can be sent in the other.
+  const copy = Object.fromEntries(await Promise.all((['en', 'es'] as const).map(async (lng) => {
+    const [a, i] = await Promise.all([getTranslations({ locale: lng, namespace: 'clients.access' }), getTranslations({ locale: lng, namespace: 'invite' })]);
+    const b = { business: business.name };
+    return [lng, {
+      presets: { welcome: a('templates.welcome.text', b), renewed: a('templates.renewed.text', b), report: a('templates.report.text', b) },
+      greetings: {
+        welcome: { title: i('title', b), body: i('body') },
+        renewed: { title: i('renewed.title', b), body: i('renewed.body') },
+        report: { title: i('report.title', b), body: i('report.body') },
+      },
+    }];
+  }))) as AccessCopy;
   const synced = business.synced;
   const sync = synced ? {
     accountNumber: accountNumber(synced.externalAccountId) ?? '',
@@ -78,7 +91,7 @@ export default async function ClientPage({ params }: { params: Promise<{ busines
           <section className={styles.card}>
             <h2 className={styles.name}>{tAccess('title')}</h2>
             <p className={styles.muted}>{tAccess('intro')}</p>
-            <ClientAccess businessId={business.businessId} businessName={business.name} access={access} />
+            <ClientAccess businessId={business.businessId} businessName={business.name} access={access} copy={copy} />
           </section>
         )}
         {payments && (

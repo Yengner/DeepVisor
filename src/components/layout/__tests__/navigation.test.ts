@@ -13,9 +13,10 @@ it('places Reports after Campaigns and account links below the divider', () => {
 
 it('hides Agency Control unless the server enables it', () => {
   expect(primaryNavFor(false).some(item => item.route === '/agency')).toBe(false);
-  expect(mobileNavFor(false).some(item => item.route === '/agency')).toBe(false);
+  expect(mobileNavFor().some(item => item.route === '/agency')).toBe(false);
   expect(primaryNavFor(true).map(item => item.route)).toEqual(['/dashboard', '/agency', '/campaigns', '/reports', '/integration']);
-  expect(mobileNavFor(true).map(item => en.nav[item.shortKey])).toEqual(['Overview', 'Agency', 'Campaigns', 'Reports', 'Alerts']);
+  // Agency Control lives in the Menu drawer on phones, so the bar stays four tabs plus Menu.
+  expect(mobileNavFor().map(item => en.nav[item.shortKey])).toEqual(['Overview', 'Campaigns', 'Reports', 'Alerts']);
 });
 
 it('places decision review under Agency Control across desktop and mobile navigation', () => {
