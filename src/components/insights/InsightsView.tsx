@@ -116,7 +116,7 @@ function Metrics({ spend, results, cpr, currency, comparison, comparisonLabel }:
 }
 
 const KIND_ICON: Record<LifecycleKind, typeof Info> = {
-  ended: Flag, active: CirclePlay, resumed: CirclePlay, paused: CirclePause, interrupted: CirclePause,
+  ended: Flag, active: CirclePlay, resumed: CirclePlay, renewed: CirclePlay, paused: CirclePause, interrupted: CirclePause,
   archived: Archive, rejected: AlertTriangle, update: Info,
 };
 
@@ -176,7 +176,7 @@ function Creative({ card, currency, timezone, preview = false }: { card: Lifecyc
         {creative?.image && <div className={styles.lifecycleCreative}><Image src={creative.image} alt={creative.name} width={72} height={92} unoptimized onError={e => { e.currentTarget.parentElement!.style.display = 'none'; }} />{ended && <span>{t('endedBadge')}</span>}</div>}
         <div><h3>{b.title}</h3><p>{ended ? t('endedExplanation') : explain(b.explanation)}</p></div>
       </div>
-      {(kind === 'active' || kind === 'resumed') && <RunPlan card={card} currency={currency} />}
+      {(kind === 'active' || kind === 'resumed' || kind === 'renewed') && <RunPlan card={card} currency={currency} />}
       {b.provenance === 'reconstructed' && <p className={styles.notice}>{t('reconstructed')}</p>}
       {!(ended && noMetrics) && <p className={styles.metricsRange}>{t('totals', { range: f.dayRange(b.since, b.until) })}</p>}
       {!(ended && noMetrics) && <Metrics spend={b.spend} results={b.results} cpr={b.cpr} currency={currency} />}

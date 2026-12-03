@@ -1287,7 +1287,8 @@
       "rejected": "Rechazado por Meta",
       "update": "Cambio en tu publicidad",
       "adEnded": "El anuncio terminó",
-      "deliveryEnded": "La entrega terminó"
+      "deliveryEnded": "La entrega terminó",
+      "renewed": "Anuncio renovado"
     },
     "affectedAds": "{count, plural, one {# anuncio afectado} other {# anuncios afectados}}",
     "affected": "{count} afectados",
@@ -1326,7 +1327,8 @@
       "rejected": "que lo rechazaran",
       "active": "que empezara",
       "resumed": "que volviera a empezar",
-      "update": "este cambio"
+      "update": "este cambio",
+      "renewed": "se renovó"
     },
     "leadUp": {
       "title": "Los {days} días antes de {event}",
@@ -1451,7 +1453,8 @@
         "paused": "{subject, select, one {Se pausó un anuncio} many {Se pausaron {count} anuncios} other {Se pausó tu publicidad}}",
         "interrupted": "{subject, select, one {Se detuvo la entrega de un anuncio} many {Se detuvo la entrega de {count} anuncios} other {Se interrumpió la entrega}}",
         "archived": "{subject, select, one {Se archivó un anuncio} many {Se archivaron {count} anuncios} other {Se archivó tu publicidad}}",
-        "rejected": "{subject, select, many {Meta rechazó {count} anuncios} other {Meta rechazó un anuncio}}"
+        "rejected": "{subject, select, many {Meta rechazó {count} anuncios} other {Meta rechazó un anuncio}}",
+        "renewed": "{subject, select, one {Se renovó un anuncio} many {Se renovaron {count} anuncios} other {Se renovó tu publicidad}}"
       }
     },
     "data": {
@@ -2887,7 +2890,8 @@
     "archivedAds": "Meta reporta que esta publicidad está archivada o eliminada.",
     "archivedNamed": "Meta reporta que {name} fue archivado o eliminado.",
     "interrupted": "La entrega está interrumpida porque {name} está en pausa.",
-    "unavailable": "Cambió la elegibilidad de entrega. La evidencia disponible no permite establecer una causa más específica."
+    "unavailable": "Cambió la elegibilidad de entrega. La evidencia disponible no permite establecer una causa más específica.",
+    "renewed": "Este anuncio se renovó con una nueva fecha de fin. Meta ahora lo reporta como activo. No se garantizan la entrega ni los resultados."
   },
   "profileErrors": {
     "invalidProfile": "Escribe tu nombre y apellido (hasta 100 caracteres) y, si quieres, un teléfono válido.",

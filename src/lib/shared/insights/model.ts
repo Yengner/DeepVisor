@@ -171,6 +171,7 @@ const CHANGE_EN: Record<string, (v: Record<string, string | number>) => string> 
  ended:v=>`${SUBJECT_EN(v)} reached ${v.subject==='many'?'their':'its'} scheduled end`,
  active:v=>`${SUBJECT_EN(v)} ${v.subject==='many'?'are':'is'} now active`,
  resumed:v=>`${SUBJECT_EN(v)} ${v.subject==='many'?'are':'is'} active again`,
+ renewed:v=>`${SUBJECT_EN(v)} ${v.subject==='many'?'were':'was'} renewed`,
  paused:v=>`${SUBJECT_EN(v)} ${v.subject==='many'?'were':'was'} paused`,
  interrupted:v=>v.subject==='all'?'Delivery was interrupted':`Delivery stopped for ${v.subject==='one'?'an ad':`${v.count} ads`}`,
  archived:v=>`${SUBJECT_EN(v)} ${v.subject==='many'?'were':'was'} archived`,
@@ -200,7 +201,7 @@ export function unresolvedEvidence(previous:IssueEvidence[],entities:Observation
  return previous.filter(i=>!keys.has(i.key)&&i.entities.some(open)).map(i=>({...i,_unobserved:true}));
 }
 
-export type LifecycleKind = 'ended' | 'active' | 'resumed' | 'paused' | 'interrupted' | 'archived' | 'rejected' | 'update';
+export type LifecycleKind = 'ended' | 'active' | 'resumed' | 'renewed' | 'paused' | 'interrupted' | 'archived' | 'rejected' | 'update';
 /**
  * Presentation-only label for a lifecycle card, read from the fixed explanations written by
  * lifecycle/model.ts (and the observed status they describe). Unrecognized text stays a generic
@@ -213,12 +214,13 @@ export function lifecycleKind(card: LifecycleCard): LifecycleKind {
  if(/interrupted/i.test(text))return 'interrupted';
  if(/archived or deleted/i.test(text))return 'archived';
  if(/as paused/i.test(text))return 'paused';
+ if(/was renewed/i.test(text))return 'renewed';
  if(/active again/i.test(text))return 'resumed';
  if(/as active/i.test(text))return 'active';
  return 'update';
 }
 export const LIFECYCLE_LABEL: Record<LifecycleKind, string> = {
- ended:'Scheduled end reached', active:'Now active', resumed:'Active again', paused:'Paused',
+ ended:'Scheduled end reached', active:'Now active', resumed:'Active again', renewed:'Ad renewed', paused:'Paused',
  interrupted:'Delivery interrupted', archived:'Archived or deleted', rejected:'Rejected by Meta', update:'Advertising update',
 };
 

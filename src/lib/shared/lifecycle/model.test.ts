@@ -34,3 +34,22 @@ it('groups parent resumption without duplicating child activation cards',()=>{
  const campaign={...base,id:'campaign',level:'campaign',parent:null};
  expect(changes([{...campaign,configured:'PAUSED',effective:'PAUSED'},{...base,effective:'CAMPAIGN_PAUSED'}],[campaign,base],before,at)).toMatchObject([{kind:'resumed',root:'campaign',affected:['ad']}]);
 });
+
+// A rerun that only moves the end date: the ad, its set and campaign were ACTIVE all along, the old end had passed.
+const ended={...base,end:'2026-11-10T21:00:00.000Z'};
+const renewedAt='2026-12-03T01:41:00.000Z',renewedBefore='2026-12-03T01:09:00.000Z';
+it('detects a rerun that only extends an ended ad as renewed',()=>{
+ const set={...ended,id:'set',level:'adset',parent:'campaign'},campaign={...ended,id:'campaign',level:'campaign',parent:null,end:null};
+ const extended={end:'2026-12-18T01:00:00.000Z'};
+ const events=changes([ended,set,campaign],[{...ended,...extended},{...set,...extended},campaign],renewedBefore,renewedAt);
+ expect(events).toHaveLength(1);
+ expect(events[0]).toMatchObject({kind:'renewed',root:'set',affected:['ad']});
+ expect(events[0].explanation).toMatch(/was renewed/);
+});
+it('does not call a still-running extension, or an unchanged ended ad, a renewal',()=>{
+ const running={...base,end:'2026-12-10T21:00:00.000Z'};
+ expect(changes([running],[{...running,end:'2026-12-20T21:00:00.000Z'}],renewedBefore,renewedAt)).toEqual([]);
+ expect(changes([ended],[ended],renewedBefore,renewedAt)).toEqual([]);
+ // Paused with a new end is a resume, not a renewal.
+ expect(changes([{...ended,configured:'PAUSED',effective:'PAUSED'}],[{...ended,end:'2026-12-18T01:00:00.000Z'}],renewedBefore,renewedAt)[0].kind).toBe('resumed');
+});

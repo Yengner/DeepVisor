@@ -15,6 +15,7 @@ const RULES: Array<{ key: string; pattern: RegExp }> = [
   { key: 'scheduledEnd', pattern: /^The saved scheduled end has been reached\. This alone does not confirm (?:the exact time delivery|when delivery) stopped\.$/ },
   { key: 'activeAds', pattern: /^Meta now reports this advertising as active\. Delivery and results are not guaranteed\.$/ },
   { key: 'activeNamed', pattern: /^Meta now reports ([\s\S]+) as active\. Delivery and results are not guaranteed\.$/ },
+  { key: 'renewed', pattern: /^This ad was renewed with a new end date\. Meta now reports it as active\. Delivery and results are not guaranteed\.$/ },
   { key: 'pausedAd', pattern: /^Meta now reports this ad as paused\.$/ },
   { key: 'pausedNamed', pattern: /^Meta now reports ([\s\S]+) as paused\.$/ },
   { key: 'archivedAds', pattern: /^Meta reports this advertising as archived or deleted\.$/ },

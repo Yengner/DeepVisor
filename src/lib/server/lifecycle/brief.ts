@@ -42,7 +42,7 @@ export async function lifecycleBrief(business:string,account:string,id:string,re
  const dailyBudget=owner?.dailyBudget!=null?owner.dailyBudget/factor:null,lifetimeBudget=owner?.lifetimeBudget!=null?owner.lifetimeBudget/factor:null;
  const endDay=ad?.end?accountToday(a.data.timezone,new Date(ad.end)):null;
  const remainingDays=endDay?Math.max(0,Math.floor((Date.parse(endDay)-Date.parse(until))/86400000)):0;
- const planned=['activated','resumed'].includes(e.kind)&&dailyBudget!==null&&remainingDays>0?dailyBudget*remainingDays:null;
+ const planned=['activated','resumed','renewed'].includes(e.kind)&&dailyBudget!==null&&remainingDays>0?dailyBudget*remainingDays:null;
  let projection:ReturnType<typeof forecast>=null;
  if(planned!==null&&owner){
   const history=await readAllPages((from,to)=>db.from('report_entity_daily_v').select('day,spend,leads,messages,calls,currency_code').eq('business_id',business).eq('ad_account_id',account).eq('entity_external_id',owner.id).eq('entity_level',owner.level).gte('day',shiftReportDay(until,-28)).lt('day',until).order('day').range(from,to),{nullDataError:'Projection history unavailable'});
