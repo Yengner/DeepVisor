@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import Link from "next/link";
 import { Tooltip } from '@mantine/core';
 import type { PeriodContext } from "@/lib/server/dashboard/insights/compare";
 import type { ControlPerformance } from "@/lib/server/dashboard/overview/controlModel";
@@ -115,10 +116,11 @@ function KpiValue({ shown, exact, value, polarity, details }: {
  * is behind the page's ⓘ, so the cards carry only the figure. `note` adds a line to the Results help
  * (the weekly appointments the owner reported).
  */
-export default function ControlMetrics({ view, note = null }: { view: ControlPerformance & { context?: PeriodContext }; note?: ReactNode }) {
+export default function ControlMetrics({ view, note = null }: { view: ControlPerformance & { context?: PeriodContext; yesterday?: { spend: number | null; results: number | null; costPerResult: number | null } | null }; note?: ReactNode }) {
   const reference = view.context?.reference ?? null;
   const referenceLabel = view.context?.referenceLabel ?? null;
   const { labels, help, appsNote, t } = useMetricLabels(view.result);
+  const yesterday = view.yesterday ?? null;
   return (
     <>
       <dl className={classes.kpis}>
@@ -142,6 +144,14 @@ export default function ControlMetrics({ view, note = null }: { view: ControlPer
           </div>
         ))}
       </dl>
+      {yesterday && yesterday.spend !== null && yesterday.spend > 0 ? (
+        <p className={classes.quiet}>
+          {yesterday.costPerResult !== null
+            ? t("recap.yesterday", { spent: metricValue("spend", yesterday.spend, view.currency), results: t("recap.yesterdayResults", { count: yesterday.results ?? 0 }), cost: metricValue("costPerResult", yesterday.costPerResult, view.currency) })
+            : t("recap.yesterdayNoCost", { spent: metricValue("spend", yesterday.spend, view.currency), results: t("recap.yesterdayResults", { count: yesterday.results ?? 0 }) })}
+          {" · "}<Link href="/reports">{t("recap.lastReport")}</Link>
+        </p>
+      ) : null}
     </>
   );
 }

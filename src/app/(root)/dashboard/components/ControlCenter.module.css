@@ -1343,3 +1343,5 @@ article.adCard { position: relative; cursor: default; }
   .workspaceHeader > div:first-child { padding-right: 52px; }
   .infoSlot { position: absolute; top: 0; right: 0; }
 }
+
+.quiet a { color: var(--dv-primary-strong); font-weight: 650; text-underline-offset: 3px; }

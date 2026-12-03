@@ -1,6 +1,8 @@
 'use client';
 
 import { useMemo, useState } from 'react';
+import Link from 'next/link';
+import { useTranslations } from 'next-intl';
 import { ActionIcon, Button, Drawer, Menu, Popover, Switch, Tooltip } from '@mantine/core';
 import { useMediaQuery } from '@mantine/hooks';
 import { DatePicker } from '@mantine/dates';
@@ -59,6 +61,7 @@ export default function ReportsHeader({
 }: ReportsHeaderProps) {
   const { query, meta } = payload;
   const f = useReportFormat(), t = f.t;
+  const tRecap = useTranslations('recap');
   const rangeValue = useMemo(
     () => [query.dateFrom ? parseLocalDate(query.dateFrom) : null, query.dateTo ? parseLocalDate(query.dateTo) : null] as [Date | null, Date | null],
     [query.dateFrom, query.dateTo]
@@ -184,6 +187,7 @@ export default function ReportsHeader({
     <header className={classes.header}>
       <div className={classes.headerTop}>
         <div>
+          <Link href={isDemo ? '/reports?demo=1' : '/reports'} style={{ fontSize: 14, fontWeight: 650, color: 'var(--dv-primary-strong)', textUnderlineOffset: 4 }}>‹ {tRecap('backToReport')}</Link>
           <div className={classes.titleRow}>
             <h1 className={classes.title}>{t('header.title')}</h1>
             {isDemo ? <span className={classes.demoBadge}>{t('header.demo')}</span> : null}

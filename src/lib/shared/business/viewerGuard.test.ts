@@ -49,6 +49,8 @@ describe('isManagerPage', () => {
     expect(isManagerPage('/campaigns')).toBe(false);
     expect(isManagerPage('/campaigns/reports/abc')).toBe(false);
     expect(isManagerPage('/dashboard')).toBe(false);
+    expect(isManagerPage('/reports')).toBe(false);
+    expect(isManagerPage('/reports/details')).toBe(false);
     expect(isManagerPage('/clientsx')).toBe(false);
   });
 });

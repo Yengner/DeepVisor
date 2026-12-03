@@ -127,7 +127,7 @@ export function evaluateMetaAccountSignals(
       recommendedAction: buildRecommendedAction({
         type: 'review_report',
         label: 'Review historic account performance',
-        href: '/reports',
+        href: '/reports/details',
         destination: 'reports',
       }),
     });
@@ -199,7 +199,7 @@ export function evaluateMetaAccountSignals(
       recommendedAction: buildRecommendedAction({
         type: 'investigate_efficiency',
         label: 'Investigate efficiency drop',
-        href: '/reports',
+        href: '/reports/details',
         destination: 'reports',
       }),
     });

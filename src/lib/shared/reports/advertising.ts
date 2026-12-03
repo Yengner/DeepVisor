@@ -27,6 +27,6 @@ export function reportDrilldownHref(href: string | null | undefined, demo: boole
   if (!href?.startsWith('/') || href.startsWith('//')) return null;
   const url = new URL(href, 'https://deepvisor.invalid');
   if (demo) url.searchParams.set('demo', '1');
-  if (url.pathname === '/reports') url.hash = 'advertising';
+  if (url.pathname === '/reports/details') url.hash = 'advertising';
   return `${url.pathname}${url.search}${url.hash}`;
 }

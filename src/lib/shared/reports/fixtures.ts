@@ -117,20 +117,20 @@ export function buildReportFixture(scenario: ReportFixtureScenario = 'healthy'):
   if (!['empty', 'failed'].includes(scenario)) {
     const campaign = payload.breakdown.rows[0];
     campaign.drilldownLabel = 'Ad sets';
-    campaign.drilldownHref = `/reports?demo=1&campaign_id=fixture-campaign&date_from=${payload.query.dateFrom}&date_to=${payload.query.dateTo}`;
-    payload.ranking.sameCampaignAdsets = [{ ...campaign, id: 'fixture-set', name: 'Synthetic prospecting', level: 'adset', drilldownLabel: 'Ads', drilldownHref: `/reports?demo=1&adset_id=fixture-set&date_from=${payload.query.dateFrom}&date_to=${payload.query.dateTo}` }];
+    campaign.drilldownHref = `/reports/details?demo=1&campaign_id=fixture-campaign&date_from=${payload.query.dateFrom}&date_to=${payload.query.dateTo}`;
+    payload.ranking.sameCampaignAdsets = [{ ...campaign, id: 'fixture-set', name: 'Synthetic prospecting', level: 'adset', drilldownLabel: 'Ads', drilldownHref: `/reports/details?demo=1&adset_id=fixture-set&date_from=${payload.query.dateFrom}&date_to=${payload.query.dateTo}` }];
     payload.ranking.topAdAccountAds = [0, 1].map(i => {
       const portion = (value: number) => i === 0 ? Math.floor(value * .6) : value - Math.floor(value * .6);
       const metrics = aggregateReportMetrics([{ spend: portion(payload.summary.spend), impressions: portion(payload.summary.impressions), clicks: portion(payload.summary.clicks), inline_link_clicks: portion(payload.summary.linkClicks), leads: portion(payload.summary.conversion), messages: 0, calls: 0, currency_code: 'USD' }]);
       return { ...campaign, ...metrics, id: `fixture-ad-${i}`, name: `Synthetic creative ${i + 1}`, level: 'ad' as const, primaryContext: 'Synthetic prospecting', secondaryContext: 'Synthetic acquisition',
         creativePreview: { image: `https://fixtures.invalid/reports/creative-${i}.png`, fallbackImage: null, kind: 'image' as const },
-        creativeContext: 'Isolated creative preview fixture', drilldownLabel: 'Ad report', drilldownHref: `/reports?demo=1&ad_id=fixture-ad-${i}&date_from=${payload.query.dateFrom}&date_to=${payload.query.dateTo}` };
+        creativeContext: 'Isolated creative preview fixture', drilldownLabel: 'Ad report', drilldownHref: `/reports/details?demo=1&ad_id=fixture-ad-${i}&date_from=${payload.query.dateFrom}&date_to=${payload.query.dateTo}` };
     });
     payload.findings = [{ id: 'fixture-finding', findingType: 'efficiency_drop_vs_delivery', severity: 'warning', confidence: 'medium', status: 'active',
       title: 'Synthetic efficiency observation', summary: 'Saved fixture evidence for historical review.', reason: 'This synthetic observation exercises the evidence inspector.',
       adsetId: 'fixture-set', campaignId: 'fixture-campaign', detectedAt: '2026-10-14T16:00:00Z', firstDetectedAt: '2026-10-14T16:00:00Z', lastDetectedAt: '2026-10-14T16:00:00Z', resolvedAt: null, dismissedAt: null, convertedToQueueAt: null,
       metricSnapshot: { periodStart: '2026-10-01', periodEnd: '2026-10-07', spend: 700, results: 70, costPerResult: 10, ctr: 2.5, occurrenceCount: 7 },
-      actionLabel: null, actionHref: null, reportHref: '/reports?demo=1&date_from=2026-10-01&date_to=2026-10-07' }];
+      actionLabel: null, actionHref: null, reportHref: '/reports/details?demo=1&date_from=2026-10-01&date_to=2026-10-07' }];
   }
   return payload;
 }

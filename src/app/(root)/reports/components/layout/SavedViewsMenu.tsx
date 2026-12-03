@@ -103,7 +103,7 @@ export function SavedViewsMenu({ rollingPreset, isDemo }: { rollingPreset: 7 | 3
             : !views.length ? <Text size="sm" c="dimmed" px="sm" pb="xs">{t('empty')}</Text>
             : views.map(view => (
               <div key={view.id} className={classes.savedView}>
-                <Menu.Item component="a" href={`/reports?${view.query}`} className={classes.savedViewLink}>
+                <Menu.Item component="a" href={`/reports/details?${view.query}`} className={classes.savedViewLink}>
                   <span className={classes.savedViewName}>{view.name}</span>
                   <span className={classes.savedViewMeta}>{savedViewRangeLabel(view.query)}{view.isMine ? '' : t('shared')}</span>
                 </Menu.Item>

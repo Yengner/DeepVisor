@@ -92,7 +92,7 @@ describe('advertising and evidence models', () => {
     expect(advertisingGroups(buildReportFixture()).find(g => g.key === 'ads')?.rows).toHaveLength(2);
   });
   it('preserves demo isolation, dates and section on drilldowns and rejects unsafe links', () => {
-    expect(reportDrilldownHref('/reports?ad_id=x&date_from=2026-10-01', true)).toBe('/reports?ad_id=x&date_from=2026-10-01&demo=1#advertising');
+    expect(reportDrilldownHref('/reports/details?ad_id=x&date_from=2026-10-01', true)).toBe('/reports/details?ad_id=x&date_from=2026-10-01&demo=1#advertising');
     expect(reportDrilldownHref('//evil.example', false)).toBeNull();
     expect(reportDrilldownHref('javascript:alert(1)', false)).toBeNull();
   });

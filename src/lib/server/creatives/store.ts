@@ -139,3 +139,15 @@ export async function loadBusinessTeam(businessId: string, view: { ownerView: bo
     .sort((a, b) => a.name.localeCompare(b.name));
   return { team, logs: (entries.data as LogRow[]).map(toLog) };
 }
+
+/** Work entries the owner may see for one period: shared, real work only. Private entries never leave here. */
+export async function listSharedWork(businessId: string, from: string, to: string) {
+  const { data, error } = await clientsDb().from('creative_work_logs')
+    .select('happened_on,summary,link_url,creatives(name,photo_url)')
+    .eq('business_id', businessId).eq('shared', true).eq('kind', 'work')
+    .gte('happened_on', from).lte('happened_on', to)
+    .order('happened_on', { ascending: true }).order('created_at', { ascending: true }).limit(50);
+  fail(error);
+  return (data as unknown as Array<{ happened_on: string; summary: string; link_url: string | null; creatives: { name: string; photo_url: string | null } | null }>)
+    .map((row) => ({ day: row.happened_on, who: row.creatives?.name ?? null, photoUrl: row.creatives?.photo_url ?? null, summary: row.summary, linkUrl: row.link_url }));
+}
