@@ -1,5 +1,6 @@
 "use client";
-import { useState } from "react";
+import { useMemo, useState } from "react";
+import { useLocale } from "next-intl";
 import { SegmentedControl } from "@mantine/core";
 import {
   CartesianGrid,
@@ -12,6 +13,8 @@ import {
   YAxis,
 } from "recharts";
 import type { TrendPoint } from "@/lib/server/dashboard/overview/types";
+import type { HourlyTrendPoint } from "@/lib/shared/reports/hourlyTrend";
+import { formatDayLong, formatDayShort, hourAxisLabel } from "@/lib/shared/utils/dayLabels";
 import classes from "./Overview.module.css";
 
 const labels = {
@@ -23,11 +26,22 @@ const labels = {
 export default function OverviewTrend({
   points,
   currency,
+  hourly = null,
 }: {
   points: TrendPoint[];
   currency: string | null;
+  /** Today by the hour against yesterday (running totals). When given, it replaces the daily chart. */
+  hourly?: HourlyTrendPoint[] | null;
 }) {
+  const locale = useLocale();
   const [metric, setMetric] = useState<keyof typeof labels>("results");
+  const byHour = hourly !== null;
+  const hourMetric = metric === "ctr" ? "results" : metric;
+  const rows = useMemo(
+    () => (hourly ?? []).map((p) => ({ x: hourAxisLabel(p.hour), current: p.today[hourMetric], previous: p.yesterday[hourMetric] })),
+    [hourly, hourMetric],
+  );
+  const lastHour = rows.reduce((last, row, i) => (row.current !== null ? i : last), -1);
   const color =
     metric === "results" || metric === "ctr"
       ? "#287f60"
@@ -47,6 +61,7 @@ export default function OverviewTrend({
             }).format(value)
           : String(value);
   const last = points.filter((p) => p[metric] != null).at(-1);
+  const hasData = byHour ? rows.some((r) => r.current != null || r.previous != null) : points.some((p) => p[metric] != null);
   return (
     <>
       <SegmentedControl
@@ -58,19 +73,35 @@ export default function OverviewTrend({
         value={metric}
         onChange={(value) => setMetric(value as keyof typeof labels)}
         data={Object.entries(labels)
-          .filter(([key]) => key !== "ctr" || points.some((p) => "ctr" in p))
+          .filter(([key]) => key !== "ctr" || (!byHour && points.some((p) => "ctr" in p)))
           .map(([value, label]) => ({
             value,
             label,
           }))}
       />
-      {points.some((p) => p[metric] != null) ? (
+      {hasData ? (
         <div
           className={classes.chart}
           role="img"
-          aria-label={`${labels[metric]} daily trend from ${points[0]?.day} to ${points.at(-1)?.day}`}
+          aria-label={byHour
+            ? `${labels[hourMetric]} by the hour, today so far compared with yesterday`
+            : `${labels[metric]} daily trend from ${formatDayLong(points[0]?.day, locale)} to ${formatDayLong(points.at(-1)?.day, locale)}`}
         >
           <ResponsiveContainer width="100%" height="100%">
+            {byHour ? (
+              <LineChart data={rows} margin={{ top: 12, right: 12, bottom: 0, left: 0 }}>
+                <CartesianGrid vertical={false} stroke="#e7ecef" />
+                <XAxis dataKey="x" tick={{ fontSize: 11, fill: "#62727c" }} minTickGap={28} axisLine={false} tickLine={false} />
+                <YAxis width={42} tick={{ fontSize: 11, fill: "#62727c" }} axisLine={false} tickLine={false} />
+                <Tooltip
+                  formatter={(value, name) => [typeof value === "number" ? format(value) : "Unavailable", name === "current" ? "Today" : "Yesterday"]}
+                  labelFormatter={(x, items) => `${x}${rows[lastHour]?.x === x && items?.length ? " · Live" : ""}`}
+                  contentStyle={{ fontSize: 12, borderRadius: 6 }}
+                />
+                <Line type="linear" dataKey="previous" name="previous" stroke="#8096a9" strokeWidth={1.5} strokeDasharray="4 4" dot={false} connectNulls={false} isAnimationActive={false} />
+                <Line type="linear" dataKey="current" name="current" stroke={color} strokeWidth={2} dot={false} activeDot={{ r: 4 }} connectNulls={false} isAnimationActive={false} />
+              </LineChart>
+            ) : (
             <LineChart
               data={points}
               margin={{ top: 12, right: 12, bottom: 0, left: 0 }}
@@ -78,7 +109,7 @@ export default function OverviewTrend({
               <CartesianGrid vertical={false} stroke="#e7ecef" />
               <XAxis
                 dataKey="day"
-                tickFormatter={(day) => String(day).slice(5)}
+                tickFormatter={(day) => formatDayShort(String(day), locale)}
                 tick={{ fontSize: 11, fill: "#62727c" }}
                 minTickGap={25}
                 axisLine={false}
@@ -101,7 +132,7 @@ export default function OverviewTrend({
                   labels[metric],
                 ]}
                 labelFormatter={(day) =>
-                  `${day}${String(day) === points.at(-1)?.day ? " · Live" : ""}`
+                  `${formatDayLong(String(day), locale)}${String(day) === points.at(-1)?.day ? " · Live" : ""}`
                 }
                 contentStyle={{ fontSize: 12, borderRadius: 6 }}
               />
@@ -116,6 +147,7 @@ export default function OverviewTrend({
                 activeDot={{ r: 4 }}
               />
             </LineChart>
+            )}
           </ResponsiveContainer>
         </div>
       ) : (
@@ -123,9 +155,15 @@ export default function OverviewTrend({
           No daily {labels[metric].toLowerCase()} data for this period.
         </p>
       )}
-      {last && (
+      {byHour && lastHour >= 0 && (
         <p className={classes.chartSummary}>
-          {last.day}
+          {rows[lastHour].x} · Live · {labels[hourMetric]}: {format(rows[lastHour].current!)}
+          {rows[lastHour].previous != null ? ` · Yesterday by now: ${format(rows[lastHour].previous!)}` : ""}
+        </p>
+      )}
+      {!byHour && last && (
+        <p className={classes.chartSummary}>
+          {formatDayLong(last.day, locale)}
           {last.current ? " · Live" : ""} · {labels[metric]}:{" "}
           {format(last[metric]!)}
         </p>
