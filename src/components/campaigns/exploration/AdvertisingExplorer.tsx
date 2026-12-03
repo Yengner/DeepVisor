@@ -467,7 +467,7 @@ function DetailContent({
         <h2>{unit.name}</h2>
         <div className={classes.tags}>
           <StatusBadge status={unit.delivery} />
-          {unit.state && <StatusBadge status={unit.state} />}
+          {unit.state && unit.state !== "Insufficient data" && <StatusBadge status={unit.state} />}
         </div>
         <p className={classes.subtle}>
           {view.detail!.budget ?? "Budget unavailable"}

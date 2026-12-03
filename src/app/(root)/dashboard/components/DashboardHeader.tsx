@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import type { Period } from "@/lib/server/dashboard/overview/types";
-import { PeriodControl, PlatformControl } from "./OverviewControls";
+import { PeriodControl } from "./OverviewControls";
 import classes from "./ControlCenter.module.css";
 
 /**
@@ -8,7 +8,7 @@ import classes from "./ControlCenter.module.css";
  * were read, limited comparisons, recovery) lives behind `info`, and `notice` is set only when the
  * numbers are stale or unavailable.
  */
-export default function DashboardHeader({ businessName, accountName, platform, period, insights, info, notice }: {
+export default function DashboardHeader({ businessName, accountName, period, insights, info, notice }: {
   businessName: string;
   accountName: string;
   platform: "combined" | "facebook" | "instagram";
@@ -26,7 +26,7 @@ export default function DashboardHeader({ businessName, accountName, platform, p
           {insights}
         </div>
         <div className={classes.headerControls}>
-          <PlatformControl platform={platform} />
+          {/* Facebook and Instagram on their own are a later feature: the page always shows all of Meta. */}
           <PeriodControl period={period} />
           <div className={classes.infoSlot}>{info}</div>
         </div>
