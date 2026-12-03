@@ -64,6 +64,19 @@ async function managedBusiness(businessId: unknown): Promise<string | null> {
   return data ? businessId : null;
 }
 
+/**
+ * The businesses a client link can be made for: a managed client, or the operator's own business
+ * (so a family member on your own ad account can have a view-only page too).
+ */
+async function linkableBusiness(businessId: unknown): Promise<string | null> {
+  const managed = await managedBusiness(businessId);
+  if (managed) return managed;
+  const userId = await requireUserId();
+  const operator = await getOperator(userId);
+  if (!operator || typeof businessId !== 'string' || businessId !== operator.businessId) return null;
+  return (await listUserBusinesses(userId)).some((business) => business.businessId === businessId && business.role === 'owner') ? businessId : null;
+}
+
 export async function saveEngagement(businessId: unknown, input: {
   serviceLevel?: unknown; fee?: unknown; paidThrough?: unknown; contentAddon?: unknown; note?: unknown;
 }): Promise<ClientActionResult> {
@@ -161,7 +174,7 @@ export type InviteActionResult = { ok: true; url: string; email: string } | { ok
 
 /** A new one-time, view-only sign-in link for a client business. The link is shown once. */
 export async function createClientInvite(businessId: unknown, email: unknown): Promise<InviteActionResult> {
-  const business = await managedBusiness(businessId);
+  const business = await linkableBusiness(businessId);
   if (!business) return { ok: false, error: 'notAllowed' };
   const address = normalizeInviteEmail(email);
   if (!address) return { ok: false, error: 'email' };
@@ -176,7 +189,7 @@ export async function createClientInvite(businessId: unknown, email: unknown): P
 }
 
 export async function cancelClientInvite(businessId: unknown, inviteId: unknown): Promise<ClientActionResult> {
-  const business = await managedBusiness(businessId);
+  const business = await linkableBusiness(businessId);
   if (!business || typeof inviteId !== 'string') return { ok: false, error: 'notAllowed' };
   try { await revokeInvites(business, inviteId); } catch { return { ok: false, error: 'failed' }; }
   revalidatePath(`/clients/${business}`);
@@ -185,7 +198,7 @@ export async function cancelClientInvite(businessId: unknown, inviteId: unknown)
 
 /** Ends a person's view-only access. Their login stays; they just can't see this business. */
 export async function removeClientViewer(businessId: unknown, userId: unknown): Promise<ClientActionResult> {
-  const business = await managedBusiness(businessId);
+  const business = await linkableBusiness(businessId);
   if (!business || typeof userId !== 'string') return { ok: false, error: 'notAllowed' };
   try { await removeViewer(business, userId); } catch { return { ok: false, error: 'failed' }; }
   revalidatePath(`/clients/${business}`);

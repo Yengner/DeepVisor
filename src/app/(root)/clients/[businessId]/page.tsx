@@ -30,14 +30,15 @@ export default async function ClientPage({ params }: { params: Promise<{ busines
   const portfolio = await loadPortfolio(user.id);
   if (!portfolio) redirect('/dashboard');
   const business = portfolio.businesses.find((item) => item.businessId === businessId);
-  if (!business?.engagement) notFound();
+  // A client, or your own business (which has no fee or payments, but can have view-only links and a team).
+  if (!business || !(business.engagement || business.isOwn)) notFound();
   const operator = await getOperator(user.id);
   const [t, tAccess, tCreatives, tBooks, locale, access, team, creatives, payments] = await Promise.all([
     getTranslations('clients'), getTranslations('clients.access'), getTranslations('creatives'), getTranslations('books'), getLocale(),
     loadClientAccess(business.businessId).catch(() => null),
     loadBusinessTeam(business.businessId, { ownerView: false }).catch(() => null),
     operator ? listCreatives(operator.organizationId).catch(() => null) : null,
-    operator ? listEntries(operator.organizationId, { businessId: business.businessId }).catch(() => null) : null,
+    operator && business.engagement ? listEntries(operator.organizationId, { businessId: business.businessId }).catch(() => null) : null,
   ]);
   const synced = business.synced;
   const sync = synced ? {
@@ -88,11 +89,13 @@ export default async function ClientPage({ params }: { params: Promise<{ busines
             <EntryList entries={payments} empty={tBooks('businessEmpty')} />
           </section>
         )}
-        <section className={styles.card}>
-          <h2 className={styles.name}>{t('feeTitle')}</h2>
-          <p className={styles.muted}>{t('feeHint')}</p>
-          <EngagementForm businessId={business.businessId} engagement={business.engagement} />
-        </section>
+        {business.engagement && (
+          <section className={styles.card}>
+            <h2 className={styles.name}>{t('feeTitle')}</h2>
+            <p className={styles.muted}>{t('feeHint')}</p>
+            <EngagementForm businessId={business.businessId} engagement={business.engagement} />
+          </section>
+        )}
       </div>
     </DesignSurface>
   );

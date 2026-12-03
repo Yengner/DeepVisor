@@ -3088,7 +3088,6 @@
       "text": "Enviar por mensaje",
       "emailIt": "Enviar por correo",
       "messageSubject": "Tu página de {business} en DeepVisor",
-      "message": "Aquí está tu página privada de {business} en DeepVisor: {link}",
       "pending": "Enlaces sin abrir",
       "expiresOn": "Expira el {date}",
       "expiredOn": "Expirado",
@@ -3098,7 +3097,23 @@
       "none": "Nadie ha abierto un enlace todavía.",
       "remove": "Quitar",
       "errorEmail": "Escribe un correo válido.",
-      "errorFailed": "No funcionó. Inténtalo de nuevo."
+      "errorFailed": "No funcionó. Inténtalo de nuevo.",
+      "messageTitle": "Mensaje para enviar con el enlace",
+      "linkGoesHere": "Tu enlace privado se agrega aquí cuando lo creas.",
+      "templates": {
+        "welcome": {
+          "name": "Bienvenida",
+          "text": "Hola {business}, aquí está tu página privada en DeepVisor. Puedes ver tus anuncios y resultados cuando quieras."
+        },
+        "renewed": {
+          "name": "Anuncio renovado",
+          "text": "Hola {business}, ¡tu anuncio fue renovado! Aquí está tu página privada para ver cuánto tiempo durará y cómo va."
+        },
+        "report": {
+          "name": "Reporte listo",
+          "text": "Hola {business}, tu último reporte está listo. Mira cómo les fue a tus anuncios, en palabras sencillas, en tu página privada."
+        }
+      }
     }
   },
   "whoWhen": {

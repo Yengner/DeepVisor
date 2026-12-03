@@ -3,7 +3,7 @@
 import { useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
-import { Alert, Button, CopyButton, Group, Stack, Text, TextInput } from '@mantine/core';
+import { Alert, Button, CopyButton, Group, SegmentedControl, Stack, Text, TextInput, Textarea } from '@mantine/core';
 import { IconCopy, IconMail, IconMessage, IconShare } from '@tabler/icons-react';
 import { cancelClientInvite, createClientInvite, removeClientViewer } from '@/lib/server/clients/actions';
 import type { ClientAccess as Access } from '@/lib/server/clients/invites';
@@ -20,7 +20,11 @@ export function ClientAccess({ businessId, businessName, access }: { businessId:
   const [email, setEmail] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [link, setLink] = useState<{ url: string; email: string } | null>(null);
-  const message = link ? t('message', { business: businessName, link: link.url }) : '';
+  // The words that go with the link. Pick a preset, tweak it if you like; the private link is added under it.
+  const [template, setTemplate] = useState<'welcome' | 'renewed' | 'report'>('welcome');
+  const preset = (key: 'welcome' | 'renewed' | 'report') => t(`templates.${key}.text`, { business: businessName });
+  const [text, setText] = useState(() => preset('welcome'));
+  const message = link ? `${text.trim()}\n\n${link.url}` : '';
   const date = (iso: string) => new Intl.DateTimeFormat(locale, { month: 'short', day: 'numeric' }).format(new Date(iso));
   const act = (work: () => Promise<{ ok: boolean }>) => start(async () => {
     setError(null);
@@ -49,6 +53,15 @@ export function ClientAccess({ businessId, businessName, access }: { businessId:
         </Group>
       </form>
       {error && <Alert color="red" role="alert">{error}</Alert>}
+
+      <Stack gap="xs">
+        <Text fw={700} size="sm">{t('messageTitle')}</Text>
+        <SegmentedControl fullWidth size="sm" aria-label={t('messageTitle')} value={template}
+          onChange={(value) => { const key = value as typeof template; setTemplate(key); setText(preset(key)); }}
+          data={(['welcome', 'renewed', 'report'] as const).map((key) => ({ value: key, label: t(`templates.${key}.name`) }))} />
+        <Textarea autosize minRows={4} maxRows={8} maxLength={600} aria-label={t('messageTitle')} value={text} onChange={(event) => setText(event.currentTarget.value)} />
+        <Text size="sm" c="dimmed">{link ? link.url : t('linkGoesHere')}</Text>
+      </Stack>
 
       {link && (
         <Alert color="blue" role="status" title={t('newLink', { email: link.email })}>
