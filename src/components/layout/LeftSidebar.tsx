@@ -8,7 +8,7 @@ import { useTranslations } from 'next-intl';
 import { Tooltip } from '@mantine/core';
 import { IconFlask, IconLogout } from '@tabler/icons-react';
 import { clientHandleSignOut } from '@/lib/client';
-import { clientsNavItem, creativesNavItem, isAppNavItemActive, primaryNavFor, secondaryNavItems, teamNavItem } from './navigation';
+import { adminNavItems, isAppNavItemActive, primaryNavFor, secondaryNavItems, teamNavItem, type AppNavItem } from './navigation';
 import { useShowTeam, useViewOnly } from '@/components/clients/ViewOnly';
 
 type RailItemProps = {
@@ -88,6 +88,11 @@ function DevInsightsNavigation({ expanded }: { expanded: boolean }) {
   );
 }
 
+/** A small group heading; hidden (but its space kept) while the rail is collapsed. */
+function SectionLabel({ expanded, children }: { expanded: boolean; children: React.ReactNode }) {
+  return <p aria-hidden className={`mb-1.5 h-4 overflow-hidden whitespace-nowrap px-2 text-[11px] font-bold text-[#8fa7c6] transition-opacity duration-150 ${expanded ? 'opacity-100' : 'opacity-0'}`}>{children}</p>;
+}
+
 export default function Sidebar({ showInsightsPreview, showAgency = false, showClients = false }: { showInsightsPreview: boolean; showAgency?: boolean; showClients?: boolean }) {
   const [isExpanded, setIsExpanded] = useState(false);
   const viewOnly = useViewOnly();
@@ -95,6 +100,11 @@ export default function Sidebar({ showInsightsPreview, showAgency = false, showC
   const t = useTranslations('nav');
   const router = useRouter();
   const pathname = usePathname();
+  const item = (entry: AppNavItem) => {
+    const active = isAppNavItemActive(pathname, entry.route);
+    return <RailItem key={entry.route} active={active} expanded={isExpanded}
+      icon={<entry.icon size={19} stroke={active ? 2.25 : 1.8} />} label={t(entry.nameKey)} onClick={() => router.push(entry.route)} />;
+  };
 
   return (
     <aside
@@ -112,20 +122,16 @@ export default function Sidebar({ showInsightsPreview, showAgency = false, showC
         <Link href="/dashboard" aria-label={t('overviewHome')} className="mb-4 flex h-8 items-center overflow-hidden px-1.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white">
           <BrandLockup inverse compact={!isExpanded} />
         </Link>
-        <nav className="space-y-1.5">
-          {[...(showClients ? [clientsNavItem, creativesNavItem] : []), ...primaryNavFor(showAgency, viewOnly), ...(showTeam ? [teamNavItem] : [])].map((item) => {
-            const active = isAppNavItemActive(pathname, item.route);
-            return (
-              <RailItem
-                key={item.route}
-                active={active}
-                expanded={isExpanded}
-                icon={<item.icon size={19} stroke={active ? 2.25 : 1.8} />}
-                label={t(item.nameKey)}
-                onClick={() => router.push(item.route)}
-              />
-            );
-          })}
+        {/* An operator sees their own tools (Admin) apart from the business they're looking at,
+            which is everything an owner sees. A collapsed rail keeps just the dividing line. */}
+        {showClients && <>
+          <SectionLabel expanded={isExpanded}>{t('adminSection')}</SectionLabel>
+          <nav aria-label={t('adminSection')} className="space-y-1.5">{adminNavItems.map(item)}</nav>
+          <div className="my-3 border-t border-[#284665]" role="separator" />
+          <SectionLabel expanded={isExpanded}>{t('businessSection')}</SectionLabel>
+        </>}
+        <nav aria-label={showClients ? t('businessSection') : undefined} className="space-y-1.5">
+          {[...primaryNavFor(showAgency, viewOnly), ...(showTeam ? [teamNavItem] : [])].map(item)}
         </nav>
         <nav aria-label={t('secondaryNavigation')} className="mt-5 space-y-1.5 border-t border-[#284665] pt-3">
           {secondaryNavItems.map(item => {

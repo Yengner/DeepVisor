@@ -36,7 +36,10 @@
     },
     "clients": "All businesses",
     "creatives": "Creatives",
-    "team": "Your team"
+    "team": "Your team",
+    "books": "Books",
+    "adminSection": "Admin",
+    "businessSection": "This business"
   },
   "metrics": {
     "spend": "Spend",
@@ -2996,7 +2999,7 @@
       "unrecorded": "No payment recorded",
       "paid": "Paid through {date}",
       "due": "Payment due since {date}",
-      "content": "Content add-on"
+      "content": "We make content"
     },
     "switcher": {
       "label": "Current business: {name}. Switch business",
@@ -3012,7 +3015,7 @@
       "fee": "Monthly fee ({currency})",
       "paidThrough": "Paid through",
       "paidThroughHint": "The last day their payment covers.",
-      "contentAddon": "Buys content production",
+      "contentAddon": "We make their content",
       "note": "Private note",
       "save": "Save",
       "saved": "Saved"
@@ -3281,7 +3284,8 @@
       "summary": "Say what was done.",
       "date": "The date can’t be in the future.",
       "notAllowed": "You can’t change that.",
-      "failed": "That didn’t work. Try again."
+      "failed": "That didn’t work. Try again.",
+      "amount": "Enter an amount, like 150."
     },
     "owner": {
       "title": "Your team",
@@ -3291,6 +3295,80 @@
       "empty": "Nothing yet. Work done for your business will show up here.",
       "noPeople": "No one assigned yet."
     },
-    "addCreative": "Add someone"
+    "addCreative": "Add someone",
+    "pay": "Pay them (optional)",
+    "payHint": "Added to Books as owed to this person."
+  },
+  "books": {
+    "title": "Books",
+    "lead": "Money in from businesses and money out to your creative team.",
+    "month": "Month",
+    "prev": "Previous month",
+    "next": "Next month",
+    "received": "Received",
+    "paidOut": "Paid out",
+    "kept": "Kept",
+    "owedToYou": "Businesses owe you",
+    "youOwe": "You owe creatives",
+    "expected": "Monthly fees",
+    "expectedLine": "{business}: {amount} a month",
+    "paidThrough": "paid through {date}",
+    "noFees": "No monthly fees set. Add them on each business’s details page.",
+    "record": "Record money",
+    "in": "Money in",
+    "out": "Money out",
+    "amount": "Amount",
+    "date": "Date",
+    "business": "Business",
+    "creative": "Creative",
+    "category": "What for",
+    "method": "Paid with",
+    "note": "Note (optional)",
+    "status": "Status",
+    "paid": "Paid",
+    "due": "Still owed",
+    "save": "Record",
+    "categories": {
+      "monthly_fee": "Monthly fee",
+      "content": "Content",
+      "ad_spend": "Ad spend",
+      "creative_pay": "Creative pay",
+      "tools": "Tools and apps",
+      "other": "Other"
+    },
+    "methods": {
+      "zelle": "Zelle",
+      "cash": "Cash",
+      "venmo": "Venmo",
+      "cashapp": "Cash App",
+      "card": "Card",
+      "bank": "Bank transfer",
+      "check": "Check",
+      "other": "Other"
+    },
+    "entries": "This month and everything still owed",
+    "empty": "Nothing recorded for this month.",
+    "markPaid": "Mark paid",
+    "delete": "Delete",
+    "from": "From {name}",
+    "to": "To {name}",
+    "owedBadge": "Still owed",
+    "paidOn": "Paid {date}",
+    "dueOn": "Due {date}",
+    "businessTitle": "Payments",
+    "businessIntro": "What this business has paid you and what it still owes.",
+    "businessEmpty": "No payments recorded yet.",
+    "creativeTitle": "Payments",
+    "creativeIntro": "What you’ve paid this person and what you still owe them.",
+    "owedTotal": "You owe {amount}",
+    "paidTotal": "Paid {amount} in total",
+    "error": {
+      "amount": "Enter an amount, like 150 or 149.99.",
+      "date": "A payment can’t be dated in the future.",
+      "party": "Choose who it’s from or to.",
+      "category": "Choose what it’s for.",
+      "notAllowed": "You can’t change that.",
+      "failed": "That didn’t work. Try again."
+    }
   }
 }

@@ -128,13 +128,13 @@ function LogWorkForm({ businessId, team }: { businessId: string; team: TeamMembe
   const t = useTranslations('creatives');
   const { pending, error, run } = useCreativeAction();
   const today = new Date().toLocaleDateString('en-CA');
-  const empty = { summary: '', details: '', linkUrl: '', happenedOn: today, shared: true, creativeId: team[0]?.id ?? '' };
+  const empty = { summary: '', details: '', linkUrl: '', happenedOn: today, shared: true, creativeId: team[0]?.id ?? '', payAmount: '' };
   const [values, setValues] = useState(empty);
   const set = <K extends keyof typeof values>(key: K, value: (typeof values)[K]) => setValues((old) => ({ ...old, [key]: value }));
   return (
     <form onSubmit={(event) => {
       event.preventDefault();
-      run(() => logWorkAction(businessId, values.creativeId || null, values), () => setValues({ ...empty, creativeId: values.creativeId }));
+      run(() => logWorkAction(businessId, values.creativeId || null, { ...values, payAmount: values.creativeId ? values.payAmount : '' }), () => setValues({ ...empty, creativeId: values.creativeId }));
     }}>
       <Stack gap="sm">
         <Text fw={800}>{t('logWork')}</Text>
@@ -145,6 +145,10 @@ function LogWorkForm({ businessId, team }: { businessId: string; team: TeamMembe
           <TextInput size="md" type="date" max={today} label={t('date')} value={values.happenedOn} onChange={(e) => set('happenedOn', e.currentTarget.value)} />
         </Group>
         <TextInput size="md" maxLength={500} label={t('link')} placeholder="https://" value={values.linkUrl} onChange={(e) => set('linkUrl', e.currentTarget.value)} />
+        {values.creativeId && (
+          <TextInput size="md" inputMode="decimal" maxLength={12} label={t('pay')} description={t('payHint')} leftSection="$"
+            value={values.payAmount} onChange={(e) => set('payAmount', e.currentTarget.value)} />
+        )}
         <Textarea size="md" autosize minRows={2} maxLength={2000} label={t('details')} value={values.details} onChange={(e) => set('details', e.currentTarget.value)} />
         <Checkbox label={t('shared')} checked={values.shared} onChange={(e) => set('shared', e.currentTarget.checked)} />
         <FormError message={error} />

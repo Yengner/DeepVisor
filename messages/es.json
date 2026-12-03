@@ -36,7 +36,10 @@
     },
     "clients": "Todos los negocios",
     "creatives": "Creativos",
-    "team": "Tu equipo"
+    "team": "Tu equipo",
+    "books": "Cuentas",
+    "adminSection": "Administración",
+    "businessSection": "Este negocio"
   },
   "metrics": {
     "spend": "Gasto",
@@ -2996,7 +2999,7 @@
       "unrecorded": "Sin pago registrado",
       "paid": "Pagado hasta el {date}",
       "due": "Pago pendiente desde el {date}",
-      "content": "Incluye creación de contenido"
+      "content": "Hacemos el contenido"
     },
     "switcher": {
       "label": "Negocio actual: {name}. Cambiar de negocio",
@@ -3012,7 +3015,7 @@
       "fee": "Tarifa mensual ({currency})",
       "paidThrough": "Pagado hasta",
       "paidThroughHint": "El último día que cubre su pago.",
-      "contentAddon": "Compra creación de contenido",
+      "contentAddon": "Nosotros hacemos su contenido",
       "note": "Nota privada",
       "save": "Guardar",
       "saved": "Guardado"
@@ -3281,7 +3284,8 @@
       "summary": "Escribe qué se hizo.",
       "date": "La fecha no puede ser en el futuro.",
       "notAllowed": "No puedes cambiar eso.",
-      "failed": "No funcionó. Inténtalo de nuevo."
+      "failed": "No funcionó. Inténtalo de nuevo.",
+      "amount": "Escribe un monto, como 150."
     },
     "owner": {
       "title": "Tu equipo",
@@ -3291,6 +3295,80 @@
       "empty": "Nada todavía. El trabajo hecho para tu negocio aparecerá aquí.",
       "noPeople": "Nadie asignado todavía."
     },
-    "addCreative": "Agregar a alguien"
+    "addCreative": "Agregar a alguien",
+    "pay": "Pagarle (opcional)",
+    "payHint": "Se agrega a Cuentas como pendiente para esta persona."
+  },
+  "books": {
+    "title": "Cuentas",
+    "lead": "El dinero que entra de los negocios y el que sale para tu equipo creativo.",
+    "month": "Mes",
+    "prev": "Mes anterior",
+    "next": "Mes siguiente",
+    "received": "Recibido",
+    "paidOut": "Pagado",
+    "kept": "Te quedó",
+    "owedToYou": "Te deben los negocios",
+    "youOwe": "Les debes a los creativos",
+    "expected": "Cuotas mensuales",
+    "expectedLine": "{business}: {amount} al mes",
+    "paidThrough": "pagado hasta el {date}",
+    "noFees": "No hay cuotas mensuales. Agrégalas en los detalles de cada negocio.",
+    "record": "Registrar dinero",
+    "in": "Dinero que entra",
+    "out": "Dinero que sale",
+    "amount": "Monto",
+    "date": "Fecha",
+    "business": "Negocio",
+    "creative": "Creativo",
+    "category": "Por qué",
+    "method": "Pagado con",
+    "note": "Nota (opcional)",
+    "status": "Estado",
+    "paid": "Pagado",
+    "due": "Pendiente",
+    "save": "Registrar",
+    "categories": {
+      "monthly_fee": "Cuota mensual",
+      "content": "Contenido",
+      "ad_spend": "Gasto en anuncios",
+      "creative_pay": "Pago a creativo",
+      "tools": "Herramientas y apps",
+      "other": "Otro"
+    },
+    "methods": {
+      "zelle": "Zelle",
+      "cash": "Efectivo",
+      "venmo": "Venmo",
+      "cashapp": "Cash App",
+      "card": "Tarjeta",
+      "bank": "Transferencia bancaria",
+      "check": "Cheque",
+      "other": "Otro"
+    },
+    "entries": "Este mes y todo lo pendiente",
+    "empty": "No hay nada registrado este mes.",
+    "markPaid": "Marcar pagado",
+    "delete": "Borrar",
+    "from": "De {name}",
+    "to": "Para {name}",
+    "owedBadge": "Pendiente",
+    "paidOn": "Pagado el {date}",
+    "dueOn": "Vence el {date}",
+    "businessTitle": "Pagos",
+    "businessIntro": "Lo que este negocio te ha pagado y lo que todavía debe.",
+    "businessEmpty": "Todavía no hay pagos registrados.",
+    "creativeTitle": "Pagos",
+    "creativeIntro": "Lo que le has pagado a esta persona y lo que todavía le debes.",
+    "owedTotal": "Le debes {amount}",
+    "paidTotal": "Pagado {amount} en total",
+    "error": {
+      "amount": "Escribe un monto, como 150 o 149.99.",
+      "date": "Un pago no puede tener fecha en el futuro.",
+      "party": "Elige de quién es o para quién.",
+      "category": "Elige para qué es.",
+      "notAllowed": "No puedes cambiar eso.",
+      "failed": "No funcionó. Inténtalo de nuevo."
+    }
   }
 }

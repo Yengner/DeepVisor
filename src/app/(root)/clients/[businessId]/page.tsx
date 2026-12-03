@@ -9,6 +9,8 @@ import { loadClientAccess } from '@/lib/server/clients/invites';
 import { TeamPanel, WorkLogList } from '@/components/creatives/CreativeForms';
 import { listCreatives, loadBusinessTeam } from '@/lib/server/creatives/store';
 import { getOperator } from '@/lib/server/clients/operator';
+import { EntryList, RecordEntryForm } from '@/components/books/Books';
+import { listEntries } from '@/lib/server/books/store';
 import { getRequiredAppContext } from '@/lib/server/actions/app/context';
 import { loadPortfolio } from '@/lib/server/clients/load';
 import { adsManagerLink } from '@/lib/shared/insights/health';
@@ -30,11 +32,12 @@ export default async function ClientPage({ params }: { params: Promise<{ busines
   const business = portfolio.businesses.find((item) => item.businessId === businessId);
   if (!business?.engagement) notFound();
   const operator = await getOperator(user.id);
-  const [t, tAccess, tCreatives, locale, access, team, creatives] = await Promise.all([
-    getTranslations('clients'), getTranslations('clients.access'), getTranslations('creatives'), getLocale(),
+  const [t, tAccess, tCreatives, tBooks, locale, access, team, creatives, payments] = await Promise.all([
+    getTranslations('clients'), getTranslations('clients.access'), getTranslations('creatives'), getTranslations('books'), getLocale(),
     loadClientAccess(business.businessId).catch(() => null),
     loadBusinessTeam(business.businessId, { ownerView: false }).catch(() => null),
     operator ? listCreatives(operator.organizationId).catch(() => null) : null,
+    operator ? listEntries(operator.organizationId, { businessId: business.businessId }).catch(() => null) : null,
   ]);
   const synced = business.synced;
   const sync = synced ? {
@@ -75,6 +78,14 @@ export default async function ClientPage({ params }: { params: Promise<{ busines
             <h2 className={styles.name}>{tAccess('title')}</h2>
             <p className={styles.muted}>{tAccess('intro')}</p>
             <ClientAccess businessId={business.businessId} businessName={business.name} access={access} />
+          </section>
+        )}
+        {payments && (
+          <section className={styles.card}>
+            <h2 className={styles.name}>{tBooks('businessTitle')}</h2>
+            <p className={styles.muted}>{tBooks('businessIntro')}</p>
+            <RecordEntryForm businesses={[]} creatives={[]} fixed={{ direction: 'in', businessId: business.businessId }} />
+            <EntryList entries={payments} empty={tBooks('businessEmpty')} />
           </section>
         )}
         <section className={styles.card}>
