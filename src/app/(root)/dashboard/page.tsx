@@ -44,7 +44,7 @@ import PixelCompanion from '@/components/brand/PixelCompanion';
 import SetupChecklist from './components/SetupChecklist';
 import { resourceRefreshEnabled } from '@/lib/server/sync/resources/coordinator';
 import { loadInsights } from '@/lib/server/dashboard/insights/load';
-import { aggregate, selectRows, publisher, advertisingMetrics, livePerformance, deliveredToday, type Publisher, type Insight } from '@/lib/server/dashboard/insights/model';
+import { aggregate, selectRows, advertisingMetrics, livePerformance, deliveredToday, type Publisher, type Insight } from '@/lib/server/dashboard/insights/model';
 import { adSetSignals } from '@/lib/server/dashboard/insights/signals';
 import { periodContext, sameHourComparison } from '@/lib/server/dashboard/insights/compare';
 import { chartMarkers } from '@/lib/server/dashboard/overview/markers';
@@ -410,5 +410,5 @@ async function Content({ requestedPeriod, preview, platform }: { requestedPeriod
 export default async function OverviewPage({ searchParams }: { searchParams: Promise<{ period?: string; preview?: string; publisher?: string }> }) {
   await redirectUnsyncedClient();
   const params = await searchParams;
-  return <DesignSurface label="Overview"><Suspense fallback={<Loading kind="chart" />}><Content requestedPeriod={params.period === undefined ? null : parsePeriod(params.period)} preview={isDecisionPreview(params.preview)} platform={publisher(params.publisher)} /></Suspense></DesignSurface>;
+  return <DesignSurface label="Overview"><Suspense fallback={<Loading kind="chart" />}><Content requestedPeriod={params.period === undefined ? null : parsePeriod(params.period)} preview={isDecisionPreview(params.preview)} platform="combined" /></Suspense></DesignSurface>;
 }

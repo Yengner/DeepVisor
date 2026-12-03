@@ -1,6 +1,7 @@
 "use client";
 import WhoWhen from "@/components/breakdowns/WhoWhen";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { formatDayLong } from "@/lib/shared/utils/dayLabels";
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
@@ -312,6 +313,7 @@ function DailyValues({
   points: TrendPoint[];
   currency: string | null;
 }) {
+  const locale = useLocale();
   const [day, setDay] = useState<string | null>(points.at(-1)?.day ?? null);
   const point = points.find((p) => p.day === day);
   return (
@@ -324,7 +326,7 @@ function DailyValues({
         allowDeselect={false}
         data={points.map((p) => ({
           value: p.day,
-          label: `${p.day}${p.current ? " · Today, partial" : ""}`,
+          label: `${formatDayLong(p.day, locale)}${p.current ? " · Today, partial" : ""}`,
         }))}
       />
       {point && (
@@ -452,6 +454,7 @@ function DetailContent({
 }) {
   const [visibleCount, setVisibleCount] = useState(12);
   const tCharts = useTranslations("whoWhen");
+  const locale = useLocale();
   const ad = view.items.find((i) => i.id === adId),
     unit = view.detail!.unit;
   const selected = ad ?? unit;
@@ -464,12 +467,12 @@ function DetailContent({
         <h2>{unit.name}</h2>
         <div className={classes.tags}>
           <StatusBadge status={unit.delivery} />
-          {unit.state && <StatusBadge status={unit.state} />}
+          {unit.state && unit.state !== "Insufficient data" && <StatusBadge status={unit.state} />}
         </div>
         <p className={classes.subtle}>
           {view.detail!.budget ?? "Budget unavailable"}
           {view.detail!.budgetAsOf
-            ? ` · Last recorded ${new Date(view.detail!.budgetAsOf).toLocaleDateString()}`
+            ? ` · Last recorded ${new Date(view.detail!.budgetAsOf).toLocaleDateString(locale === "es" ? "es-US" : "en-US", { month: "long", day: "numeric", year: "numeric" })}`
             : ""}
         </p>
       </div>
@@ -612,7 +615,9 @@ function DetailContent({
         <h2>{ad ? "Ad trend" : "Ad-set trend"}</h2>
         {view.period === "today" && (
           <p className={classes.subtle}>
-            Seven-day daily trend · Today highlighted
+            {!ad && view.detail!.hourlyTrend
+              ? "Today by the hour · compared with yesterday"
+              : "Seven-day daily trend · Today highlighted"}
           </p>
         )}
         <OverviewTrend
@@ -620,6 +625,7 @@ function DetailContent({
             ad ? (view.detail!.adPoints[ad.id] ?? []) : view.detail!.points
           }
           currency={view.currency}
+          hourly={!ad && view.period === "today" ? (view.detail!.hourlyTrend ?? null) : null}
         />
         <details className={classes.disclosure}>
           <summary>Daily values</summary>

@@ -1,3 +1,4 @@
+import type { HourlyTrendPoint } from '@/lib/shared/reports/hourlyTrend';
 import type { AdSetBreakdowns } from './breakdowns';
 import type { AdSchedule } from "@/lib/shared/performance/schedule";
 import type { ResultDefinition } from "@/lib/shared/performance/resultChannel";
@@ -85,6 +86,8 @@ export type ExplorationView = {
     recommendations: AttentionItem[];
     /** Ad set level "who" and "when"; absent in fixtures and previews. */
     breakdowns?: AdSetBreakdowns;
+    /** Today by the hour against yesterday, for an ad set viewed on Today. Null when no hours are saved. */
+    hourlyTrend?: HourlyTrendPoint[] | null;
   };
   warnings: string[];
   decisionEvidenceAvailable?: boolean;

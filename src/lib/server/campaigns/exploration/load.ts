@@ -1,4 +1,5 @@
 import "server-only";
+import { buildHourlyTrend } from "@/lib/shared/reports/hourlyTrend";
 import { agencyEnabled } from '@/lib/server/agency/enabled';
 import { allPages } from '../../repositories/pagination';
 import { cache } from "react";
@@ -502,13 +503,21 @@ export const loadExploration = cache(
         ),
         recommendations,
         // `parent` was already checked against this business and ad account.
-        breakdowns: await loadAdSetBreakdowns(client, {
-          accountId: context.account.id,
-          entityId: parent.id,
-          since: range.since,
-          until: context.today,
-          currency,
-        }),
+        ...(await (async () => {
+          const breakdowns = await loadAdSetBreakdowns(client, {
+            accountId: context.account!.id,
+            entityId: parent.id,
+            since: range.since,
+            until: context.today,
+            currency,
+            ...(period === "today" ? { priorDay: shiftDay(context.today, -1) } : {}),
+          });
+          const currentHour = Number(new Intl.DateTimeFormat("en-US", { hour: "numeric", hourCycle: "h23", timeZone: context.zone }).format(new Date(context.now))) % 24;
+          const hourlyTrend = period === "today" && breakdowns.hourly && breakdowns.hourlyPrior
+            ? buildHourlyTrend(breakdowns.hourly.filter((r) => r.dayKey === context.today), breakdowns.hourlyPrior, currentHour)
+            : null;
+          return { breakdowns, hourlyTrend };
+        })()),
       };
     }
     return {

@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { usePathname, useRouter } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
 import {
   ActionIcon,
@@ -19,7 +19,6 @@ import {
   IconBell,
   IconChevronDown,
   IconLogout,
-  IconPlus,
   IconSettings,
   IconUser,
 } from '@tabler/icons-react';
@@ -70,7 +69,6 @@ export default function TopBarClient({
   const tText = useTranslations('notificationText');
   const intl = useLocale() === 'es' ? 'es-US' : 'en-US';
   const router = useRouter();
-  const onCampaigns = (usePathname() ?? "").startsWith("/campaigns");
   const [userNotifications, setUserNotifications] =
     useState<NotificationFeedItem[]>(notifications);
   const [unreadIds, setUnreadIds] = useState<string[]>(unreadNotificationIds);
@@ -150,16 +148,6 @@ export default function TopBarClient({
       </div>
 
       <div className="flex shrink-0 items-center gap-2">
-        {/* Campaigns has its own context-aware create action (campaign, ad set or ad). */}
-        {!onCampaigns && <Button
-          leftSection={<IconPlus size={17} stroke={2.2} />}
-          size="sm"
-          onClick={() => router.push('/campaigns/create')}
-          className="hidden sm:flex app-platform-page-action-primary"
-        >
-          {t('newCampaign')}
-        </Button>}
-
         <Menu shadow="md" width={380} position="bottom-end">
           <Menu.Target>
             <Indicator

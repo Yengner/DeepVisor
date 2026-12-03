@@ -6,7 +6,6 @@ import {
   IconSparkles,
   IconChartBar,
   IconHome2,
-  IconMessageCircle,
   IconPresentation,
   IconPuzzle,
   IconSettings,
@@ -40,7 +39,6 @@ export const teamNavItem: AppNavItem = { nameKey: 'team', shortKey: 'team', icon
 
 export const primaryNavItems: AppNavItem[] = [
   { nameKey: 'overview', shortKey: 'overview', icon: IconHome2, route: '/dashboard' },
-  { nameKey: 'leads', shortKey: 'leads', icon: IconMessageCircle, route: '/leads' },
   { nameKey: 'campaigns', shortKey: 'campaigns', icon: IconPresentation, route: '/campaigns' },
   { nameKey: 'reports', shortKey: 'reports', icon: IconChartBar, route: '/reports' },
   { nameKey: 'connections', shortKey: 'connections', icon: IconPuzzle, route: '/integration' },
@@ -54,23 +52,25 @@ export const secondaryNavItems: AppNavItem[] = [
 /** Five equal tabs on phones. Connections, Profile and Settings stay in the menu drawer. */
 export const mobileBottomNavItems: AppNavItem[] = [
   { nameKey: 'overview', shortKey: 'overview', icon: IconHome2, route: '/dashboard' },
-  { nameKey: 'leads', shortKey: 'leads', icon: IconMessageCircle, route: '/leads' },
   { nameKey: 'campaigns', shortKey: 'campaigns', icon: IconPresentation, route: '/campaigns' },
   { nameKey: 'reports', shortKey: 'reports', icon: IconChartBar, route: '/reports' },
   { nameKey: 'notifications', shortKey: 'notificationsShort', icon: IconBell, route: '/notifications' },
 ];
 
-/** Navigation with Agency Control inserted after Leads (desktop) or in Leads' tab (phones) when enabled.
+/** Navigation with Agency Control inserted after Overview (desktop and phones) when enabled.
+ *  Leads is not in the menu yet: it is a later feature.
  *  A view-only client login never sees management pages (Connections, Agency). */
 export function primaryNavFor(agency: boolean, viewOnly = false): AppNavItem[] {
   const items = viewOnly || !agency ? primaryNavItems : (() => {
-    const at = primaryNavItems.findIndex(item => item.route === '/leads') + 1;
+    const at = primaryNavItems.findIndex(item => item.route === '/dashboard') + 1;
     return [...primaryNavItems.slice(0, at), agencyNavItem, ...primaryNavItems.slice(at)];
   })();
   return viewOnly ? items.filter(item => !isManagerPage(item.route)) : items;
 }
 export function mobileNavFor(agency: boolean, viewOnly = false): AppNavItem[] {
-  return agency && !viewOnly ? mobileBottomNavItems.map(item => item.route === '/leads' ? { ...agencyNavItem, shortKey: 'agencyShort' } : item) : mobileBottomNavItems;
+  if (!agency || viewOnly) return mobileBottomNavItems;
+  const at = mobileBottomNavItems.findIndex(item => item.route === '/dashboard') + 1;
+  return [...mobileBottomNavItems.slice(0, at), { ...agencyNavItem, shortKey: 'agencyShort' }, ...mobileBottomNavItems.slice(at)];
 }
 
 export function isAppNavItemActive(pathname: string | null, route: string): boolean {
