@@ -86,3 +86,18 @@ describe('redeemInvite', () => {
     expect(await redeemInvite(token)).toEqual({ ok: false, error: 'hasWorkspace' });
   });
 });
+
+import { isPlaceholderEmail } from '@/lib/shared/clients/placeholderEmail';
+import { normalizeInviteEmail as normalize, placeholderInviteEmail } from './invites';
+describe('links without an email', () => {
+  it('get a private identity that is valid and recognised as a placeholder', () => {
+    const a = placeholderInviteEmail(), b = placeholderInviteEmail();
+    expect(a).not.toBe(b);
+    expect(normalize(a)).toBe(a);
+    expect(isPlaceholderEmail(a)).toBe(true);
+  });
+  it('never treat a real address as a placeholder', () => {
+    expect(isPlaceholderEmail('mom@gmail.com')).toBe(false);
+    expect(isPlaceholderEmail(null)).toBe(false);
+  });
+});

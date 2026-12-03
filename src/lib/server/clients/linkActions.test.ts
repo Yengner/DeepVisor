@@ -42,3 +42,10 @@ it('refuses a business that is neither yours nor a client, and anyone who is not
   expect(await createClientInvite(OWN, 'x@example.com')).toEqual({ ok: false, error: 'notAllowed' });
   expect(m.createInvite).not.toHaveBeenCalled();
 });
+
+it('makes a link with no email, and still refuses one that is mistyped', async () => {
+  const made = await createClientInvite(CLIENT, '   ');
+  expect(made).toMatchObject({ ok: true });
+  expect(m.createInvite).toHaveBeenCalledWith(expect.objectContaining({ email: expect.stringMatching(/@clients\.example\.com$/) }));
+  expect(await createClientInvite(CLIENT, 'not-an-email')).toEqual({ ok: false, error: 'email' });
+});

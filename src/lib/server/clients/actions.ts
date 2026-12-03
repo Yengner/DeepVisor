@@ -10,7 +10,7 @@ import { BUSINESS_CATEGORY_OPTIONS } from '@/lib/shared/onboarding/businessProfi
 import { accountNumber, feeCents, SERVICE_LEVELS } from '@/lib/shared/clients/model';
 import { clientsDb, getOperator } from './operator';
 import { startClientSync, stopClientSync, syncedClientAccount } from './sharedSync';
-import { createInvite, inviteUrl, normalizeInviteEmail, removeViewer, revokeInvites } from './invites';
+import { createInvite, inviteUrl, normalizeInviteEmail, placeholderInviteEmail, removeViewer, revokeInvites } from './invites';
 
 type ClientActionError = 'notAllowed' | 'name' | 'fee' | 'date' | 'taken' | 'account' | 'noConnection' | 'ownConnection' | 'syncFailed' | 'failed';
 /** `error` and `warning` are message keys under `clients.error`. */
@@ -176,7 +176,9 @@ export type InviteActionResult = { ok: true; url: string; email: string } | { ok
 export async function createClientInvite(businessId: unknown, email: unknown): Promise<InviteActionResult> {
   const business = await linkableBusiness(businessId);
   if (!business) return { ok: false, error: 'notAllowed' };
-  const address = normalizeInviteEmail(email);
+  // An email is optional: a link without one signs the owner in with a private identity of its own.
+  const typed = typeof email === 'string' ? email.trim() : '';
+  const address = typed ? normalizeInviteEmail(typed) : placeholderInviteEmail();
   if (!address) return { ok: false, error: 'email' };
   try {
     const token = await createInvite({ businessId: business, email: address, createdBy: await requireUserId() });
