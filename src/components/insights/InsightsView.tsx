@@ -12,6 +12,7 @@ import SpiderMascot, { type SpiderMascotState } from '@/components/brand/SpiderM
 import StatusBanner from '@/components/ui/states/StatusBanner';
 import { recapChart } from '@/lib/shared/insights/hourly';
 import { issueLevel, urgentIssues, headlineMessage, lifecycleKind, relatedLifecycle } from '@/lib/shared/insights/model';
+import { runPlan } from '@/lib/shared/insights/runPlan';
 import type { Issue, LifecycleCard, LifecycleKind, Presentation, Recap, SavedPresentation } from '@/lib/shared/insights/model';
 import { formatHourShort } from '@/lib/shared/reports/labels';
 import { isReportDate } from '@/lib/shared/reports/dates';
@@ -119,6 +120,40 @@ const KIND_ICON: Record<LifecycleKind, typeof Info> = {
   archived: Archive, rejected: AlertTriangle, update: Info,
 };
 
+
+/** For an ad that just went live or came back: how long it runs, what it can spend, roughly what that returns. */
+function RunPlan({ card, currency }: { card: LifecycleCard; currency: string | null }) {
+  const f = useInsightFormat(), t = useTranslations('insights.plan');
+  const plan = runPlan(card.brief);
+  if (!plan) return null;
+  const results = plan.results && plan.results.high >= 1 ? plan.results : null;
+  return (
+    <section className={styles.plan} aria-label={t('title')}>
+      <h4 className={styles.leadUpTitle}>{t('title')}</h4>
+      <dl className={styles.metrics}>
+        <div className={styles.leadMetric}>
+          <dt>{t('lasts')}</dt>
+          <dd>{plan.days !== null ? t('lastsDays', { count: plan.days }) : t('openEnded')}</dd>
+          <span className={styles.planSub}>{plan.endsOn ? t('until', { date: f.day(plan.endsOn, false) }) : t('openEndedNote')}</span>
+        </div>
+        <div>
+          <dt>{t('spend')}</dt>
+          <dd>{plan.spend !== null ? f.money(plan.spend, currency) : f.money(plan.dailyBudget, currency)}</dd>
+          <span className={styles.planSub}>{plan.spend !== null ? t('perDay', { amount: f.money(plan.dailyBudget, currency) }) : t('aDay')}</span>
+        </div>
+        {results && (
+          <div>
+            <dt>{t('results')}</dt>
+            <dd>{f.number(results.mid)}</dd>
+            <span className={styles.planSub}>{t('range', { low: f.number(results.low), high: f.number(results.high) })}</span>
+          </div>
+        )}
+      </dl>
+      <p className={styles.planNote}>{plan.spend !== null && !results ? t('noteNoResults') : t('note')}</p>
+    </section>
+  );
+}
+
 function Creative({ card, currency, timezone, preview = false }: { card: LifecycleCard; currency: string | null; timezone: string | null; preview?: boolean }) {
   const f = useInsightFormat(), t = f.t;
   const explain = useLifecycleExplanation();
@@ -141,6 +176,7 @@ function Creative({ card, currency, timezone, preview = false }: { card: Lifecyc
         {creative?.image && <div className={styles.lifecycleCreative}><Image src={creative.image} alt={creative.name} width={72} height={92} unoptimized onError={e => { e.currentTarget.parentElement!.style.display = 'none'; }} />{ended && <span>{t('endedBadge')}</span>}</div>}
         <div><h3>{b.title}</h3><p>{ended ? t('endedExplanation') : explain(b.explanation)}</p></div>
       </div>
+      {(kind === 'active' || kind === 'resumed') && <RunPlan card={card} currency={currency} />}
       {b.provenance === 'reconstructed' && <p className={styles.notice}>{t('reconstructed')}</p>}
       {!(ended && noMetrics) && <p className={styles.metricsRange}>{t('totals', { range: f.dayRange(b.since, b.until) })}</p>}
       {!(ended && noMetrics) && <Metrics spend={b.spend} results={b.results} cpr={b.cpr} currency={currency} />}

@@ -99,7 +99,7 @@ export default function ControlTrend({
                 </Menu.Item>
               ))}
               <Menu.Divider />
-              <Menu.Item component={Link} href="/reports">{t("chart.seeAll")}</Menu.Item>
+              <Menu.Item component={Link} href="/reports/details">{t("chart.seeAll")}</Menu.Item>
             </Menu.Dropdown>
           </Menu>
         </div>

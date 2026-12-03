@@ -1186,7 +1186,7 @@ async function syncFindingNotifications(
           type: 'report',
           title: 'Report ready for review',
           message: `DeepVisor found a meaningful change in the selected Meta account. Review the updated report and decide whether to act.`,
-          link: finding.recommendedAction?.reportHref ?? '/reports',
+          link: finding.recommendedAction?.reportHref ?? '/reports/details',
           payload: {
             findingId: finding.id,
             cadence: recipient.reportSubscription.cadence,

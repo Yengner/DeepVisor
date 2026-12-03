@@ -47,7 +47,7 @@ export default function WhoWhen({ audience, hourly, currency, today, audienceRan
           <h3 id={`who-when-${key}`}>{t(`${key}.title`)}</h3>
           {coverage && children && <p>{t('covers', { range: coverage })}</p>}
         </div>
-        {reports && <Link href={`/reports#${key}`}>{t(`${key}.report`)}</Link>}
+        {reports && <Link href={`/reports/details#${key}`}>{t(`${key}.report`)}</Link>}
       </header>
       {children ?? <p className={styles.empty}>{missing}</p>}
     </section>

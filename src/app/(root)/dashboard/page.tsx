@@ -18,6 +18,7 @@ import {
 } from "@/lib/server/dashboard/overview/load";
 import {
   decisionViews,
+  shiftDay,
   parsePeriod,
   periodRange,
 } from "@/lib/server/dashboard/overview/model";
@@ -43,7 +44,7 @@ import PixelCompanion from '@/components/brand/PixelCompanion';
 import SetupChecklist from './components/SetupChecklist';
 import { resourceRefreshEnabled } from '@/lib/server/sync/resources/coordinator';
 import { loadInsights } from '@/lib/server/dashboard/insights/load';
-import { selectRows, publisher, advertisingMetrics, livePerformance, deliveredToday, type Publisher, type Insight } from '@/lib/server/dashboard/insights/model';
+import { aggregate, selectRows, publisher, advertisingMetrics, livePerformance, deliveredToday, type Publisher, type Insight } from '@/lib/server/dashboard/insights/model';
 import { adSetSignals } from '@/lib/server/dashboard/insights/signals';
 import { periodContext, sameHourComparison } from '@/lib/server/dashboard/insights/compare';
 import { chartMarkers } from '@/lib/server/dashboard/overview/markers';
@@ -93,7 +94,10 @@ const performance = cache(async (context: OverviewContext, period: Period) => {
   const withContext = <T extends Pick<ControlPerformance, 'metrics' | 'deltas' | 'comparison'>>(view: T, daily: Insight[] | null) => {
     const ctx = periodContext({ daily, hourly: live.hourly, platform: context.publisher, period, today: context.today, now: context.now, zone: context.zone, currency: context.account!.currency_code });
     // Today's badges compare against the "Yesterday by now" figure the card prints beside them.
-    return { ...view, ...sameHourComparison(period, view.metrics, ctx, { deltas: view.deltas, comparison: view.comparison }), context: ctx, result: undefined };
+    // Yesterday's finished day from the same rows as the KPIs, so the line never disagrees with the cards.
+    const yesterdayRows = (daily ?? []).filter(r => r.day === shiftDay(context.today, -1) && (context.publisher === 'combined' || r.publisher === context.publisher));
+    const yesterday = daily ? aggregate(yesterdayRows, context.account!.currency_code) : null;
+    return { ...view, ...sameHourComparison(period, view.metrics, ctx, { deltas: view.deltas, comparison: view.comparison }), context: ctx, yesterday, result: undefined };
   };
   if (live.daily !== null && !(resourceRefreshEnabled() && context.publisher === 'combined')) {
     return withContext({ ...livePerformance(live.daily, context.publisher, period, context.today, context.account!.currency_code), ...comparisons(live.daily, context.publisher, period, context.today, context.account!.currency_code, live.fetchedAt, context.now, { timezone: context.timezoneUnavailable ? undefined : context.zone, cutoff: process.env.DEEPVISOR_KPI_TODAY_CUTOFF ?? '20:00' }) }, live.daily);

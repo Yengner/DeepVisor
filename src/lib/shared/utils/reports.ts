@@ -114,5 +114,5 @@ export function buildReportUrl(input: BuildReportUrlInput): string {
   }
 
   const query = params.toString();
-  return query ? `/reports?${query}` : '/reports';
+  return query ? `/reports/details?${query}` : '/reports/details';
 }

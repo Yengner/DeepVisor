@@ -305,3 +305,10 @@
 }
 @keyframes barRise { from { transform:scaleY(0); } to { transform:scaleY(1); } }
 @container insight (max-width:440px) { .metrics { gap:10px; } .metrics .leadMetric dd { font-size:28px; } .metrics dd { font-size:20px; } .heading h2 { font-size:22px; } }
+
+/* Plan for an ad that just went live: reuses the metrics grid; the sub-lines sit under each figure. */
+.plan { display:grid; gap:4px; margin-top:16px; }
+.plan .metrics { margin:6px 0 0; }
+.planSub { display:block; margin-top:2px; font-size:13px; color:light-dark(#536b86,#a9b9ce); }
+.planNote { margin:0; font-size:13px; color:light-dark(#536b86,#a9b9ce); }
+@media (max-width:520px) { .plan .metrics { grid-template-columns:1fr 1fr; } .plan .metrics .leadMetric { grid-column:1 / -1; } }
