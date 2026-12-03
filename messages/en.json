@@ -3086,7 +3086,6 @@
       "copied": "Copied",
       "share": "Share",
       "text": "Text it",
-      "emailIt": "Email it",
       "messageSubject": "Your {business} page on DeepVisor",
       "pending": "Links not opened yet",
       "expiresOn": "Expires {date}",
@@ -3113,7 +3112,9 @@
           "name": "Report ready",
           "text": "Hi {business}, your latest report is ready. See how your ads did, in plain words, on your private page."
         }
-      }
+      },
+      "opensTo": "When they open it",
+      "whatsapp": "WhatsApp"
     }
   },
   "whoWhen": {
@@ -3240,7 +3241,15 @@
     "expired": "This link has expired.",
     "askNew": "Ask the person who manages your ads to send you a new one.",
     "hasWorkspace": "This email already has its own DeepVisor account. Ask for a link to a different email.",
-    "failed": "Your page couldn’t be opened. Ask the person who manages your ads to send a new link."
+    "failed": "Your page couldn’t be opened. Ask the person who manages your ads to send a new link.",
+    "renewed": {
+      "title": "Hey {business}, your ad has been renewed.",
+      "body": "Open your page to see how long it runs, what it can spend and how it’s doing. It’s view only, so nothing here can change your ads."
+    },
+    "report": {
+      "title": "Hey {business}, your latest report is ready.",
+      "body": "Open your page to see how your ads did, in plain words. It’s view only, so nothing here can change your ads."
+    }
   },
   "clientWelcome": {
     "metaTitle": "Welcome",

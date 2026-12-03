@@ -3086,7 +3086,6 @@
       "copied": "Copiado",
       "share": "Compartir",
       "text": "Enviar por mensaje",
-      "emailIt": "Enviar por correo",
       "messageSubject": "Tu página de {business} en DeepVisor",
       "pending": "Enlaces sin abrir",
       "expiresOn": "Expira el {date}",
@@ -3113,7 +3112,9 @@
           "name": "Reporte listo",
           "text": "Hola {business}, tu último reporte está listo. Mira cómo les fue a tus anuncios, en palabras sencillas, en tu página privada."
         }
-      }
+      },
+      "opensTo": "Cuando lo abran",
+      "whatsapp": "WhatsApp"
     }
   },
   "whoWhen": {
@@ -3240,7 +3241,15 @@
     "expired": "Este enlace expiró.",
     "askNew": "Pide a la persona que maneja tus anuncios que te envíe uno nuevo.",
     "hasWorkspace": "Este correo ya tiene su propia cuenta de DeepVisor. Pide un enlace para otro correo.",
-    "failed": "No se pudo abrir tu página. Pide a la persona que maneja tus anuncios un enlace nuevo."
+    "failed": "No se pudo abrir tu página. Pide a la persona que maneja tus anuncios un enlace nuevo.",
+    "renewed": {
+      "title": "Hola {business}, tu anuncio fue renovado.",
+      "body": "Abre tu página para ver cuánto tiempo durará, cuánto puede gastar y cómo va. Es solo de lectura, así que nada aquí puede cambiar tus anuncios."
+    },
+    "report": {
+      "title": "Hola {business}, tu último reporte está listo.",
+      "body": "Abre tu página para ver cómo les fue a tus anuncios, en palabras sencillas. Es solo de lectura, así que nada aquí puede cambiar tus anuncios."
+    }
   },
   "clientWelcome": {
     "metaTitle": "Bienvenido",
