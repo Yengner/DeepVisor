@@ -47,13 +47,22 @@ export async function requestRecentPerformance(scope: ResourceScope, source: 'ap
   const maintenance=await requestResource(scope,'maintenance',{since:correction.data?shiftReportDay(range.until,-Math.min(6,Math.max(1,policy.data?.daily_history_days??30)-1)):since,until:range.until,source});
   // Visiting also re-reads ad status: spend moves within minutes, but status otherwise waits for the hourly
   // maintenance read, so an ad turned on in Meta looked paused for over an hour. Its failure never hides performance.
+  let status: ResourceResult | null = null;
   if (source === 'app_visit') {
     const seen = await db.from('account_sync_resources').select('requested_at,last_success_at').eq('ad_account_id', scope.adAccountId).eq('resource_key', 'events:v2').maybeSingle();
     if (!seen.error && statusReadDue(seen.data)) {
-      await requestResource(scope, 'events', { since: range.until, until: range.until, source: 'app_visit' }).catch((error) => console.error('Status refresh unavailable', { code: (error as { code?: string })?.code }));
+      status = await requestResource(scope, 'events', { since: range.until, until: range.until, source: 'app_visit' }).catch((error) => { console.error('Status refresh unavailable', { code: (error as { code?: string })?.code }); return null; });
     }
   }
-  return result.jobId ? result : maintenance.jobId ? maintenance : result;
+  return dispatchable(result.jobId ? result : maintenance.jobId ? maintenance : result, status);
+}
+
+/**
+ * The result the caller starts. A queued job nobody starts keeps the page "refreshing" forever, so when the
+ * status read is the only job queued it is the one handed back; otherwise it follows the job that runs.
+ */
+export function dispatchable(main: ResourceResult, status: ResourceResult | null): ResourceResult {
+  return !main.jobId && status?.status === 'queued' && status.jobId ? status : main;
 }
 
 export const STATUS_READ_GAP_MS = 5 * 60_000;
