@@ -4,7 +4,7 @@ import { useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { Alert, Button, Checkbox, Group, Select, Stack, Text, TextInput, Textarea } from '@mantine/core';
-import { createClientBusiness, linkClientAccount, saveEngagement, syncClientAccount, unlinkClientAccount, type ClientActionResult } from '@/lib/server/clients/actions';
+import { archiveClient, createClientBusiness, deleteClient, linkClientAccount, restoreClient, saveEngagement, syncClientAccount, unlinkClientAccount, type ClientActionResult } from '@/lib/server/clients/actions';
 import { BUSINESS_CATEGORY_OPTIONS } from '@/lib/shared/onboarding/businessProfileOptions';
 import { SERVICE_LEVELS } from '@/lib/shared/clients/model';
 import type { Engagement, LinkedAccount } from '@/lib/server/clients/load';
@@ -131,6 +131,39 @@ export function LinkedAccounts({ businessId, links, available, sync }: {
         <Button size="md" disabled={!choice} loading={pending} onClick={() => act(() => linkClientAccount(businessId, choice))}>{t('accounts.link')}</Button>
       </Group>
       {warning && <Alert color="yellow" role="alert">{warning}</Alert>}
+      <FormError message={error} />
+    </Stack>
+  );
+}
+
+/** Archive keeps everything and hides the client; Delete erases it for good after the name is typed back. */
+export function RemoveClient({ businessId, name, archived = false }: { businessId: string; name: string; archived?: boolean }) {
+  const t = useTranslations('clients.remove');
+  const router = useRouter();
+  const { pending, error, run } = useClientAction();
+  const [confirming, setConfirming] = useState(false);
+  const [typed, setTyped] = useState('');
+  const matches = typed.trim().toLowerCase() === name.trim().toLowerCase() && typed.trim() !== '';
+  return (
+    <Stack gap="sm">
+      <Group gap="sm">
+        {archived
+          ? <Button size="md" variant="default" loading={pending} onClick={() => run(() => restoreClient(businessId), () => router.refresh())}>{t('restore')}</Button>
+          : <Button size="md" variant="default" loading={pending} onClick={() => run(() => archiveClient(businessId), () => router.push('/clients'))}>{t('archive')}</Button>}
+        {!confirming && <Button size="md" variant="light" color="red" onClick={() => setConfirming(true)}>{t('delete')}</Button>}
+      </Group>
+      {!archived && <Text size="sm" c="dimmed">{t('archiveHint')}</Text>}
+      {confirming && (
+        <Stack gap="sm">
+          <Alert color="red" title={t('warnTitle', { name })}>{t('warn')}</Alert>
+          <TextInput size="md" label={t('typeName', { name })} value={typed} onChange={(event) => setTyped(event.currentTarget.value)} autoComplete="off" />
+          <Group gap="sm">
+            <Button size="md" color="red" loading={pending} disabled={!matches}
+              onClick={() => run(() => deleteClient(businessId, typed), () => router.push('/clients'))}>{t('deleteForever')}</Button>
+            <Button size="md" variant="default" onClick={() => { setConfirming(false); setTyped(''); }}>{t('cancel')}</Button>
+          </Group>
+        </Stack>
+      )}
       <FormError message={error} />
     </Stack>
   );

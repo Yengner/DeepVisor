@@ -4,6 +4,7 @@ import { Button } from '@mantine/core';
 import DesignSurface from '@/components/design/DesignSurface';
 import { getRequiredAppContext } from '@/lib/server/actions/app/context';
 import { loadPortfolio } from '@/lib/server/clients/load';
+import { RemoveClient } from '@/components/clients/ClientForms';
 import BusinessCard from './BusinessCard';
 import styles from './Clients.module.css';
 import LoginStatus from './LoginStatus';
@@ -31,6 +32,19 @@ export default async function ClientsPage() {
         </ul>
         {portfolio.unlinked.length > 0 && (
           <p className={styles.note}>{t('unlinked', { count: portfolio.unlinked.length, names: portfolio.unlinked.map((account) => account.name ?? `…${account.externalAccountId.slice(-4)}`).join(', ') })}</p>
+        )}
+        {portfolio.archived.length > 0 && (
+          <section aria-labelledby="archived-title">
+            <h2 id="archived-title" className={styles.name}>{t('remove.archivedTitle')}</h2>
+            <ul className={styles.list}>
+              {portfolio.archived.map((client) => (
+                <li key={client.businessId} className={styles.card}>
+                  <h3 className={styles.name}>{client.name}</h3>
+                  <RemoveClient businessId={client.businessId} name={client.name} archived />
+                </li>
+              ))}
+            </ul>
+          </section>
         )}
       </div>
     </DesignSurface>
