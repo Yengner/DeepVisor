@@ -14,3 +14,15 @@ it('does not read again inside five minutes, whichever of request or success is 
   expect(statusReadDue({ requested_at: '2026-12-02T20:57:00Z', last_success_at: null }, now)).toBe(false);
   expect(statusReadDue({ requested_at: '2026-12-02T20:50:00Z', last_success_at: '2026-12-02T20:58:00Z' }, now)).toBe(false);
 });
+
+import { dispatchable } from './coordinator';
+it('hands back the status read when it is the only queued job, so someone starts it', () => {
+  const fresh = { status: 'skipped' as const, reason: 'fresh' };
+  const queued = { status: 'queued' as const, reason: 'queued', jobId: 'events-job' };
+  expect(dispatchable(fresh, queued)).toBe(queued);
+  expect(dispatchable(fresh, null)).toBe(fresh);
+  expect(dispatchable(fresh, { status: 'skipped', reason: 'pending_followup' })).toBe(fresh);
+  // A job that already runs keeps the lead; the status read follows it.
+  const performance = { status: 'queued' as const, reason: 'queued', jobId: 'perf-job' };
+  expect(dispatchable(performance, queued)).toBe(performance);
+});
