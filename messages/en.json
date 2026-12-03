@@ -1287,7 +1287,8 @@
       "rejected": "Rejected by Meta",
       "update": "Advertising update",
       "adEnded": "Ad ended",
-      "deliveryEnded": "Delivery ended"
+      "deliveryEnded": "Delivery ended",
+      "renewed": "Ad renewed"
     },
     "affectedAds": "{count, plural, one {# ad affected} other {# ads affected}}",
     "affected": "{count} affected",
@@ -1326,7 +1327,8 @@
       "rejected": "it was rejected",
       "active": "it started",
       "resumed": "it started again",
-      "update": "this change"
+      "update": "this change",
+      "renewed": "it was renewed"
     },
     "leadUp": {
       "title": "The {days} days before {event}",
@@ -1451,7 +1453,8 @@
         "paused": "{subject, select, one {An ad was paused} many {{count} ads were paused} other {Your advertising was paused}}",
         "interrupted": "{subject, select, one {Delivery stopped for an ad} many {Delivery stopped for {count} ads} other {Delivery was interrupted}}",
         "archived": "{subject, select, one {An ad was archived} many {{count} ads were archived} other {Your advertising was archived}}",
-        "rejected": "{subject, select, many {Meta rejected {count} ads} other {Meta rejected an ad}}"
+        "rejected": "{subject, select, many {Meta rejected {count} ads} other {Meta rejected an ad}}",
+        "renewed": "{subject, select, one {An ad was renewed} many {{count} ads were renewed} other {Your advertising was renewed}}"
       }
     },
     "data": {
@@ -2887,7 +2890,8 @@
     "archivedAds": "Meta reports this advertising as archived or deleted.",
     "archivedNamed": "Meta reports {name} as archived or deleted.",
     "interrupted": "Delivery is interrupted because {name} is paused.",
-    "unavailable": "Delivery eligibility changed. The available evidence does not establish a more specific cause."
+    "unavailable": "Delivery eligibility changed. The available evidence does not establish a more specific cause.",
+    "renewed": "This ad was renewed with a new end date. Meta now reports it as active. Delivery and results are not guaranteed."
   },
   "profileErrors": {
     "invalidProfile": "Enter your first and last name (up to 100 characters) and a valid optional phone number.",

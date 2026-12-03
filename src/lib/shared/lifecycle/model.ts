@@ -1,15 +1,27 @@
 export type Observation = { id: string; level: string; parent: string | null; campaign: string | null; name: string; configured: string; effective: string; end: string | null; start: string | null; dailyBudget: number | null; lifetimeBudget: number | null; targeting: unknown };
-export type Change = { kind: 'activated'|'resumed'|'paused'|'parent_paused'|'scheduled_end'|'unavailable'|'archived'; root: string; affected: string[]; explanation: string };
+export type Change = { kind: 'activated'|'resumed'|'renewed'|'paused'|'parent_paused'|'scheduled_end'|'unavailable'|'archived'; root: string; affected: string[]; explanation: string };
 const active = (r: Observation, at: string) => r.effective === 'ACTIVE' && (!r.end || Date.parse(r.end) > Date.parse(at));
+/** Renewed: it had already reached its end date, still reads ACTIVE, and now has a later end date (a rerun with a new end). */
+const renewedBetween = (p: Observation | undefined, r: Observation, previousAt: string, at: string) =>
+  Boolean(p && p.effective === 'ACTIVE' && r.effective === 'ACTIVE' && p.end && r.end && p.end !== r.end
+    && Date.parse(p.end) <= Date.parse(previousAt) && Date.parse(r.end) > Date.parse(at));
+export const RENEWED_EXPLANATION = 'This ad was renewed with a new end date. Meta now reports it as active. Delivery and results are not guaranteed.';
 export function changes(before: Observation[], after: Observation[], previousAt: string, at: string): Change[] {
  const old=new Map(before.map(r=>[r.id,r])), now=new Map(after.map(r=>[r.id,r]));
  const grouped=new Map<string,Change>();
  for(const r of after.filter(r=>r.level==='ad')) {
   const p=old.get(r.id); if(!p)continue; // First observation is a baseline, not a claimed activation.
   const ended=Boolean(r.end && Date.parse(r.end)<=Date.parse(at) && Date.parse(r.end)>Date.parse(previousAt) && p.end===r.end);
-  if(p.effective===r.effective && !ended)continue;
+  const renewed=renewedBetween(p,r,previousAt,at);
+  if(p.effective===r.effective && !ended && !renewed)continue;
   let kind:Change['kind'],root=r.id,explanation:string;
-  if(ended && active(p,previousAt)){kind='scheduled_end';explanation='The saved scheduled end has been reached. This alone does not confirm the exact time delivery stopped.';}
+  if(renewed){
+   kind='renewed';explanation=RENEWED_EXPLANATION;
+   // A renewed ad set or campaign groups its ads under it, like a parent that was switched on.
+   const parent=[now.get(r.parent??''),now.get(r.campaign??'')].find(c=>c&&renewedBetween(old.get(c.id),c,previousAt,at));
+   if(parent)root=parent.id;
+  }
+  else if(ended && active(p,previousAt)){kind='scheduled_end';explanation='The saved scheduled end has been reached. This alone does not confirm the exact time delivery stopped.';}
   else if(active(r,at)){
    kind=p.effective==='PENDING_REVIEW'||p.effective==='PREAPPROVED'?'activated':'resumed';
    const parent=[now.get(r.campaign??''),now.get(r.parent??'')].find(candidate=>candidate&&old.has(candidate.id)&&active(candidate,at)&&!active(old.get(candidate.id)!,previousAt));
@@ -30,16 +42,17 @@ export function changes(before: Observation[], after: Observation[], previousAt:
  for(const r of after.filter(r=>r.level==='campaign'||r.level==='adset')){
   const p=old.get(r.id);if(!p)continue;
   const crossing=Boolean(r.end&&p.end===r.end&&Date.parse(r.end)>Date.parse(previousAt)&&Date.parse(r.end)<=Date.parse(at));
-  if(p.configured===r.configured&&p.effective===r.effective&&!crossing)continue;
+  if(p.configured===r.configured&&p.effective===r.effective&&!crossing&&!renewedBetween(p,r,previousAt,at))continue;
   if([...grouped.values()].some(e=>e.root===r.id))continue;
   if(r.level==='adset'&&r.campaign&&[...grouped.values()].some(e=>e.root===r.campaign))continue;
   let kind:Change['kind']|null=null;
-  if(crossing&&active(p,previousAt))kind='scheduled_end';
+  if(renewedBetween(p,r,previousAt,at))kind='renewed';
+  else if(crossing&&active(p,previousAt))kind='scheduled_end';
   else if(active(r,at)&&!active(p,previousAt))kind=['PENDING_REVIEW','PREAPPROVED'].includes(p.effective)?'activated':'resumed';
   else if(active(p,previousAt)&&r.configured==='PAUSED')kind='paused';
   else if(active(p,previousAt)&&['ARCHIVED','DELETED'].includes(r.effective))kind='archived';
   if(!kind)continue;
-  const explanation=kind==='scheduled_end'?'The saved scheduled end has been reached. This alone does not confirm when delivery stopped.':kind==='paused'?`Meta now reports ${r.name} as paused.`:kind==='archived'?`Meta reports ${r.name} as archived or deleted.`:`Meta now reports ${r.name} as active. Delivery and results are not guaranteed.`;
+  const explanation=kind==='renewed'?RENEWED_EXPLANATION:kind==='scheduled_end'?'The saved scheduled end has been reached. This alone does not confirm when delivery stopped.':kind==='paused'?`Meta now reports ${r.name} as paused.`:kind==='archived'?`Meta reports ${r.name} as archived or deleted.`:`Meta now reports ${r.name} as active. Delivery and results are not guaranteed.`;
   grouped.set(`${kind}:${r.id}`,{kind,root:r.id,affected:[],explanation});
  }
  return [...grouped.values()];
