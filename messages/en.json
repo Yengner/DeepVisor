@@ -3065,7 +3065,9 @@
       "switch": "Couldn’t switch business. Please try again.",
       "noConnection": "Your own business needs a working Meta connection first. Reconnect it, then try again.",
       "ownConnection": "This business already has its own Meta connection, so yours wasn’t used.",
-      "syncFailed": "The sync couldn’t start. Try Sync this account again."
+      "syncFailed": "The sync couldn’t start. Try Sync this account again.",
+      "confirmName": "The name doesn't match. Type it exactly as shown.",
+      "busy": "A sync is running for this client. Try again in a minute."
     },
     "lastFailed": "The last refresh failed {when}. These numbers may be out of date.",
     "login": {
@@ -3121,6 +3123,19 @@
       "openedByLink": "Someone who opened a link",
       "emailHint": "Leave it empty to just send the link.",
       "language": "Language of their page"
+    },
+    "remove": {
+      "title": "Remove this client",
+      "archive": "Archive",
+      "restore": "Restore",
+      "delete": "Delete permanently",
+      "archiveHint": "Archive hides the client and stops its syncing. Nothing is erased, and you can restore it any time.",
+      "warnTitle": "Delete {name} for good?",
+      "warn": "This erases the business, its saved numbers, insights, payments, notes and the view-only logins to it. It can't be undone. Your Meta ads and ad accounts aren't touched.",
+      "typeName": "Type {name} to confirm",
+      "deleteForever": "Delete forever",
+      "cancel": "Cancel",
+      "archivedTitle": "Archived"
     }
   },
   "whoWhen": {

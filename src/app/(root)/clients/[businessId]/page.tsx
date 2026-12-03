@@ -3,7 +3,7 @@ import { notFound, redirect } from 'next/navigation';
 import { getLocale, getTranslations } from 'next-intl/server';
 import DesignSurface from '@/components/design/DesignSurface';
 import OpenBusinessButton from '@/components/clients/OpenBusinessButton';
-import { EngagementForm, LinkedAccounts } from '@/components/clients/ClientForms';
+import { EngagementForm, LinkedAccounts, RemoveClient } from '@/components/clients/ClientForms';
 import { ClientAccess, type AccessCopy } from '@/components/clients/ClientAccess';
 import { loadClientAccess } from '@/lib/server/clients/invites';
 import { TeamPanel, WorkLogList } from '@/components/creatives/CreativeForms';
@@ -107,6 +107,12 @@ export default async function ClientPage({ params }: { params: Promise<{ busines
             <h2 className={styles.name}>{t('feeTitle')}</h2>
             <p className={styles.muted}>{t('feeHint')}</p>
             <EngagementForm businessId={business.businessId} engagement={business.engagement} />
+          </section>
+        )}
+        {business.engagement && !business.isOwn && (
+          <section className={styles.card}>
+            <h2 className={styles.name}>{t('remove.title')}</h2>
+            <RemoveClient businessId={business.businessId} name={business.name} />
           </section>
         )}
       </div>

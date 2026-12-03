@@ -8,11 +8,12 @@ import { ACTIVE_BUSINESS_COOKIE, listUserBusinesses } from '@/lib/server/actions
 import { createAdminClient } from '@/lib/server/supabase/admin';
 import { BUSINESS_CATEGORY_OPTIONS } from '@/lib/shared/onboarding/businessProfileOptions';
 import { accountNumber, feeCents, SERVICE_LEVELS } from '@/lib/shared/clients/model';
+import { sameBusinessName } from '@/lib/shared/clients/removal';
 import { clientsDb, getOperator } from './operator';
 import { startClientSync, stopClientSync, syncedClientAccount } from './sharedSync';
 import { createInvite, inviteUrl, normalizeInviteEmail, placeholderInviteEmail, removeViewer, revokeInvites } from './invites';
 
-type ClientActionError = 'notAllowed' | 'name' | 'fee' | 'date' | 'taken' | 'account' | 'noConnection' | 'ownConnection' | 'syncFailed' | 'failed';
+type ClientActionError = 'notAllowed' | 'confirmName' | 'busy' | 'name' | 'fee' | 'date' | 'taken' | 'account' | 'noConnection' | 'ownConnection' | 'syncFailed' | 'failed';
 /** `error` and `warning` are message keys under `clients.error`. */
 export type ClientActionResult = { ok: true; businessId?: string; warning?: ClientActionError } | { ok: false; error: ClientActionError };
 
@@ -212,4 +213,68 @@ async function baseUrl(): Promise<string> {
   if (process.env.NEXT_PUBLIC_BASE_URL) return process.env.NEXT_PUBLIC_BASE_URL;
   const head = await headers();
   return `${head.get('x-forwarded-proto') ?? 'https'}://${head.get('host')}`;
+}
+
+/** A client of this operator that is active or archived, never their own business. Null otherwise. */
+async function operatorClient(businessId: unknown, state: 'active' | 'archived' | 'any'): Promise<{ id: string; name: string } | null> {
+  const userId = await requireUserId();
+  const operator = await getOperator(userId);
+  if (!operator || typeof businessId !== 'string' || businessId === operator.businessId) return null;
+  const { data, error } = await clientsDb().from('client_engagements').select('business_id,ended_at')
+    .eq('business_id', businessId).eq('operator_organization_id', operator.organizationId).maybeSingle();
+  if (error) throw new Error(error.message);
+  if (!data || (state === 'active' && data.ended_at) || (state === 'archived' && !data.ended_at)) return null;
+  const profile = await createAdminClient().from('business_profiles').select('business_name').eq('id', businessId).maybeSingle();
+  if (profile.error || !profile.data) return null;
+  return { id: businessId, name: profile.data.business_name };
+}
+
+/** Hides a client from your lists and stops its syncing. Nothing is deleted; Restore brings it back. */
+export async function archiveClient(businessId: unknown): Promise<ClientActionResult> {
+  const client = await operatorClient(businessId, 'active');
+  if (!client) return { ok: false, error: 'notAllowed' };
+  try {
+    await stopClientSync(client.id);
+    const { error } = await clientsDb().from('client_engagements').update({ ended_at: new Date().toISOString() }).eq('business_id', client.id);
+    if (error) throw new Error(error.message);
+  } catch (error) {
+    console.error('Client could not be archived:', error);
+    return { ok: false, error: 'failed' };
+  }
+  (await cookies()).delete(ACTIVE_BUSINESS_COOKIE);
+  revalidatePath('/', 'layout');
+  return { ok: true, businessId: client.id };
+}
+
+export async function restoreClient(businessId: unknown): Promise<ClientActionResult> {
+  const client = await operatorClient(businessId, 'archived');
+  if (!client) return { ok: false, error: 'notAllowed' };
+  const { error } = await clientsDb().from('client_engagements').update({ ended_at: null }).eq('business_id', client.id);
+  if (error) return { ok: false, error: 'failed' };
+  revalidatePath('/', 'layout');
+  return { ok: true, businessId: client.id };
+}
+
+/**
+ * Erases a client business and everything saved for it. It cannot be undone. The business name
+ * must be typed back exactly. Meta itself is never touched: ads and ad accounts stay as they are.
+ */
+export async function deleteClient(businessId: unknown, typedName: unknown): Promise<ClientActionResult> {
+  const client = await operatorClient(businessId, 'any');
+  if (!client) return { ok: false, error: 'notAllowed' };
+  if (typeof typedName !== 'string' || !sameBusinessName(typedName, client.name)) return { ok: false, error: 'confirmName' };
+  try {
+    await stopClientSync(client.id);
+  } catch (error) {
+    console.error('Client sync could not stop before delete:', error);
+    return { ok: false, error: 'failed' };
+  }
+  const { error } = await clientsDb().rpc('delete_client_business', { p_user: await requireUserId(), p_business: client.id });
+  if (error) {
+    console.error('Client could not be deleted:', error);
+    return { ok: false, error: String(error.message ?? '').includes('CLIENT_BUSY') ? 'busy' : 'failed' };
+  }
+  (await cookies()).delete(ACTIVE_BUSINESS_COOKIE);
+  revalidatePath('/', 'layout');
+  return { ok: true };
 }

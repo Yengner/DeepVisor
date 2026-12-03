@@ -3065,7 +3065,9 @@
       "switch": "No se pudo cambiar de negocio. Inténtalo de nuevo.",
       "noConnection": "Primero tu propio negocio necesita una conexión de Meta que funcione. Vuelve a conectarla e inténtalo de nuevo.",
       "ownConnection": "Este negocio ya tiene su propia conexión de Meta, así que no se usó la tuya.",
-      "syncFailed": "No se pudo iniciar la sincronización. Vuelve a pulsar Sincronizar esta cuenta."
+      "syncFailed": "No se pudo iniciar la sincronización. Vuelve a pulsar Sincronizar esta cuenta.",
+      "confirmName": "El nombre no coincide. Escríbelo exactamente como se muestra.",
+      "busy": "Hay una sincronización en curso para este cliente. Inténtalo en un minuto."
     },
     "lastFailed": "La última actualización falló el {when}; estas cifras pueden estar desactualizadas.",
     "login": {
@@ -3121,6 +3123,19 @@
       "openedByLink": "Alguien que abrió un enlace",
       "emailHint": "Déjalo vacío para solo enviar el enlace.",
       "language": "Idioma de su página"
+    },
+    "remove": {
+      "title": "Quitar este cliente",
+      "archive": "Archivar",
+      "restore": "Restaurar",
+      "delete": "Eliminar para siempre",
+      "archiveHint": "Archivar oculta al cliente y detiene su sincronización. No se borra nada y puedes restaurarlo cuando quieras.",
+      "warnTitle": "¿Eliminar {name} para siempre?",
+      "warn": "Esto borra el negocio, sus cifras guardadas, ideas, pagos, notas y los accesos de solo lectura. No se puede deshacer. Tus anuncios y cuentas de Meta no se tocan.",
+      "typeName": "Escribe {name} para confirmar",
+      "deleteForever": "Eliminar definitivamente",
+      "cancel": "Cancelar",
+      "archivedTitle": "Archivados"
     }
   },
   "whoWhen": {

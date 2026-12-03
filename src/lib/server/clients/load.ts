@@ -194,6 +194,8 @@ export type Portfolio = {
   unlinked: LinkedAccount[];
   /** Null when the operator has no Meta connection. */
   login: LoginHealth | null;
+  /** Clients hidden with Archive, newest first. */
+  archived: Array<{ businessId: string; name: string }>;
   now: string;
 };
 
@@ -281,5 +283,14 @@ export async function loadPortfolio(userId: string): Promise<Portfolio | null> {
     return number && number !== ownPrimary && !used.has(number) ? [{ externalAccountId: number, name: row.name }] : [];
   });
 
-  return { operator, businesses: businesses.sort(compareByAttention), unlinked, login, now };
+  const ended = await clientsDb().from('client_engagements').select('business_id').eq('operator_organization_id', operator.organizationId)
+    .not('ended_at', 'is', null).order('ended_at', { ascending: false });
+  if (ended.error) throw new Error(ended.error.message);
+  const endedIds = (ended.data as Array<{ business_id: string }>).map((row) => row.business_id);
+  const endedProfiles = endedIds.length ? await createAdminClient().from('business_profiles').select('id,business_name').in('id', endedIds) : null;
+  if (endedProfiles?.error) throw endedProfiles.error;
+  const endedNames = new Map((endedProfiles?.data ?? []).map((row) => [row.id, row.business_name]));
+  const archived = endedIds.map((businessId) => ({ businessId, name: endedNames.get(businessId) ?? '' }));
+
+  return { operator, businesses: businesses.sort(compareByAttention), unlinked, login, archived, now };
 }
