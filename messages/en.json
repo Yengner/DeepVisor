@@ -3078,7 +3078,7 @@
     "access": {
       "title": "Client access",
       "intro": "Give this business a private, view-only page. They can see their ads and results; they can’t change anything.",
-      "email": "Client’s email",
+      "email": "Client’s email (optional)",
       "create": "Create link",
       "creating": "Creating…",
       "newLink": "New link for {email}. It works once and expires in 7 days.",
@@ -3114,7 +3114,11 @@
         }
       },
       "opensTo": "When they open it",
-      "whatsapp": "WhatsApp"
+      "whatsapp": "WhatsApp",
+      "newLinkNoEmail": "New link. It works once and expires in 7 days.",
+      "noEmail": "Link without an email",
+      "openedByLink": "Someone who opened a link",
+      "emailHint": "Leave it empty to just send the link."
     }
   },
   "whoWhen": {

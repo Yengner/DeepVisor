@@ -7,6 +7,7 @@ import { Alert, Button, CopyButton, Group, SegmentedControl, Stack, Text, TextIn
 import { IconBrandWhatsapp, IconCopy, IconMessage, IconShare } from '@tabler/icons-react';
 import { cancelClientInvite, createClientInvite, removeClientViewer } from '@/lib/server/clients/actions';
 import type { ClientAccess as Access } from '@/lib/server/clients/invites';
+import { isPlaceholderEmail } from '@/lib/shared/clients/placeholderEmail';
 
 /**
  * Give a client a view-only page: make a one-time link and send it from your own phone or email.
@@ -50,9 +51,9 @@ export function ClientAccess({ businessId, businessName, access }: { businessId:
         });
       }}>
         <Group align="flex-end" gap="sm" wrap="wrap">
-          <TextInput size="md" type="email" autoComplete="off" required maxLength={320} label={t('email')} value={email}
+          <TextInput size="md" type="email" autoComplete="off" maxLength={320} label={t('email')} description={t('emailHint')} value={email}
             onChange={(event) => setEmail(event.currentTarget.value)} style={{ flex: '1 1 240px' }} />
-          <Button size="md" type="submit" loading={pending} disabled={!email.trim()}>{pending ? t('creating') : t('create')}</Button>
+          <Button size="md" type="submit" loading={pending}>{pending ? t('creating') : t('create')}</Button>
         </Group>
       </form>
       {error && <Alert color="red" role="alert">{error}</Alert>}
@@ -72,7 +73,7 @@ export function ClientAccess({ businessId, businessName, access }: { businessId:
       </Stack>
 
       {link && (
-        <Alert color="blue" role="status" title={t('newLink', { email: link.email })}>
+        <Alert color="blue" role="status" title={isPlaceholderEmail(link.email) ? t('newLinkNoEmail') : t('newLink', { email: link.email })}>
           <Stack gap="sm">
             <Text size="sm" style={{ overflowWrap: 'anywhere' }}>{sendUrl}</Text>
             <Group gap="xs" wrap="wrap">
@@ -96,7 +97,7 @@ export function ClientAccess({ businessId, businessName, access }: { businessId:
           {access.invites.map((invite) => (
             <Group key={invite.id} justify="space-between" gap="xs" wrap="wrap">
               <Text size="sm" style={{ overflowWrap: 'anywhere' }}>
-                {invite.email} · {invite.status === 'pending' ? t('expiresOn', { date: date(invite.expiresAt) }) : invite.status === 'expired' ? t('expiredOn') : t('revokedLink')}
+                {isPlaceholderEmail(invite.email) ? t('noEmail') : invite.email} · {invite.status === 'pending' ? t('expiresOn', { date: date(invite.expiresAt) }) : invite.status === 'expired' ? t('expiredOn') : t('revokedLink')}
               </Text>
               {invite.status === 'pending' && (
                 <Button size="xs" variant="subtle" color="red" disabled={pending} onClick={() => act(() => cancelClientInvite(businessId, invite.id))}>{t('cancel')}</Button>
@@ -110,7 +111,7 @@ export function ClientAccess({ businessId, businessName, access }: { businessId:
         <Text fw={700} size="sm">{t('viewers')}</Text>
         {access.viewers.length === 0 ? <Text size="sm" c="dimmed">{t('none')}</Text> : access.viewers.map((viewer) => (
           <Group key={viewer.userId} justify="space-between" gap="xs" wrap="wrap">
-            <Text size="sm" style={{ overflowWrap: 'anywhere' }}>{viewer.name ? `${viewer.name} (${viewer.email ?? ''})` : viewer.email}</Text>
+            <Text size="sm" style={{ overflowWrap: 'anywhere' }}>{isPlaceholderEmail(viewer.email) ? (viewer.name ?? t('openedByLink')) : viewer.name ? `${viewer.name} (${viewer.email ?? ''})` : viewer.email}</Text>
             <Button size="xs" variant="subtle" color="red" disabled={pending} onClick={() => act(() => removeClientViewer(businessId, viewer.userId))}>{t('remove')}</Button>
           </Group>
         ))}
