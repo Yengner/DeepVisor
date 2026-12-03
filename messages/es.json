@@ -1517,7 +1517,22 @@
       "loadOlder": "Cargar novedades anteriores",
       "savedTitle": "Novedad guardada"
     },
-    "close": "Cerrar"
+    "close": "Cerrar",
+    "plan": {
+      "title": "Qué esperar",
+      "lasts": "Dura",
+      "lastsDays": "{count, plural, one {# día} other {# días}}",
+      "until": "hasta el {date}",
+      "openEnded": "Sin fecha de fin",
+      "openEndedNote": "Sigue hasta que lo detengas",
+      "spend": "Puede gastar",
+      "perDay": "{amount} al día",
+      "results": "Resultados estimados",
+      "range": "{low}–{high}",
+      "note": "Según el presupuesto diario de este anuncio y tus resultados recientes. Es una estimación, no una promesa.",
+      "noteNoResults": "Según el presupuesto diario de este anuncio. Aún no se pueden estimar los resultados.",
+      "aDay": "al día"
+    }
   },
   "labels": {
     "status": {

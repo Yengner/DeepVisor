@@ -45,7 +45,22 @@ export async function requestRecentPerformance(scope: ResourceScope, source: 'ap
     .gte('finished_at',new Date(Date.now()-86400000).toISOString()).limit(1).maybeSingle();
   if(correction.error)throw correction.error;
   const maintenance=await requestResource(scope,'maintenance',{since:correction.data?shiftReportDay(range.until,-Math.min(6,Math.max(1,policy.data?.daily_history_days??30)-1)):since,until:range.until,source});
+  // Visiting also re-reads ad status: spend moves within minutes, but status otherwise waits for the hourly
+  // maintenance read, so an ad turned on in Meta looked paused for over an hour. Its failure never hides performance.
+  if (source === 'app_visit') {
+    const seen = await db.from('account_sync_resources').select('requested_at,last_success_at').eq('ad_account_id', scope.adAccountId).eq('resource_key', 'events:v2').maybeSingle();
+    if (!seen.error && statusReadDue(seen.data)) {
+      await requestResource(scope, 'events', { since: range.until, until: range.until, source: 'app_visit' }).catch((error) => console.error('Status refresh unavailable', { code: (error as { code?: string })?.code }));
+    }
+  }
   return result.jobId ? result : maintenance.jobId ? maintenance : result;
+}
+
+export const STATUS_READ_GAP_MS = 5 * 60_000;
+/** Status is re-read at most every five minutes per account, however many visitors or tabs ask. */
+export function statusReadDue(row: { requested_at: string | null; last_success_at: string | null } | null, now = Date.now()): boolean {
+  const last = Math.max(Date.parse(row?.requested_at ?? '') || 0, Date.parse(row?.last_success_at ?? '') || 0);
+  return now - last >= STATUS_READ_GAP_MS;
 }
 
 /**

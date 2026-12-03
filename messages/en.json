@@ -1517,7 +1517,22 @@
       "loadOlder": "Load older updates",
       "savedTitle": "Saved advertising update"
     },
-    "close": "Close"
+    "close": "Close",
+    "plan": {
+      "title": "What to expect",
+      "lasts": "Runs for",
+      "lastsDays": "{count, plural, one {# day} other {# days}}",
+      "until": "until {date}",
+      "openEnded": "No end date",
+      "openEndedNote": "Runs until you stop it",
+      "spend": "Can spend",
+      "perDay": "{amount} a day",
+      "results": "Estimated results",
+      "range": "{low}–{high}",
+      "note": "Based on this ad’s daily budget and your own recent results. An estimate, not a promise.",
+      "noteNoResults": "Based on this ad’s daily budget. Results can’t be estimated yet.",
+      "aDay": "a day"
+    }
   },
   "labels": {
     "status": {

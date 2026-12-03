@@ -122,7 +122,12 @@ export function previewPresentation(scenario:PreviewScenario):SavedPresentation{
   p.recap=summarize([rows[6]],{since:'2026-11-07',until:'2026-11-07',capped:false},'USD');
   p.recap.hourly=summarizeHours(scenario==='daily'?Array.from({length:24},(_,hour)=>({...rows[6],hour_of_day:hour,spend:hour>=9&&hour<19?3:0,messages:[10,14,17].includes(hour)?1:0})):[],'2026-11-07','USD');break;
  }
- case 'activation':p.lifecycle=[card];break;
+ case 'activation':{
+  // A rerun with a new end date: $20 a day for 15 days (today through the end day) is $300.
+  card.brief.configuration={...card.brief.configuration!,dailyBudget:20,planned:280,projection:{results:56,low:40,high:72,basis:'Preview scenario'}};
+  card.brief.affected[0]={...card.brief.affected[0],end:new Date(Date.parse(at)+14*86400000).toISOString()};
+  p.lifecycle=[card];break;
+ }
  case 'resume':card.brief.explanation='Meta reports this advertisement as active again after a pause. Delivery is not guaranteed.';p.lifecycle=[card];break;
  case 'pause':card.brief.days=leadUpDays();card.brief.explanation='Meta now reports this ad as paused.';card.brief.affected[0].effective='PAUSED';p.lifecycle=[card];break;
  case 'early-stop':case 'multiple':card.brief.explanation='Delivery was interrupted because the parent campaign was paused, before the planned November 10 end.';card.brief.provenance='reconstructed';card.brief.affected[0].effective='CAMPAIGN_PAUSED';card.rootId='preview-campaign';p.lifecycle=[card];if(scenario==='multiple'){card.brief.affected=Array.from({length:6},(_,i)=>({...ad(`preview-ad-${i}`),effective:'CAMPAIGN_PAUSED'}));card.affectedIds=card.brief.affected.map(a=>a.id);}break;
