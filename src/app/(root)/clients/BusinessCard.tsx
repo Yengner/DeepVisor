@@ -105,7 +105,7 @@ export default async function BusinessCard({ business, locale, now }: { business
             {accounts.length > 1 ? t('adsManagerFor', { name: account.name ?? `…${account.externalAccountId.slice(-4)}` }) : t('adsManager')}
           </Button>
         ))}
-        {engagement && <Button component="a" href={`/clients/${business.businessId}`} variant="subtle">{t('details')}</Button>}
+        {(engagement || business.isOwn) && <Button component="a" href={`/clients/${business.businessId}`} variant="subtle">{t('details')}</Button>}
       </div>
     </li>
   );

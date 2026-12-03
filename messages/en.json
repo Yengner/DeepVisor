@@ -3088,7 +3088,6 @@
       "text": "Text it",
       "emailIt": "Email it",
       "messageSubject": "Your {business} page on DeepVisor",
-      "message": "Here’s your private page for {business} on DeepVisor: {link}",
       "pending": "Links not opened yet",
       "expiresOn": "Expires {date}",
       "expiredOn": "Expired",
@@ -3098,7 +3097,23 @@
       "none": "No one has opened a link yet.",
       "remove": "Remove",
       "errorEmail": "Enter a valid email.",
-      "errorFailed": "That didn’t work. Try again."
+      "errorFailed": "That didn’t work. Try again.",
+      "messageTitle": "Message to send with the link",
+      "linkGoesHere": "Your private link is added here when you create it.",
+      "templates": {
+        "welcome": {
+          "name": "Welcome",
+          "text": "Hi {business}, here’s your private page on DeepVisor. You can see your ads and results anytime."
+        },
+        "renewed": {
+          "name": "Ad renewed",
+          "text": "Hey {business}, your ad has been renewed! Here’s your private page to see how long it runs and how it’s doing."
+        },
+        "report": {
+          "name": "Report ready",
+          "text": "Hi {business}, your latest report is ready. See how your ads did, in plain words, on your private page."
+        }
+      }
     }
   },
   "whoWhen": {

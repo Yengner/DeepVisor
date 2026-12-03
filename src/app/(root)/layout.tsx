@@ -13,6 +13,7 @@ import { loadOverviewSync } from '@/lib/server/dashboard/overview/load';
 import AccountSignals from '@/components/integrations/AccountSignals';
 import { loadSwitcher } from '@/lib/server/clients/switcher';
 import { isManagedClient } from '@/lib/server/clients/operator';
+import { loadBusinessTeam } from '@/lib/server/creatives/store';
 import BusinessTabSync from '@/components/clients/BusinessTabSync';
 import { ViewOnlyProvider } from '@/components/clients/ViewOnly';
 import Topbar from '@/components/layout/topBar/TopBar';
@@ -57,8 +58,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     : null;
 
   const switcher = await loadSwitcher(user.id).catch(() => null);
-  // "Your team" belongs to client businesses: their owner, and the operator looking at one.
-  const showTeam = viewOnly || await isManagedClient(businessId).catch(() => false);
+  // "Your team" belongs to client businesses (their owner, and the operator looking at one), and only
+  // once a creative is assigned: otherwise the page has nothing to show.
+  const showTeam = (viewOnly || await isManagedClient(businessId).catch(() => false))
+    && await loadBusinessTeam(businessId, { ownerView: true }).then((result) => result.team.length > 0).catch(() => false);
   const showAssistant = assistantEnabled() && !viewOnly;
   const assistant = !showAssistant ? null : await loadAssistantAccount({ businessId, adAccountId: selection.selectedAdAccountId }).catch(() => null);
   return (
