@@ -19,6 +19,7 @@ concurrency:
 env:
   NEXT_TELEMETRY_DISABLED: '1'
 
+# Every check runs through scripts/ci.sh, so `scripts/ci.sh` locally runs the same checks.
 # Actions are pinned to full commit SHAs (tag in the comment) so a moved tag cannot change CI.
 jobs:
   lint:
@@ -33,16 +34,9 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
-      - run: npm ci --no-audit --no-fund
+      - run: scripts/ci.sh install
       - name: ESLint (existing-debt baseline applied)
-        run: |
-          set -o pipefail
-          if ! npm run lint 2>&1 | tee lint.log; then
-            if grep -q "suppressions left that do not occur anymore" lint.log; then
-              echo "::error title=Stale lint suppressions::eslint-suppressions.json lists problems that no longer exist (good news: something was fixed). Run 'npx eslint src --prune-suppressions' and commit eslint-suppressions.json."
-            fi
-            exit 1
-          fi
+        run: scripts/ci.sh lint
 
   types:
     name: Types & architecture
@@ -56,15 +50,15 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
-      - run: npm ci --no-audit --no-fund
+      - run: scripts/ci.sh install
       - name: Typecheck
-        run: npm run typecheck
+        run: scripts/ci.sh typecheck
       - name: Architecture rules
-        run: npm run check:architecture
+        run: scripts/ci.sh architecture
       - name: Architecture and CI script tests
-        run: npm run test:architecture && node --test "scripts/ci/*.test.mjs"
+        run: scripts/ci.sh arch-tests
       - name: Migration names
-        run: node scripts/ci/check-migrations.mjs
+        run: scripts/ci.sh migrations
 
   test:
     name: Tests
@@ -78,10 +72,10 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
-      - run: npm ci --no-audit --no-fund
+      - run: scripts/ci.sh install
       # Same suite as `npm test`, plus inline annotations on failing tests in the pull request.
       - name: Vitest
-        run: npx vitest run --reporter=default --reporter=github-actions
+        run: scripts/ci.sh test
 
   build:
     name: Build
@@ -95,7 +89,7 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
-      - run: npm ci --no-audit --no-fund
+      - run: scripts/ci.sh install
       - name: Restore Next.js build cache
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
@@ -104,7 +98,7 @@ jobs:
           restore-keys: |
             next-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-
       - name: Next.js build
-        run: npm run build
+        run: scripts/ci.sh build
         env:
           # Build-only placeholders; CI never receives real credentials.
           NEXT_PUBLIC_SUPABASE_URL: https://ci-placeholder.supabase.co
