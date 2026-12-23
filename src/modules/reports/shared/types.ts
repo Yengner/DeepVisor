@@ -87,7 +87,7 @@ export interface ReportComparisonSummary {
   previousSeries?: ReportTimeSeriesPoint[];
   disabledReason?: string | null;
   coverage?: ReportCoverage;
-  /** 'matched_days': only days observed in both periods are compared (see shared/reports/comparison). */
+  /** 'matched_days': only days observed in both periods are compared (see ./comparison). */
   basis?: 'full' | 'matched_days' | null;
   matchedDays?: number | null;
   /** Selected-period totals over the matched days; changes are measured from these, not the full summary. */

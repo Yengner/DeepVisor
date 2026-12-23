@@ -17,7 +17,7 @@ with `insights`, `lifecycle` and `dashboard/insights` for what owners see.
 | --- | --- |
 | `assistant/` | Ask DeepVisor (behind `DEEPVISOR_ASSISTANT`) |
 | `repositories/notifications.ts` | bell and Notifications page reads; trend engine writes |
-| `repositories/notificationPreferences.ts`, `reportSubscriptions.ts` | alert settings, hidden (`ALERT_PREFERENCES_AVAILABLE`) |
+| `repositories/notificationPreferences.ts` (and `src/modules/reports/data/reportSubscriptions.ts`) | alert settings, hidden (`ALERT_PREFERENCES_AVAILABLE`) |
 | `repositories/trendFindings.ts` | trend engine storage. Decisions, Reports and the assistant stop reading it while `STORED_FINDINGS_AVAILABLE` is off |
 
 ## Kept engines
