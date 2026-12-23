@@ -1,7 +1,7 @@
 import type { ReportBreakdownRow, ReportPayload } from '@/lib/server/reports/types';
 import { advertisingGroups, advertisingMetricValue, sortAdvertising } from './advertising';
-import { buildSnapshotBreakdown, snapshotWindows } from './breakdowns';
-import { buildTimeAnalysis } from './timeAnalysis';
+import { buildSnapshotBreakdown, snapshotWindows } from '@/lib/shared/performance/breakdowns';
+import { buildTimeAnalysis } from '@/lib/shared/performance/timeAnalysis';
 import { segmentLabel } from '@/lib/shared/performance/labels';
 
 /**

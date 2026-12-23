@@ -1,5 +1,5 @@
 import "server-only";
-import { buildHourlyTrend } from "@/lib/shared/reports/hourlyTrend";
+import { buildHourlyTrend } from "@/lib/shared/performance/hourlyTrend";
 import { agencyEnabled } from '@/lib/server/agency/enabled';
 import { allPages } from '../../repositories/pagination';
 import { cache } from "react";

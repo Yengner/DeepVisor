@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { buildReportFixture } from './fixtures';
-import { buildSnapshotBreakdown, snapshotMetric, snapshotWindows, BREAKDOWN_METRICS } from './breakdowns';
+import { buildSnapshotBreakdown, snapshotMetric, snapshotWindows, BREAKDOWN_METRICS } from '@/lib/shared/performance/breakdowns';
 import { PERFORMANCE_METRICS } from '@/lib/shared/performance/reportMetrics';
-import { buildTimeAnalysis } from './timeAnalysis';
+import { buildTimeAnalysis } from '@/lib/shared/performance/timeAnalysis';
 import { advertisingGroups, advertisingMetricValue, reportDrilldownHref, sortAdvertising } from './advertising';
 import { filterFindings, findingEvidence } from './findings';
 const window = '2026-10-01 / 2026-10-07';

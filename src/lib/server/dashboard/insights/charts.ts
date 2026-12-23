@@ -1,5 +1,5 @@
-import type { AudienceObservation } from '@/lib/shared/reports/audience';
-import type { HourlyObservation } from '@/lib/shared/reports/timeAnalysis';
+import type { AudienceObservation } from '@/lib/shared/performance/audience';
+import type { HourlyObservation } from '@/lib/shared/performance/timeAnalysis';
 import { aggregate, type Insight } from './model';
 
 /** Keep source dates and dimensions intact until the selected chart aggregates them. */

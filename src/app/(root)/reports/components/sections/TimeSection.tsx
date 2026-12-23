@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { IconInfoCircle } from '@tabler/icons-react';
 import type { ReportPayload } from '@/lib/server/reports/types';
-import { buildTimeAnalysis } from '@/lib/shared/reports/timeAnalysis';
+import { buildTimeAnalysis } from '@/lib/shared/performance/timeAnalysis';
 import { PERFORMANCE_METRICS, type PerformanceMetric } from '@/lib/shared/performance/reportMetrics';
 import { useReportFormat } from '../useReportFormat';
 import { MIN_HOUR_OBSERVATIONS } from '@/lib/shared/reports/highlights';

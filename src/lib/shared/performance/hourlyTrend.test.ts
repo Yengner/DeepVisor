@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 import { buildHourlyTrend } from './hourlyTrend';
-import { formatDayLong, formatDayShort, hourAxisLabel } from '../utils/dayLabels';
+import { formatDayLong, formatDayShort, hourAxisLabel } from '@/lib/shared/utils/dayLabels';
 
 const row = (hourOfDay: number, spend: number | null, results: number | null) => ({ dayKey: 'd', hourOfDay, spend, impressions: 0, clicks: 0, inlineLinkClicks: 0, results });
 

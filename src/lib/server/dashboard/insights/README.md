@@ -82,7 +82,7 @@ and account-local period before adapting data and preserves each hourly date.
 Multi-day API rows are rejected rather than relabeled as one day's observations.
 Optional-query retrieval timestamps survive even when the daily KPI query fails.
 
-`shared/reports/audience.ts` extracts the legacy dashboard's gender normalization
+`shared/performance/audience.ts` extracts the legacy dashboard's gender normalization
 and age sorting. The compact chart groups Unknown values, offers age/gender views,
 and uses `snapshotMetric` for compatible sums and recomputed ratios. Ratios use
 grouped bars, never additive stacks. Exact segment values are expandable.

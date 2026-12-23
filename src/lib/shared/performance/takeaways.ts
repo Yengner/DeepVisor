@@ -2,7 +2,7 @@
  * The audience segment worth naming under the "who" chart, from the same rows Reports charts.
  * Pure: no I/O. Missing values are skipped, never counted as zero.
  */
-import { normalizeGender, type AudienceObservation } from '@/lib/shared/reports/audience';
+import { normalizeGender, type AudienceObservation } from '@/lib/shared/performance/audience';
 
 export type AudienceTakeaway =
   | { basis: 'cost'; segment: string; costPerResult: number; results: number }

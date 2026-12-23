@@ -2,8 +2,8 @@
 
 import Link from 'next/link';
 import { useLocale, useTranslations } from 'next-intl';
-import type { AudienceObservation } from '@/lib/shared/reports/audience';
-import type { HourlyObservation } from '@/lib/shared/reports/timeAnalysis';
+import type { AudienceObservation } from '@/lib/shared/performance/audience';
+import type { HourlyObservation } from '@/lib/shared/performance/timeAnalysis';
 import AudienceChart from './AudienceChart';
 import TimeChart from './TimeChart';
 import styles from './WhoWhen.module.css';

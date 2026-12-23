@@ -1,15 +1,16 @@
-import type { ReportMetricKey, ReportSurfaceContext } from '@/lib/server/reports/types';
-import type { ReportSnapshotMeasurement } from '@/lib/shared/performance/types';
+import type { ReportMetricKey, ReportSnapshotMeasurement } from '@/lib/shared/performance/types';
 import { isReportDate } from '@/lib/shared/time/days';
 export const BREAKDOWN_METRICS = [ ['spend', 'Spend'], ['impressions', 'Impressions'], ['clicks', 'Clicks'], ['conversion', 'Results'], ['ctr', 'CTR'], ['cpc', 'CPC'], ['cpm', 'CPM'], ['costPerResult', 'Cost per result'], ['reach', 'Reach'] ] as const;
 export type BreakdownMetric = typeof BREAKDOWN_METRICS[number][0];
 export type AudienceView = 'age_gender' | 'age' | 'gender';
+/** The only part of a report surface these calculations read. */
+type SnapshotSurface = { measurements?: ReportSnapshotMeasurement[] };
 export const moneyMetrics = new Set<ReportMetricKey>(['spend', 'cpc', 'cpm', 'costPerResult']);
 export function measurementWindow(row: ReportSnapshotMeasurement) {
   return row.dateFrom && row.dateTo && isReportDate(row.dateFrom) && isReportDate(row.dateTo) && row.dateFrom <= row.dateTo
     ? `${row.dateFrom} / ${row.dateTo}` : 'Coverage unknown';
 }
-export function snapshotWindows(surface: ReportSurfaceContext, dimension: string) {
+export function snapshotWindows(surface: SnapshotSurface, dimension: string) {
   return [...new Set((surface.measurements ?? []).filter(r => r.breakdownType === dimension).map(measurementWindow))].sort();
 }
 function dimensionValue(row: ReportSnapshotMeasurement, key: string) {
@@ -34,7 +35,7 @@ export function snapshotMetric(rows: Pick<ReportSnapshotMeasurement, 'values' | 
   if (metric === 'costPerResult') return ratio('spend', 'conversion');
   return sum(metric);
 }
-export function buildSnapshotBreakdown(surface: ReportSurfaceContext, dimension: string, metric: BreakdownMetric, window: string, view: AudienceView = 'age_gender') {
+export function buildSnapshotBreakdown(surface: SnapshotSurface, dimension: string, metric: BreakdownMetric, window: string, view: AudienceView = 'age_gender') {
   const rows = (surface.measurements ?? []).filter(r => r.breakdownType === dimension && measurementWindow(r) === window);
   const unknown = window === 'Coverage unknown';
   const groups = new Map<string, { label: string; rows: ReportSnapshotMeasurement[] }>();

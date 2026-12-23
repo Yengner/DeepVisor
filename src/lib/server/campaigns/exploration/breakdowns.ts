@@ -2,8 +2,8 @@ import 'server-only';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '@/lib/shared/types/supabase';
 import { readAllPages } from '@/lib/server/repositories/pagination';
-import type { AudienceObservation } from '@/lib/shared/reports/audience';
-import type { HourlyObservation } from '@/lib/shared/reports/timeAnalysis';
+import type { AudienceObservation } from '@/lib/shared/performance/audience';
+import type { HourlyObservation } from '@/lib/shared/performance/timeAnalysis';
 
 export type AdSetBreakdowns = {
   /** Saved hour-by-hour rows inside the selected period. Null when they could not be read. */

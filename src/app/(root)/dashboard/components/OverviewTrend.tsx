@@ -13,7 +13,7 @@ import {
   YAxis,
 } from "recharts";
 import type { TrendPoint } from "@/lib/server/dashboard/overview/types";
-import type { HourlyTrendPoint } from "@/lib/shared/reports/hourlyTrend";
+import type { HourlyTrendPoint } from "@/lib/shared/performance/hourlyTrend";
 import { formatDayLong, formatDayShort, hourAxisLabel } from "@/lib/shared/utils/dayLabels";
 import classes from "./Overview.module.css";
 

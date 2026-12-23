@@ -1,4 +1,4 @@
-import type { HourlyTrendPoint } from '@/lib/shared/reports/hourlyTrend';
+import type { HourlyTrendPoint } from '@/lib/shared/performance/hourlyTrend';
 import type { AdSetBreakdowns } from './breakdowns';
 import type { AdSchedule } from "@/lib/shared/performance/schedule";
 import type { ResultDefinition } from "@/lib/shared/performance/resultChannel";
