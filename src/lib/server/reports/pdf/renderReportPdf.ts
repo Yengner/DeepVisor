@@ -5,7 +5,7 @@ import { renderToBuffer } from '@react-pdf/renderer';
 import type { createAdminClient } from '@/lib/server/supabase/admin';
 import { buildDemoReportPayload } from '@/modules/reports/shared/demo';
 import type { ReportPayload, ReportQueryInput } from '@/modules/reports/shared/types';
-import { buildReportPdfPayload } from '@/lib/server/repositories/reports/buildReportPdfPayload';
+import { buildReportPdfPayload } from '@/modules/reports/data/buildReportPdfPayload';
 import { ReportPdfDocument } from './ReportPdfDocument';
 
 export function toReportFileName(value: string): string {

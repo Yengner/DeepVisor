@@ -2,15 +2,15 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { createClient } from '@supabase/supabase-js';
 import type { Database } from '@/lib/shared/types/supabase';
 vi.mock('server-only', () => ({}));
-vi.mock('../../supabase/server', () => ({ createSupabaseClient: vi.fn() }));
-import { createSupabaseClient } from '../../supabase/server';
+vi.mock('@/lib/server/supabase/server', () => ({ createSupabaseClient: vi.fn() }));
+import { createSupabaseClient } from '@/lib/server/supabase/server';
 import { buildReportPayload, getReportFilterOptions } from './buildReportPayload';
 import { loadReportSurfaces } from './surfaces';
-import { parseReportQueryInput } from '../../reports/query';
+import { parseReportQueryInput } from '@/lib/server/reports/query';
 
 import { buildReportPdfPayload } from './buildReportPdfPayload';
 import { reportMetricValue } from '@/lib/shared/performance/reportMetrics';
-import { reportWorkspaceCsvRows } from '../../reports/csv';
+import { reportWorkspaceCsvRows } from '@/lib/server/reports/csv';
 
 const transport = vi.fn<typeof fetch>();
 const client = createClient<Database>('https://isolated.example.test', 'test', {

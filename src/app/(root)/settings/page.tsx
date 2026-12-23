@@ -4,7 +4,7 @@ import { resolveCurrentSelection } from '@/lib/server/actions/app/selection';
 import { getUnreadUserNotificationIds } from '@/lib/server/actions/user/settings';
 import { loadAdFacts } from '@/lib/server/agent/facts';
 import { getNotificationPreference } from '@/lib/server/intelligence/repositories/notificationPreferences';
-import { getReportSubscription } from '@/lib/server/intelligence/repositories/reportSubscriptions';
+import { getReportSubscription } from '@/modules/reports/server';
 import { createAdminClient } from '@/lib/server/supabase/admin';
 import { createServerClient } from '@/lib/server/supabase/server';
 import { ALERT_PREFERENCES_AVAILABLE } from '@/lib/shared/productAvailability';

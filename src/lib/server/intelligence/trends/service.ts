@@ -13,7 +13,7 @@ import {
   buildDefaultNotificationPreference,
   listNotificationPreferencesForBusiness,
 } from '../repositories/notificationPreferences';
-import { getReportSubscription } from '../repositories/reportSubscriptions';
+import { getReportSubscription } from '@/modules/reports/server';
 import { syncTrendFindings } from '../repositories/trendFindings';
 import type {
   MetaTrendIntelligenceArtifacts,

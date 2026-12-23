@@ -2,7 +2,7 @@ import 'server-only';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '@/lib/shared/types/supabase';
 import { mediaFor } from '@/lib/server/campaigns/exploration/model';
-import { chunkArray } from '../utils';
+import { chunkArray } from '@/lib/server/repositories/utils';
 export type ReportCreative = Database['public']['Tables']['ad_creatives']['Row'];
 /** Reuses the campaign media resolver and the report's already-authorized account scope. */
 export async function listReportCreatives(client: SupabaseClient<Database>, input: { businessId: string; adAccountIds: string[]; platformCreativeIds: string[] }) {

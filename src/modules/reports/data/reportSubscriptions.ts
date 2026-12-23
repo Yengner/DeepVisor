@@ -1,6 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '@/lib/shared/types/supabase';
-import type { ReportSubscriptionSetting } from '../types';
+import type { ReportSubscriptionSetting } from '@/lib/server/intelligence/types';
 
 type IntelligenceClient = SupabaseClient<Database>;
 

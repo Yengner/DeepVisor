@@ -1,15 +1,15 @@
 import { listReportCreatives, reportCreativePreview } from './creatives';
 import 'server-only';
-import { ReportScopeError } from '@/lib/server/reports/access';
+import { ReportScopeError } from './access';
 import { aggregateReportMetrics, sourceUnavailable, buildReportKpis as buildKpis } from '@/lib/shared/performance/reportMetrics';
-import { resolveReportDates } from '@/modules/reports/shared/dates';
+import { resolveReportDates } from '../shared/dates';
 import { previousReportRange as getPreviousPeriodRange } from '@/lib/shared/time/days';
-import { dailyCoverage } from '@/modules/reports/shared/coverage';
-import { matchComparisonDays } from '@/modules/reports/shared/comparison';
+import { dailyCoverage } from '../shared/coverage';
+import { matchComparisonDays } from '../shared/comparison';
 import { loadReportSurfaces } from './surfaces';
 
 import { createSupabaseClient } from '@/lib/server/supabase/server';
-import { nonOverlappingHistory } from '@/modules/reports/shared/history';
+import { nonOverlappingHistory } from '../shared/history';
 import { chunkArray } from '@/lib/server/repositories/utils';
 import { listActiveTrendFindingViews } from '@/lib/server/intelligence/repositories/trendFindings';
 import { STORED_FINDINGS_AVAILABLE } from '@/lib/shared/productAvailability';
@@ -17,7 +17,7 @@ import {
   buildAudienceBreakdowns,
   buildPlatformBreakdowns,
 } from '@/lib/server/dashboard/buildPayload';
-import { buildReportUrl } from '@/modules/reports/shared/reportUrl';
+import { buildReportUrl } from '../shared/reportUrl';
 import type { Database } from '@/lib/shared/types/supabase';
 import type {
   ReportActiveDateContext,
@@ -30,7 +30,7 @@ import type {
   ReportRankingContext,
   ReportSurfaceContext,
   ReportTimeSeriesPoint,
-} from '@/modules/reports/shared/types';
+} from '../shared/types';
 
 type SupabaseClient = Awaited<ReturnType<typeof createSupabaseClient>>;
 

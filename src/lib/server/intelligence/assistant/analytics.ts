@@ -6,7 +6,7 @@ import { analyticsArguments, analyticsRange, performanceAnswer, observationCover
 import { AssistantError, type AssistantAccess } from './access';
 import { readAllPages } from '@/lib/server/repositories/pagination';
 import { aggregateReportMetrics, reportMetricValue } from '@/lib/shared/performance/reportMetrics';
-import { selectAudienceLevel } from '@/lib/server/repositories/reports/surfaces';
+import { selectAudienceLevel } from '@/modules/reports/server';
 import { buildSnapshotBreakdown, snapshotWindows } from '@/lib/shared/performance/breakdowns';
 import type { ReportSurfaceContext } from '@/modules/reports/shared';
 import { buildTimeAnalysis } from '@/lib/shared/performance/timeAnalysis';

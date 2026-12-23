@@ -11,7 +11,7 @@ vi.mock('./actions/app/selection', () => ({ resolveCurrentSelection: vi.fn() }))
 vi.mock('./dashboard/cache', () => ({ getCachedAdAccountShellData: vi.fn(), getCachedPlatformDetails: vi.fn() }));
 import { createSupabaseClient } from './supabase/server';
 import { createAdminClient } from './supabase/admin';
-import { buildReportPayload } from './repositories/reports/buildReportPayload';
+import { buildReportPayload } from '@/modules/reports/data/buildReportPayload';
 import { parseReportQueryInput } from './reports/query';
 import { loadOverviewDaily, loadOverviewEntities } from './dashboard/overview/load';
 import { reportMetricValue } from '@/lib/shared/performance/reportMetrics';

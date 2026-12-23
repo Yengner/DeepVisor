@@ -6,7 +6,7 @@ import { createAdminClient } from '@/lib/server/supabase/admin';
 import { getAdAccountSyncCoverage } from '@/lib/server/repositories/ad_accounts/syncState';
 import { buildDemoReportPayload, getDemoReportFilterOptions } from '@/modules/reports/server';
 import { resolveReportRequest } from '@/lib/server/reports/request';
-import { buildReportPayload, getReportFilterOptions } from '@/lib/server/repositories/reports/buildReportPayload';
+import { buildReportPayload, getReportFilterOptions } from '@/modules/reports/server';
 import { ReportsClient } from '../components/ReportsClient';
 import ReportsClientFallback from '../components/ReportClientFallback';
 

@@ -54,11 +54,6 @@
       "count": 6
     }
   },
-  "src/lib/server/intelligence/repositories/reportSubscriptions.ts": {
-    "@typescript-eslint/no-explicit-any": {
-      "count": 2
-    }
-  },
   "src/lib/server/intelligence/repositories/signals.ts": {
     "@typescript-eslint/no-explicit-any": {
       "count": 3
@@ -117,9 +112,14 @@
       "count": 1
     }
   },
-  "src/lib/server/repositories/reports/buildReportPayload.ts": {
+  "src/modules/reports/data/buildReportPayload.ts": {
     "@typescript-eslint/no-explicit-any": {
       "count": 8
+    }
+  },
+  "src/modules/reports/data/reportSubscriptions.ts": {
+    "@typescript-eslint/no-explicit-any": {
+      "count": 2
     }
   }
 }
