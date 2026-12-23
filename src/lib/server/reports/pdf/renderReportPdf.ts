@@ -3,8 +3,8 @@ import 'server-only';
 import React from 'react';
 import { renderToBuffer } from '@react-pdf/renderer';
 import type { createAdminClient } from '@/lib/server/supabase/admin';
-import { buildDemoReportPayload } from '@/lib/server/reports/demo';
-import type { ReportPayload, ReportQueryInput } from '@/lib/server/reports/types';
+import { buildDemoReportPayload } from '@/modules/reports/shared/demo';
+import type { ReportPayload, ReportQueryInput } from '@/modules/reports/shared/types';
 import { buildReportPdfPayload } from '@/lib/server/repositories/reports/buildReportPdfPayload';
 import { ReportPdfDocument } from './ReportPdfDocument';
 

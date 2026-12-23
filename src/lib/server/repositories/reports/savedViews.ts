@@ -1,7 +1,7 @@
 import 'server-only';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '@/lib/shared/types/supabase';
-import { MAX_VIEWS_PER_BUSINESS } from '@/lib/shared/reports/savedViews';
+import { MAX_VIEWS_PER_BUSINESS } from '@/modules/reports/shared/savedViews';
 
 export interface ReportSavedView { id: string; name: string; query: string; createdAt: string; isMine: boolean }
 type Client = SupabaseClient<Database>;

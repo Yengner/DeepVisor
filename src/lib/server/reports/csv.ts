@@ -1,5 +1,5 @@
-import type { ReportPayload } from './types';
-import { buildReportExportRecords, EXPORT_METRICS } from '@/lib/shared/reports/exportRecords';
+import type { ReportPayload } from '@/modules/reports/shared/types';
+import { buildReportExportRecords, EXPORT_METRICS } from '@/modules/reports/shared/exportRecords';
 const metricColumns = { spend: 'spend', conversion: 'conversion', costPerResult: 'cost_per_result', impressions: 'impressions', clicks: 'clicks', linkClicks: 'link_clicks', ctr: 'ctr', cpc: 'cpc', cpm: 'cpm', leads: 'leads', messages: 'messages', calls: 'calls', conversionRate: 'conversion_rate', reach: 'reach', frequency: 'frequency' } as const;
 export const REPORT_CSV_HEADERS = ['row_type', 'context', 'id', 'name', 'level', 'status', 'primary_context', 'secondary_context',
   ...EXPORT_METRICS.map(([key]) => metricColumns[key]), 'start_date', 'end_date', 'measurement_basis', 'coverage', 'observations',

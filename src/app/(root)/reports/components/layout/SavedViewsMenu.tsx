@@ -4,7 +4,7 @@ import { useCallback, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { ActionIcon, Button, Checkbox, Menu, Modal, Stack, Text, TextInput } from '@mantine/core';
 import { IconBookmark, IconBookmarkPlus, IconCheck, IconChevronDown, IconLink, IconTrash } from '@tabler/icons-react';
-import { MAX_VIEW_NAME, savedViewRangeLabel } from '@/lib/shared/reports/savedViews';
+import { MAX_VIEW_NAME, savedViewRangeLabel } from '@/modules/reports/shared';
 import classes from '../Workspace.module.css';
 
 interface SavedView { id: string; name: string; query: string; createdAt: string; isMine: boolean }

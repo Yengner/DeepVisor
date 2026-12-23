@@ -2,10 +2,10 @@ import 'server-only';
 import type { createSupabaseClient } from '@/lib/server/supabase/server';
 import type { Database } from '@/lib/shared/types/supabase';
 import type { DashboardAudienceMetricRow, DashboardTrendPoint } from '@/lib/server/dashboard/types';
-import type { ReportSurfaceContext } from '@/lib/server/reports/types';
+import type { ReportSurfaceContext } from '@/modules/reports/shared/types';
 import { buildAudienceBreakdowns, buildPlatformBreakdowns } from '@/lib/server/dashboard/buildPayload';
 import { aggregateReportMetrics, reportMetricValue } from '@/lib/shared/performance/reportMetrics';
-import { dailyCoverage, snapshotCoverage } from '@/lib/shared/reports/coverage';
+import { dailyCoverage, snapshotCoverage } from '@/modules/reports/shared/coverage';
 import { chunkArray } from '../utils';
 
 type Client = Awaited<ReturnType<typeof createSupabaseClient>>;

@@ -1,5 +1,5 @@
 import { IconInfoCircle } from '@tabler/icons-react';
-import type { ReportPayload } from '@/lib/server/reports/types';
+import type { ReportPayload } from '@/modules/reports/shared';
 import classes from './Workspace.module.css';
 import { useReportFormat } from './useReportFormat';
 

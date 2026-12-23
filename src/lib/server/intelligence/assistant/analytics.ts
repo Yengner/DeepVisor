@@ -8,7 +8,7 @@ import { readAllPages } from '@/lib/server/repositories/pagination';
 import { aggregateReportMetrics, reportMetricValue } from '@/lib/shared/performance/reportMetrics';
 import { selectAudienceLevel } from '@/lib/server/repositories/reports/surfaces';
 import { buildSnapshotBreakdown, snapshotWindows } from '@/lib/shared/performance/breakdowns';
-import type { ReportSurfaceContext } from '@/lib/server/reports/types';
+import type { ReportSurfaceContext } from '@/modules/reports/shared';
 import { buildTimeAnalysis } from '@/lib/shared/performance/timeAnalysis';
 import { listActiveTrendFindingViews } from '@/lib/server/intelligence/repositories/trendFindings';
 import { learningLabel } from '@/lib/server/dashboard/insights/model';

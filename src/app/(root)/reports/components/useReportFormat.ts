@@ -1,11 +1,10 @@
 'use client';
 import { useMemo } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
-import type { ReportCoverage, ReportMetricKey, ReportMetricTotals } from '@/lib/server/reports/types';
+import type { ReportCoverage, ReportMetricKey, ReportMetricTotals, ComparisonBasis } from '@/modules/reports/shared';
 import { isReportDate } from '@/lib/shared/time/days';
 import { reportMetricValue, type PerformanceMetric } from '@/lib/shared/performance/reportMetrics';
 import { segmentLabel } from '@/lib/shared/performance/labels';
-import type { ComparisonBasis } from '@/lib/shared/reports/comparison';
 
 const MONETARY = new Set(['spend', 'costPerResult', 'cpc', 'cpm', 'cpl']);
 const WEEKDAY_BASE = Date.UTC(2024, 0, 1); // a Monday

@@ -3,7 +3,7 @@ vi.mock('server-only', () => ({}));
 vi.mock('../actions/app/selection', () => ({ resolveCurrentSelection: vi.fn() }));
 import { resolveCurrentSelection } from '../actions/app/selection';
 import { resolveReportRequest } from './request';
-import { buildDemoReportPayload } from './demo';
+import { buildDemoReportPayload } from '@/modules/reports/shared/demo';
 import { parseReportQueryInput } from './query';
 
 describe('report request and demo boundary', () => {

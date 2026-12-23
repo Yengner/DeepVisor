@@ -1,7 +1,7 @@
 /* eslint-disable jsx-a11y/alt-text -- react-pdf Image has no alt prop (it is not an HTML <img>). */
 import React from 'react';
 import { Document, Image, Page, StyleSheet, Text, View } from '@react-pdf/renderer';
-import type { RecapView } from '../model';
+import type { RecapView } from '@/modules/reports/shared/recapModel';
 import { DEEPVISOR_LOGO } from './logo';
 
 type T = (key: string, values?: Record<string, string | number>) => string;

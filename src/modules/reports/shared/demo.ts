@@ -1,7 +1,7 @@
 import { buildDemoSurfaceMeasurements } from './demoSurfaces';
 import { aggregateReportMetrics, buildReportKpis } from '@/lib/shared/performance/reportMetrics';
-import { resolveReportDates } from '@/lib/shared/reports/dates';
-import { dailyCoverage } from '@/lib/shared/reports/coverage';
+import { resolveReportDates } from './dates';
+import { dailyCoverage } from './coverage';
 import type {
   ReportActiveDateContext,
   ReportBreakdownChartPoint,

@@ -1,9 +1,8 @@
 'use client';
 import { useState } from 'react';
 import { IconChevronRight, IconInfoCircle, IconSpeakerphone, IconStack2 } from '@tabler/icons-react';
-import type { ReportPayload } from '@/lib/server/reports/types';
+import { type ReportPayload, advertisingGroups, advertisingMetricValue, reportDrilldownHref, sortAdvertising } from '@/modules/reports/shared';
 import { PERFORMANCE_METRICS, type PerformanceMetric } from '@/lib/shared/performance/reportMetrics';
-import { advertisingGroups, advertisingMetricValue, reportDrilldownHref, sortAdvertising } from '@/lib/shared/reports/advertising';
 import { humanizeContext } from '@/lib/shared/performance/labels';
 import { useLabels } from '@/lib/client/hooks/useLabels';
 import { useReportFormat } from '../useReportFormat';

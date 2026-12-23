@@ -1,11 +1,10 @@
 'use client';
 import { useState } from 'react';
 import { IconInfoCircle } from '@tabler/icons-react';
-import type { ReportPayload } from '@/lib/server/reports/types';
+import { type ReportPayload, MIN_HOUR_OBSERVATIONS } from '@/modules/reports/shared';
 import { buildTimeAnalysis } from '@/lib/shared/performance/timeAnalysis';
 import { PERFORMANCE_METRICS, type PerformanceMetric } from '@/lib/shared/performance/reportMetrics';
 import { useReportFormat } from '../useReportFormat';
-import { MIN_HOUR_OBSERVATIONS } from '@/lib/shared/reports/highlights';
 import { formatHourShort } from '@/lib/shared/performance/labels';
 import classes from '../Workspace.module.css';
 import styles from './Sections.module.css';

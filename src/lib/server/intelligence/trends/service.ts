@@ -3,7 +3,7 @@ import 'server-only';
 import { createHash } from 'crypto';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { isLikelyActiveStatus } from '@/lib/server/dashboard/buildPayload';
-import { buildReportUrl } from '@/lib/shared';
+import { buildReportUrl } from '@/modules/reports/shared';
 import type { Database } from '@/lib/shared/types/supabase';
 import {
   createOrUpdateDeliveryLog,

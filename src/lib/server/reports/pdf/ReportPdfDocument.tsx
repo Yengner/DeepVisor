@@ -1,9 +1,9 @@
 import React from 'react';
 import { Document, Page, StyleSheet, Text, View } from '@react-pdf/renderer';
-import type { ReportPayload } from '@/lib/server/reports/types';
-import { buildReportExportRecords } from '@/lib/shared/reports/exportRecords';
+import type { ReportPayload } from '@/modules/reports/shared/types';
+import { buildReportExportRecords } from '@/modules/reports/shared/exportRecords';
 import { formatReportMetric } from '@/lib/shared/performance/reportMetrics';
-import { coverageLabel } from '@/lib/shared/reports/coverage';
+import { coverageLabel } from '@/modules/reports/shared/coverage';
 import { PdfFooter, ReportPdfSections } from './ReportPdfSections';
 const styles = StyleSheet.create({
   cover: { padding: 30, paddingBottom: 50, fontFamily: 'Helvetica', color: '#102c46', fontSize: 10, backgroundColor: '#f4f7fc' },

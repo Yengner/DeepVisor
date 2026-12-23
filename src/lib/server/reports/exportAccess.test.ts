@@ -7,7 +7,7 @@ const mocks = vi.hoisted(() => ({ auth: vi.fn(), context: vi.fn(), payload: vi.f
 vi.mock('@/lib/server/supabase/server', () => ({ createSupabaseClient: async () => ({ auth: { getUser: mocks.auth } }) }));
 vi.mock('@/lib/server/actions/business/context', () => ({ getOrCreateOrganizationBusinessContext: mocks.context }));
 vi.mock('./request', () => ({ resolveReportRequest: async () => ({}) }));
-vi.mock('./demo', () => ({ buildDemoReportPayload: mocks.payload }));
+vi.mock('@/modules/reports/shared/demo', () => ({ buildDemoReportPayload: mocks.payload }));
 vi.mock('./csv', () => ({ renderReportCsv: () => 'csv' }));
 vi.mock('@/lib/server/repositories/reports/buildReportPayload', () => ({ buildReportPayload: mocks.payload }));
 vi.mock('./pdf/renderReportPdf', () => ({ renderReportPdfBuffer: mocks.payload }));

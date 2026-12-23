@@ -1,4 +1,4 @@
-import type { ReportMetricKey, ReportPayload, ReportTimeSeriesPoint } from '@/lib/server/reports/types';
+import type { ReportMetricKey, ReportPayload, ReportTimeSeriesPoint } from './types';
 import { reportDayCount, shiftReportDay } from '@/lib/shared/time/days';
 import { reportMetricValue, type PerformanceMetric } from '@/lib/shared/performance/reportMetrics';
 

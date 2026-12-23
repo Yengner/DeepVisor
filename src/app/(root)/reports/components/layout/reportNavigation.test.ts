@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildReportFixture } from '@/lib/shared/reports/fixtures';
+import { buildReportFixture } from '@/modules/reports/shared/fixtures';
 import { getActiveFilterCount, updateReportParams } from './reportNavigation';
 
 it('retains the server-resolved account when a range changes from the default URL', () => {

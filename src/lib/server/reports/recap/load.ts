@@ -3,11 +3,11 @@ import { createAdminClient } from '@/lib/server/supabase/admin';
 import { resolveCurrentSelection } from '@/lib/server/actions/app/selection';
 import { listSharedWork } from '@/lib/server/creatives/store';
 import { buildReportPayload } from '@/lib/server/repositories/reports/buildReportPayload';
-import { buildDemoReportPayload } from '@/lib/server/reports/demo';
+import { buildDemoReportPayload } from '@/modules/reports/shared/demo';
 import { resolveReportRequest } from '@/lib/server/reports/request';
 import { accountToday } from '@/lib/shared/time/days';
-import { parseRecapPeriod, previousPeriod, type RecapKind } from '@/lib/shared/reports/recap';
-import { toRecapView, type RecapView, type RecapWork } from './model';
+import { parseRecapPeriod, previousPeriod, type RecapKind } from '@/modules/reports/shared/recap';
+import { toRecapView, type RecapView, type RecapWork } from '@/modules/reports/shared/recapModel';
 
 const DEMO_WORK = (from: string): RecapWork[] => [
   { day: from, who: 'Ana', photoUrl: null, summary: 'Filmed 4 reels at the shop', linkUrl: null },

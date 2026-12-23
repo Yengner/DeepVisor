@@ -1,4 +1,4 @@
-import type { ReportMetricKey, ReportMetricTotals, ReportPayload } from '@/lib/server/reports/types';
+import type { ReportMetricKey, ReportMetricTotals, ReportPayload } from './types';
 import { reportMetricDelta, reportMetricValue, PERFORMANCE_METRICS } from '@/lib/shared/performance/reportMetrics';
 import { BREAKDOWN_METRICS, buildSnapshotBreakdown, snapshotWindows, moneyMetrics } from '@/lib/shared/performance/breakdowns';
 import { buildPerformanceChart } from './performance';

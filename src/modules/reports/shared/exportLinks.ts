@@ -1,4 +1,4 @@
-import type { ReportPayload } from '@/lib/server/reports/types';
+import type { ReportPayload } from './types';
 export function reportExportUrl(query: ReportPayload['query'], demo: boolean) {
   const params = new URLSearchParams({ scope: query.scope, date_from: query.dateFrom, date_to: query.dateTo, group_by: query.groupBy, compare: query.compareMode });
   if (query.rangeMode === 'max') params.set('range', 'max');

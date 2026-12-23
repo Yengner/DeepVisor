@@ -1,5 +1,4 @@
-import { buildReportUrl } from '@/lib/shared/utils/reports';
-import type { ReportPayload, ReportFilterOptions } from '@/lib/server/reports/types';
+import { buildReportUrl, type ReportPayload, type ReportFilterOptions } from '@/modules/reports/shared';
 /** Preserve cookie-resolved scope before applying a user filter mutation. */
 export function updateReportParams(search: string, query: ReportPayload['query'], mutate: (params: URLSearchParams) => void) {
   const params = new URLSearchParams(search);

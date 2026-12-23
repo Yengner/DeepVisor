@@ -12,9 +12,9 @@ vi.mock('next-intl/server', async () => {
 });
 import { loadRecap } from './load';
 import { GET } from '@/app/api/reports/recap/route';
-import { buildReportFixture } from '@/lib/shared/reports/fixtures';
-import { parseRecapPeriod } from '@/lib/shared/reports/recap';
-import { toRecapView } from './model';
+import { buildReportFixture } from '@/modules/reports/shared/fixtures';
+import { parseRecapPeriod } from '@/modules/reports/shared/recap';
+import { toRecapView } from '@/modules/reports/shared/recapModel';
 
 const today = '2026-10-19';
 const request = (qs = '') => new NextRequest(`http://localhost/api/reports/recap${qs}`);

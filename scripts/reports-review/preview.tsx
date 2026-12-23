@@ -3,8 +3,8 @@ import { createRoot } from 'react-dom/client';
 import { MantineProvider } from '@mantine/core';
 import { deepVisorTheme } from '../../src/theme';
 import { ReportsClient } from '../../src/app/(root)/reports/components/ReportsClient';
-import { buildReportFixture, type ReportFixtureScenario } from '../../src/lib/shared/reports/fixtures';
-import { getDemoReportFilterOptions } from '../../src/lib/server/reports/demo';
+import { buildReportFixture, type ReportFixtureScenario } from '../../src/modules/reports/shared/fixtures';
+import { getDemoReportFilterOptions } from '../../src/modules/reports/shared/demo';
 
 // An isolated browser entry, never a production route or a live-data fallback.
 const scenario = new URLSearchParams(location.search).get('scenario') ?? 'healthy';

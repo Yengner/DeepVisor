@@ -1,4 +1,4 @@
-import type { ReportQueryInput } from '@/lib/server/reports/types';
+import type { ReportQueryInput } from './types';
 import { accountToday, completedReportRange, isReportDate } from '@/lib/shared/time/days';
 
 export function resolveReportDates(query: ReportQueryInput, timezones: Array<string | null>, now = new Date()) {

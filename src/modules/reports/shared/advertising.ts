@@ -1,4 +1,4 @@
-import type { ReportBreakdownRow, ReportMetricKey, ReportPayload } from '@/lib/server/reports/types';
+import type { ReportBreakdownRow, ReportMetricKey, ReportPayload } from './types';
 import { moneyMetrics } from '@/lib/shared/performance/breakdowns';
 import { reportMetricValue } from '@/lib/shared/performance/reportMetrics';
 export function advertisingGroups(payload: ReportPayload) {

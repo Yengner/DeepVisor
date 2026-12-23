@@ -4,7 +4,7 @@ import { resolveCurrentSelection } from '@/lib/server/actions/app/selection';
 import { getRequiredAppContext } from '@/lib/server/actions/app/context';
 import { createAdminClient } from '@/lib/server/supabase/admin';
 import { getAdAccountSyncCoverage } from '@/lib/server/repositories/ad_accounts/syncState';
-import { buildDemoReportPayload, getDemoReportFilterOptions } from '@/lib/server/reports/demo';
+import { buildDemoReportPayload, getDemoReportFilterOptions } from '@/modules/reports/server';
 import { resolveReportRequest } from '@/lib/server/reports/request';
 import { buildReportPayload, getReportFilterOptions } from '@/lib/server/repositories/reports/buildReportPayload';
 import { ReportsClient } from '../components/ReportsClient';

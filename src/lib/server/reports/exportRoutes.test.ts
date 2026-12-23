@@ -13,7 +13,7 @@ import { buildReportPayload } from '../repositories/reports/buildReportPayload';
 import { renderReportPdfBuffer } from './pdf/renderReportPdf';
 import { GET as csv } from '@/app/api/reports/csv/route';
 import { GET as pdf } from '@/app/api/reports/pdf/route';
-import { buildReportFixture } from '@/lib/shared/reports/fixtures';
+import { buildReportFixture } from '@/modules/reports/shared/fixtures';
 beforeEach(() => {
   vi.clearAllMocks();
   getUser.mockResolvedValue({ data: { user: { id: 'user' } }, error: null });

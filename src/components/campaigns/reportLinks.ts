@@ -1,4 +1,4 @@
-import { buildReportUrl, type ReportUrlScope } from '@/lib/shared';
+import { buildReportUrl, type ReportUrlScope } from '@/modules/reports/shared';
 
 type BuildEntityReportUrlInput = {
   scope: Extract<ReportUrlScope, 'campaign' | 'adset' | 'ad'>;

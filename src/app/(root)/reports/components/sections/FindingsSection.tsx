@@ -1,9 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { IconInfoCircle } from '@tabler/icons-react';
-import type { ReportPayload } from '@/lib/server/reports/types';
-import { findingEvidence, filterFindings } from '@/lib/shared/reports/findings';
-import { reportDrilldownHref } from '@/lib/shared/reports/advertising';
+import { type ReportPayload, findingEvidence, filterFindings, reportDrilldownHref } from '@/modules/reports/shared';
 import { type PerformanceMetric } from '@/lib/shared/performance/reportMetrics';
 import { useReportFormat } from '../useReportFormat';
 import classes from '../Workspace.module.css';

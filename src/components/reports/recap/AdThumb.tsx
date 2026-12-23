@@ -1,7 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { previewSources, usablePreviewDimensions } from '@/lib/shared/media/preview';
-import type { RecapAd } from '@/lib/server/reports/recap/model';
+import type { RecapAd } from '@/modules/reports/shared';
 import styles from './Recap.module.css';
 
 /** The ad's own picture; a failed or icon-sized image falls back to a plain tile. */

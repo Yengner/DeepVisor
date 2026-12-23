@@ -1,4 +1,4 @@
-import type { ReportBreakdownRow, ReportPayload } from '@/lib/server/reports/types';
+import type { ReportBreakdownRow, ReportPayload } from './types';
 import { advertisingGroups, advertisingMetricValue, sortAdvertising } from './advertising';
 import { buildSnapshotBreakdown, snapshotWindows } from '@/lib/shared/performance/breakdowns';
 import { buildTimeAnalysis } from '@/lib/shared/performance/timeAnalysis';

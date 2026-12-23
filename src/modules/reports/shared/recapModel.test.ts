@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
 vi.mock('server-only', () => ({}));
-import { buildReportFixture } from '@/lib/shared/reports/fixtures';
-import { parseRecapPeriod } from '@/lib/shared/reports/recap';
-import { toRecapView } from './model';
+import { buildReportFixture } from './fixtures';
+import { parseRecapPeriod } from './recap';
+import { toRecapView } from './recapModel';
 
 const today = '2026-10-19';
 const period = parseRecapPeriod('week', '2026-10-12', today);
