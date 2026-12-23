@@ -1,7 +1,7 @@
 import { markIntegrationSynced } from '@/lib/server/integrations/service';
 import { readSimulation } from '@/lib/server/integrations/simulation/meta';
 import 'server-only';
-import { accountToday } from '@/lib/shared/reports/dates';
+import { accountToday } from '@/lib/shared/time/days';
 import { enqueueShadowAfterSync } from '@/lib/server/decisions/shadow/service';
 
 import {

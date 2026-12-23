@@ -1,5 +1,5 @@
 import type { ReportCoverage } from '@/lib/shared/reports/types';
-import { isReportDate, reportDayCount } from './dates';
+import { isReportDate, reportDayCount } from '@/lib/shared/time/days';
 
 type Window = { first_day: string | null; last_day: string | null };
 /** Only source measurement boundaries count. Never infer them from day/created_at/updated_at. */

@@ -2,7 +2,7 @@
 import { useMemo } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import type { ReportCoverage, ReportMetricKey, ReportMetricTotals } from '@/lib/server/reports/types';
-import { isReportDate } from '@/lib/shared/reports/dates';
+import { isReportDate } from '@/lib/shared/time/days';
 import { reportMetricValue } from '@/lib/shared/reports/metrics';
 import { segmentLabel } from '@/lib/shared/reports/labels';
 import type { PerformanceMetric } from '@/lib/shared/reports/performance';

@@ -1,5 +1,5 @@
 import type { ReportMetricKey, ReportPayload, ReportTimeSeriesPoint } from '@/lib/server/reports/types';
-import { reportDayCount, shiftReportDay } from './dates';
+import { reportDayCount, shiftReportDay } from '@/lib/shared/time/days';
 import { reportMetricValue } from './metrics';
 
 export const PERFORMANCE_METRICS = [

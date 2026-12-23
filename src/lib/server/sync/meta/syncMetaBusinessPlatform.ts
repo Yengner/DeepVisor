@@ -2,7 +2,7 @@ import { incrementalWindow } from './incrementalWindow';
 import { readSimulation } from '@/lib/server/integrations/simulation/meta';
 import 'server-only';
 import { resourceRefreshEnabled } from '../resources/coordinator';
-import { accountToday } from '@/lib/shared/reports/dates';
+import { accountToday } from '@/lib/shared/time/days';
 import { snapshotsDue } from './snapshotCadence';
 import { enqueueShadowAfterSync } from '@/lib/server/decisions/shadow/service';
 

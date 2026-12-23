@@ -2,7 +2,7 @@
  * Weekly and monthly recap periods. Pure: only finished periods exist (Monday–Sunday weeks, calendar
  * months). A week's key is its Monday (YYYY-MM-DD), a month's key is YYYY-MM.
  */
-import { isReportDate, shiftReportDay } from './dates';
+import { isReportDate, shiftReportDay } from '@/lib/shared/time/days';
 
 export type RecapKind = 'week' | 'month';
 export type RecapPeriod = { kind: RecapKind; key: string; from: string; to: string };

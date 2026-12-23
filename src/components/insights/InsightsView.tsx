@@ -15,7 +15,7 @@ import { issueLevel, urgentIssues, headlineMessage, lifecycleKind, relatedLifecy
 import { runPlan } from '@/lib/shared/insights/runPlan';
 import type { Issue, LifecycleCard, LifecycleKind, Presentation, Recap, SavedPresentation } from '@/lib/shared/insights/model';
 import { formatHourShort } from '@/lib/shared/reports/labels';
-import { isReportDate } from '@/lib/shared/reports/dates';
+import { isReportDate } from '@/lib/shared/time/days';
 import { causeFromCode } from '@/lib/shared/insights/health';
 import { leadUp, leadUpTrend } from '@/lib/shared/insights/leadUp';
 import { presentationDay } from '@/lib/shared/insights/notification';

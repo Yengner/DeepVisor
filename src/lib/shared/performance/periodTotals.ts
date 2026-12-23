@@ -1,4 +1,4 @@
-import { shiftReportDay } from '@/lib/shared/reports/dates';
+import { shiftReportDay } from '@/lib/shared/time/days';
 
 /**
  * Campaigns / ad sets / ads totals for a selected period. Pure: no I/O.

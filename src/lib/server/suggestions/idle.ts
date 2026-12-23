@@ -6,7 +6,7 @@ import { messagingSourceCandidates } from '@/lib/server/quickAd/service';
 import { chooseSourceAdSet } from '@/lib/shared/quickAd/plan';
 import { minorToAmount } from '@/lib/shared/agent/facts';
 import { dayIn } from '@/lib/shared/time/zone';
-import { shiftReportDay } from '@/lib/shared/reports/dates';
+import { shiftReportDay } from '@/lib/shared/time/days';
 import { weekStartOf } from '@/lib/shared/bookings/checkin';
 import { idleSuggestionDue, restartForecast, STATS_DAYS, type IdleSuggestion, type SuggestionMedia, type SuggestionStats, type WeekResult } from '@/lib/shared/suggestions/idle';
 import { averagePerSpendingDay, lastRun, rerunDefaults, scheduledDays, type BudgetSetup, type DaySpend, type LastRun, type RerunDefaults } from '@/lib/shared/suggestions/lastRun';

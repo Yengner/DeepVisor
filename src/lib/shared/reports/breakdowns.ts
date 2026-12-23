@@ -1,5 +1,5 @@
 import type { ReportMetricKey, ReportSnapshotMeasurement, ReportSurfaceContext } from '@/lib/server/reports/types';
-import { isReportDate } from './dates';
+import { isReportDate } from '@/lib/shared/time/days';
 export const BREAKDOWN_METRICS = [ ['spend', 'Spend'], ['impressions', 'Impressions'], ['clicks', 'Clicks'], ['conversion', 'Results'], ['ctr', 'CTR'], ['cpc', 'CPC'], ['cpm', 'CPM'], ['costPerResult', 'Cost per result'], ['reach', 'Reach'] ] as const;
 export type BreakdownMetric = typeof BREAKDOWN_METRICS[number][0];
 export type AudienceView = 'age_gender' | 'age' | 'gender';

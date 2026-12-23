@@ -1,4 +1,4 @@
-import { shiftReportDay } from '@/lib/shared/reports/dates';
+import { shiftReportDay } from '@/lib/shared/time/days';
 
 /** Same evidence bar as Reports' matched-day comparison. */
 export const MIN_LEAD_UP_DAYS = 3;

@@ -2,7 +2,7 @@ import 'server-only';
 import { z } from 'zod';
 import { createAdminClient } from '@/lib/server/supabase/admin';
 import { currentSyncLease } from '@/lib/server/supabase/syncLeaseContext';
-import { accountToday, shiftReportDay } from '@/lib/shared/reports/dates';
+import { accountToday, shiftReportDay } from '@/lib/shared/time/days';
 import { fetchMetaCollection } from '../meta/client';
 import { resourceRefreshEnabled } from './coordinator';
 import { normalize, learningLabel, readInsightActions } from './insightModel';

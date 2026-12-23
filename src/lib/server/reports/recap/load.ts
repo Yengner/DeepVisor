@@ -5,7 +5,7 @@ import { listSharedWork } from '@/lib/server/creatives/store';
 import { buildReportPayload } from '@/lib/server/repositories/reports/buildReportPayload';
 import { buildDemoReportPayload } from '@/lib/server/reports/demo';
 import { resolveReportRequest } from '@/lib/server/reports/request';
-import { accountToday } from '@/lib/shared/reports/dates';
+import { accountToday } from '@/lib/shared/time/days';
 import { parseRecapPeriod, previousPeriod, type RecapKind } from '@/lib/shared/reports/recap';
 import { toRecapView, type RecapView, type RecapWork } from './model';
 

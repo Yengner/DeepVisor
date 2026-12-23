@@ -1,5 +1,5 @@
 import type { ReportCoverage } from './types';
-import { isReportDate } from './dates';
+import { isReportDate } from '@/lib/shared/time/days';
 
 /** Owner-facing labels for raw Meta enums, dimension values, dates and hours. Presentation only. */
 

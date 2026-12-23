@@ -17,7 +17,7 @@ import type { AdLifetimeRow } from '@/lib/server/repositories/ads/getAdsMetrics'
 import type { AdSetLifetimeRow } from '@/lib/server/repositories/adsets/getAdSetsMetrics';
 import type { CampaignLifetimeRow } from '@/lib/server/repositories/campaigns/getCampaignsMetrics';
 import { parseTableRange } from '@/lib/shared/performance/periodTotals';
-import { accountToday } from '@/lib/shared/reports/dates';
+import { accountToday } from '@/lib/shared/time/days';
 
 export interface FormattedCampaign {
   id: string;

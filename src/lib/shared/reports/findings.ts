@@ -1,5 +1,5 @@
 import type { TrendFindingView } from '@/lib/server/intelligence/types';
-import { isReportDate } from './dates';
+import { isReportDate } from '@/lib/shared/time/days';
 export function findingEvidence(finding: TrendFindingView) {
   const snapshot = finding.metricSnapshot;
   const from = snapshot.periodStart, to = snapshot.periodEnd;

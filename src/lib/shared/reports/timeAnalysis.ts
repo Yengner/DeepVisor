@@ -1,6 +1,6 @@
 import type { PerformanceMetric } from './performance';
 import { moneyMetrics } from './breakdowns';
-import { isReportDate } from './dates';
+import { isReportDate } from '@/lib/shared/time/days';
 export const WEEKDAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 export type HourlyObservation = { dayKey: string | null; hourOfDay: number | null; spend: number | null; impressions: number | null; clicks: number | null; results: number | null; inlineLinkClicks: number | null };
 type TimeSource = { hourlyTrendExpanded: readonly HourlyObservation[]; unavailableMetrics?: { hourly?: Partial<Record<PerformanceMetric, string>> } };

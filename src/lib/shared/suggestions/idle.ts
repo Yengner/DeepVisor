@@ -1,4 +1,4 @@
-import { reportDayCount } from '@/lib/shared/reports/dates';
+import { reportDayCount } from '@/lib/shared/time/days';
 import type { ResultDefinition } from '@/lib/shared/performance/resultChannel';
 
 /**

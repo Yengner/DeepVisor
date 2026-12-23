@@ -1,5 +1,5 @@
 import type { ReportMetricTotals } from './types';
-import { isReportDate, reportDayCount, shiftReportDay } from './dates';
+import { isReportDate, reportDayCount, shiftReportDay } from '@/lib/shared/time/days';
 
 /** Fewer matched days than this is too little evidence for a period-over-period change. */
 export const MIN_MATCHED_DAYS = 3;

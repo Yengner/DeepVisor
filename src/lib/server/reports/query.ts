@@ -1,4 +1,4 @@
-import { completedReportRange, isReportDate } from '@/lib/shared/reports/dates';
+import { completedReportRange, isReportDate } from '@/lib/shared/time/days';
 import type {
   ReportCompareMode,
   ReportGroupBy,

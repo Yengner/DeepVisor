@@ -1,7 +1,7 @@
 import { it, expect } from 'vitest';
 import { makeEvidence, resolveEvidence } from './evidence';
 import { performanceAnswer, type AnalyticsArguments, type AnalyticsRow } from './analyticsModel';
-import { shiftReportDay } from '@/lib/shared/reports/dates';
+import { shiftReportDay } from '@/lib/shared/time/days';
 import type { AssistantReply } from '@/lib/shared/assistant/contracts';
 const args: AnalyticsArguments = { period: 'today', dateFrom: null, dateTo: null, platform: 'combined', level: 'account', entityId: null, metric: 'conversion', order: 'highest', dimension: 'publisher_platform', visual: true };
 const reply: AssistantReply = { message: 'Here is what I found.', plan: null, creativeIds: [], questions: [], visuals: [], insights: [], metadata: [], suggestedFollowUps: [] };

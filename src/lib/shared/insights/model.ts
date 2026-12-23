@@ -1,4 +1,4 @@
-import { reportDayCount, shiftReportDay } from '@/lib/shared/reports/dates';
+import { reportDayCount, shiftReportDay } from '@/lib/shared/time/days';
 import { formatReportDay } from '@/lib/shared/reports/labels';
 import type { LifecycleBrief } from '@/lib/shared/lifecycle/types';
 import type { Observation } from '@/lib/shared/lifecycle/model';

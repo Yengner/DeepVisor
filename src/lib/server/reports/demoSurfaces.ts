@@ -1,5 +1,5 @@
 import type { ReportMetricTotals, ReportQueryInput, ReportSurfaceContext, ReportSnapshotMeasurement } from './types';
-import { reportDayCount, shiftReportDay } from '@/lib/shared/reports/dates';
+import { reportDayCount, shiftReportDay } from '@/lib/shared/time/days';
 /** Explicit synthetic Meta demo data only. No live reporting path calls this builder. */
 export function buildDemoSurfaceMeasurements(query: ReportQueryInput, totals: ReportMetricTotals): Pick<ReportSurfaceContext, 'measurements' | 'coverage' | 'hourlyTrendExpanded'> {
   const measurements: ReportSnapshotMeasurement[] = [];

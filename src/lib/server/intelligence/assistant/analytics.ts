@@ -1,7 +1,7 @@
 import 'server-only';
 import { readAudienceSnapshot } from '@/lib/server/sync/resources/snapshots';
 import { zodResponsesFunction } from 'openai/helpers/zod';
-import { isReportDate, shiftReportDay } from '@/lib/shared/reports/dates';
+import { isReportDate, shiftReportDay } from '@/lib/shared/time/days';
 import { analyticsArguments, analyticsRange, performanceAnswer, observationCoverage, values, windowRows, type AnalyticsArguments, type AnalyticsRow } from './analyticsModel';
 import { AssistantError, type AssistantAccess } from './access';
 import { readAllPages } from '@/lib/server/repositories/pagination';

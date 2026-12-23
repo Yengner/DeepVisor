@@ -1,6 +1,6 @@
 import 'server-only';
 import { parallelTasks } from '../concurrency';
-import { accountToday } from '@/lib/shared/reports/dates';
+import { accountToday } from '@/lib/shared/time/days';
 
 import {
   aggregateDailyMetricsRows,

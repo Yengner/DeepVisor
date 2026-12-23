@@ -1,4 +1,4 @@
-import { shiftReportDay } from '@/lib/shared/reports/dates';
+import { shiftReportDay } from '@/lib/shared/time/days';
 import { profileSpendLimit } from '@/lib/shared/campaigns/budgetGuardrail';
 import type { ResultKind } from '@/lib/shared/performance/resultChannel';
 import { restartForecast, type Forecast, type SuggestionMedia, type SuggestionStats, type WeekResult } from './idle';

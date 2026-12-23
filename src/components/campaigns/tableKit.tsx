@@ -5,7 +5,7 @@ import { ActionIcon, Menu, Skeleton, Table, Text, Tooltip, UnstyledButton } from
 import { useTranslations } from 'next-intl';
 import { IconArrowDown, IconArrowUp, IconArrowsSort, IconChevronRight, IconDots, IconInfoCircle, IconTrendingUp } from '@tabler/icons-react';
 import { LiveIndicator } from '@/components/design/LiveIndicator';
-import { accountToday } from '@/lib/shared/reports/dates';
+import { accountToday } from '@/lib/shared/time/days';
 import StatusBadge from './StatusBadge';
 import { formatRecordedCurrency } from './metrics';
 import classes from './CampaignDashboard.module.css';

@@ -4,7 +4,7 @@ import { getAdSetsLifetimeIncludingZeros, type AdSetLifetimeRow } from '@/lib/se
 import { getAdsLifetimeIncludingZeros, type AdLifetimeRow } from '@/lib/server/repositories/ads/getAdsMetrics';
 import { createSupabaseClient } from '@/lib/server/supabase/server';
 import { parseTableRange, type TableRange } from '@/lib/shared/performance/periodTotals';
-import { accountToday } from '@/lib/shared/reports/dates';
+import { accountToday } from '@/lib/shared/time/days';
 
 /** The account-local period for drill-down rows; RLS scopes the account read to the caller. */
 async function tableRange(adAccountId: string, range: TableRange | undefined) {

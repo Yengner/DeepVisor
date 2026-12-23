@@ -1,5 +1,5 @@
 import type {Presentation,Recap,SavedPresentation} from './model';
-import {shiftReportDay} from '@/lib/shared/reports/dates';
+import {shiftReportDay} from '@/lib/shared/time/days';
 
 /** Meta's numbers for a day mostly settle within a week; older recaps are not re-checked. */
 export const REVISION_WINDOW_DAYS = 7;

@@ -2,7 +2,7 @@
 import { buildDemoReportPayload, getDemoReportFilterOptions } from '@/lib/server/reports/demo';
 import type { ReportPayload, ReportTimeSeriesPoint } from '@/lib/server/reports/types';
 import { aggregateReportMetrics, buildReportKpis } from './metrics';
-import { shiftReportDay } from './dates';
+import { shiftReportDay } from '@/lib/shared/time/days';
 import { dailyCoverage } from './coverage';
 
 export type ReportFixtureScenario = 'healthy' | 'declining' | 'sparse' | 'mixed' | 'empty' | 'failed' | 'missing-demographics';

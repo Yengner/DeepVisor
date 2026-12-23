@@ -1,5 +1,5 @@
 import {describe,expect,it} from 'vitest';
-import {accountToday} from '@/lib/shared/reports/dates';
+import {accountToday} from '@/lib/shared/time/days';
 import {idleRecap,recapWindow,summarize,hierarchyIssues,fatigueIssues,issueLevel,urgentIssues,completeComparable,headline,lifecycleStatus,chooseWelcome,welcomeHeadline} from './model';
 import {changes} from '@/lib/shared/lifecycle/model';
 import {previewPresentation} from './preview';

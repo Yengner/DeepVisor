@@ -18,7 +18,7 @@ import {
 import { SavedViewsMenu } from './SavedViewsMenu';
 import RangeSwitch from '@/components/design/RangeSwitch';
 import { useReportFormat } from '../useReportFormat';
-import { completedReportRange, shiftReportDay } from '@/lib/shared/reports/dates';
+import { completedReportRange, shiftReportDay } from '@/lib/shared/time/days';
 import type { ReportFilterOptions, ReportPayload } from '@/lib/server/reports/types';
 import classes from '../Workspace.module.css';
 

@@ -11,7 +11,7 @@ import { readAudienceSnapshot } from './resources/snapshots';
 import { processMetaBackfillJobs } from './meta/processBackfillJobs';
 import { SIMULATION_TAG } from '../integrations/simulation/meta';
 import { asRecord } from '@/lib/shared/utils/format';
-import { accountToday, shiftReportDay } from '@/lib/shared/reports/dates';
+import { accountToday, shiftReportDay } from '@/lib/shared/time/days';
 const project='gkdyyjqepzayjdpvqnja';
 const must=<T>(r:{data:T;error:unknown})=>{if(r.error)throw new Error(JSON.stringify(r.error));return r.data as NonNullable<T>;};
 describe.skipIf(process.env.DEEPVISOR_RESOURCE_TEST!==project)('resource refresh against development Supabase',()=>{

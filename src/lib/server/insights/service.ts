@@ -2,7 +2,7 @@ import 'server-only';
 import { createHash } from 'node:crypto';
 import { createAdminClient } from '@/lib/server/supabase/admin';
 import { readAllPages } from '@/lib/server/repositories/pagination';
-import { accountToday, previousReportRange } from '@/lib/shared/reports/dates';
+import { accountToday, previousReportRange } from '@/lib/shared/time/days';
 import {recapChange, recapRevision, revisable} from '@/lib/shared/insights/revision';
 import {urgentIssues, recapWindow, summarize, completeComparable, idleRecap, chooseWelcome } from '@/lib/shared/insights/model';
 import { accountActiveAdCount } from '@/lib/server/campaigns/activity';
