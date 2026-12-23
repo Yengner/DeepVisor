@@ -17,6 +17,16 @@ function sourceFiles(root) {
 const MODULE_SHARED = /^src\/modules\/[^/]+\/shared(\.ts$|\/)/;
 const MODULE_SERVER = /^src\/modules\/[^/]+\/((server|pdf)\.ts$|(server|data)\/)/;
 
+// Outside code reaches a module only through its entry files, type imports included.
+// pdf.ts loads the PDF library, so only API routes may import it.
+const moduleOf = path => path?.match(/^src\/modules\/[^/]+\//)?.[0];
+function allowedModuleImport(source, target) {
+  const home = moduleOf(target);
+  if (!home || moduleOf(source) === home) return true;
+  const entry = target.slice(home.length);
+  return entry === 'server.ts' || entry === 'shared.ts' || (entry === 'pdf.ts' && source.startsWith('src/app/api/'));
+}
+
 /** Literal imports only; no evaluation of application modules or environment. */
 export function inspectArchitecture(root) {
   const paths = sourceFiles(join(root, 'src'));
@@ -73,6 +83,7 @@ export function inspectArchitecture(root) {
         && !target.startsWith('src/lib/server/features/') && !target.startsWith('src/lib/shared/')) {
         violations.add(`feature-boundary: ${source} -> ${target}`);
       }
+      if (!allowedModuleImport(source, target)) violations.add(`module-boundary: ${source} -> ${target}`);
       if (edge.typeOnly) continue;
       if (edge.target) graph.get(path).push(edge.target);
       if (source.startsWith('src/lib/shared/') && target && /^src\/(app|components|lib\/(server|client))\//.test(target)) {

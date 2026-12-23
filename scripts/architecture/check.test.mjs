@@ -105,6 +105,7 @@ test('client files may import module shared code but not module server or PDF co
   }), [
     'client-boundary: src/components/view.tsx -> src/modules/demo/pdf.ts',
     'client-boundary: src/components/view.tsx -> src/modules/demo/server.ts',
+    'module-boundary: src/components/view.tsx -> src/modules/demo/pdf.ts',
   ]);
 });
 
@@ -113,4 +114,33 @@ test('general shared code cannot depend on a module', () => {
     'lib/shared/a.ts': "import '@/modules/demo/shared';",
     'modules/demo/shared.ts': 'export const shared = 1;',
   }), ['shared-boundary: src/lib/shared/a.ts -> src/modules/demo/shared.ts']);
+});
+
+test('outside code uses only server.ts and shared.ts, type imports included', () => {
+  assert.deepEqual(inspect({
+    'app/page.tsx': "import '@/modules/demo/server'; import '@/modules/demo/shared'; import '@/modules/demo/data/load';",
+    'lib/server/job.ts': "import type { Row } from '@/modules/demo/shared/types';",
+    'modules/other/server/run.ts': "import '../../demo/server/run'; import '../../demo/server';",
+    'modules/demo/server.ts': "export { load } from './data/load'; import './server/run';",
+    'modules/demo/shared.ts': "export type { Row } from './shared/types';",
+    'modules/demo/server/run.ts': 'export const run = 1;',
+    'modules/demo/data/load.ts': 'export const load = 1;',
+    'modules/demo/shared/types.ts': 'export type Row = string;',
+  }), [
+    'module-boundary: src/app/page.tsx -> src/modules/demo/data/load.ts',
+    'module-boundary: src/lib/server/job.ts -> src/modules/demo/shared/types.ts',
+    'module-boundary: src/modules/other/server/run.ts -> src/modules/demo/server/run.ts',
+  ]);
+});
+
+test('only API routes may import a module pdf entry', () => {
+  assert.deepEqual(inspect({
+    'app/api/pdf/route.ts': "import '@/modules/demo/pdf';",
+    'app/page.tsx': "import '@/modules/demo/pdf';",
+    'lib/server/job.ts': "import '@/modules/demo/pdf';",
+    'modules/demo/pdf.ts': 'export const pdf = 1;',
+  }), [
+    'module-boundary: src/app/page.tsx -> src/modules/demo/pdf.ts',
+    'module-boundary: src/lib/server/job.ts -> src/modules/demo/pdf.ts',
+  ]);
 });
