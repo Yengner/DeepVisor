@@ -89,12 +89,6 @@ it deliberately refuses to fake a successful sync's age to force another run.
 DEEPVISOR_META_SIMULATION=gkdyyjqepzayjdpvqnja DEEPVISOR_AUTO_SYNC_TEST=gkdyyjqepzayjdpvqnja node --env-file=.env.local node_modules/vitest/vitest.mjs run src/lib/server/sync/automaticRefresh.live.test.ts
 ```
 
-`scripts/automatic-sync/browser.mjs` checks the persisted timestamp and KPIs, repeat
-visit, manual button, authorization and 1440/390px layouts. It uses temporary
-Playwright tools at `/tmp/deepvisor-auto-tools` and a simulator server on port 3011.
-No screenshots are retained. Local evidence lives under the ignored
-`docs/beta-readiness/automatic-sync/` directory.
-
 ## Approved deployment progress (2026-10-28 UTC)
 
 - Three Edge deployments completed. Vault and Edge `CRON_SECRET` are aligned,

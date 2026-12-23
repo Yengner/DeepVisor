@@ -33,8 +33,6 @@ missing, failed or reviewable evidence; idle otherwise. Historic successful acti
 do not imply a currently running/successful agent. Review buttons show real pending
 and saved states. The page does not simulate analysis with timers.
 
-See `scripts/agency/README.md` for the guarded persisted demo and browser checks.
-
 ## Changed files
 
 - `src/app/(root)/agency/page.tsx`, `Agency.module.css`, `error.tsx`
@@ -45,8 +43,6 @@ See `scripts/agency/README.md` for the guarded persisted demo and browser checks
 - `src/app/(root)/decisions/actions.ts`, `Decisions.module.css`
 - `src/components/layout/navigation.tsx`, `src/components/product/Product.module.css`
 - `src/lib/server/betaPhase4.live.test.ts`
-- `scripts/agency/demo.mjs`, `browser.mjs`, `clean.sql`, `README.md`
-- `docs/beta-readiness/STATUS.md`
 
 Development data only: synthetic Business A profile/preferences and primary account
 selection; isolated Agency account/dimensions/daily observations/sync fixture;

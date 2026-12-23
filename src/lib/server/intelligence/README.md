@@ -27,9 +27,7 @@ with `insights`, `lifecycle` and `dashboard/insights` for what owners see.
 | `assessments/`, `repositories/assessments.ts` | account digest, state and maturity classification, creative fatigue, optional OpenAI summary | none |
 | `service.ts` | business-wide assessment orchestration and selection | none |
 | `signals/`, `repositories/signals.ts` | deterministic account signals from an assessment | none |
-| `trends/` | best-time, daily trend and stale-delivery findings, with notifications | manual `POST api/intelligence/findings/run` |
-
-`api/intelligence/findings` and its `dismiss` route also remain, without any UI.
+| `trends/` | best-time, daily trend and stale-delivery findings, with notifications | none |
 
 Before reusing the assessments, paginate
 `repositories/ad_accounts/getAdAccountPerformance.ts`, which only they use. It reads

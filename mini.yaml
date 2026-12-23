@@ -1,0 +1,43 @@
+# The features Mini Apollo watches in this app.
+app: deepvisor
+
+# How imports like '@/lib/dates' map to folders.
+aliases:
+  "@/": src/
+
+# "entry" is where each feature starts. Everything it imports is found
+# automatically. A path ending in / means the whole folder.
+features:
+  shell: # the frame around every page
+    entry:
+      - src/app/layout.tsx
+      - src/app/(root)/layout.tsx
+
+  reports/recap:
+    entry:
+      - src/app/(root)/reports/page.tsx
+      - src/app/api/reports/recap/
+  reports/details:
+    entry:
+      - src/app/(root)/reports/details/
+  reports/exports:
+    entry:
+      - src/app/api/reports/csv/
+      - src/app/api/reports/pdf/
+  reports/saved-views:
+    entry:
+      - src/app/api/reports/views/
+  reports/subscriptions:
+    entry:
+      - src/app/api/reports/subscriptions/
+
+  dashboard:
+    entry:
+      - src/app/(root)/dashboard/
+  campaigns:
+    entry:
+      - src/app/(root)/campaigns/
+      - src/app/api/campaigns/
+  sync:
+    entry:
+      - src/app/api/sync/

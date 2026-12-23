@@ -201,7 +201,4 @@ all three metrics are unavailable.
 
 Authenticated browser helpers use the existing local synthetic credential files:
 `node scripts/insights/preview-browser.mjs` checks every visual fixture without writes.
-`DEEPVISOR_INSIGHTS_TEST=gkdyyjqepzayjdpvqnja node --env-file=.env.local scripts/insights/browser.mjs`
-creates a labeled synthetic lifecycle observation for the first combined presentation.
-After daily review, use `--review-only` to inspect saved history without reseeding.
 Artifacts are written under `/tmp/dv-insights*`, not committed.
