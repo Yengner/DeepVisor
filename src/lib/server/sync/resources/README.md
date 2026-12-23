@@ -85,28 +85,10 @@ Do not remove migrations, reset claims or discard pending work as a rollback sho
 ```sh
 npm test -- src/lib/server/sync src/lib/server/dashboard/insights src/lib/server/intelligence/assistant src/app/api/sync
 npm run typecheck
-DEEPVISOR_RESOURCE_TEST=gkdyyjqepzayjdpvqnja DEEPVISOR_META_SIMULATION=gkdyyjqepzayjdpvqnja DEEPVISOR_RESOURCE_REFRESH=true node --env-file=.env.local node_modules/vitest/vitest.mjs run src/lib/server/sync/resourceRefresh.live.test.ts
 DEEPVISOR_META_SIMULATION=gkdyyjqepzayjdpvqnja DEEPVISOR_RESOURCE_REFRESH=true NEXT_PUBLIC_BASE_URL=http://localhost:3016 npm run dev -- --port 3016
 ```
 
-Requires existing gated Phase 5 synthetic users in `.env.beta-phase5.json` (the
-script that created them is in git history under `scripts/beta-phase5/`); do not
-publish that credential file. The live test contacts real Supabase and forbids Graph
-requests; it preserves audit records and restores synthetic provider settings. It
-requires no recent covering full sync, because freshness eligibility must not be falsified
-to force a test. Browser testing exercises actual authenticated manual handoff, normal-user
-RLS, and desktop/mobile rendering; `--visual-only` skips enqueue/manual work. No Jev/OpenAI
-credits or real Meta advertising requests are used.
-
-Final checks: 1,103 Vitest tests passed, 19 opt-in tests skipped; separate real-database
-resource test passed; 22 SQL persistence tests passed; typecheck, targeted lint, production
-build and architecture check passed (two existing documented architecture exceptions).
-Real saved fixture: seven-day spend 480 USD, 48 leads, CPR 10 USD. Twenty concurrent
-requests produced one job; repeat processing did not duplicate facts. Two audience windows
-remained separate. Authenticated second-business access was empty. Manual follow-up
-`10e49f42-4c0c-4141-87f2-c4d866d96dca` completed Oct 9–Nov 7; its parent resource job is
-`85d2dd1b-6d65-47d0-9dd6-96e2dddb4f8f`. Four optional datasets persisted. Desktop 1440px
-and mobile 390px screenshots were inspected; no page errors or horizontal overflow.
+No Jev/OpenAI credits or real Meta advertising requests are needed.
 
 ## Performance expectations and remaining limits
 

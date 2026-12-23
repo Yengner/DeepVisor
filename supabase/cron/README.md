@@ -79,16 +79,6 @@ deduplication, failure backoff/limits, worker recovery, RLS/RPC denial and route
 npm test -- src/lib/server/sync/automaticRefresh.persistence.test.ts src/app/api/sync/automatic-refresh/route.test.ts src/app/api/sync/scheduled-refresh/route.test.ts src/app/api/sync/refresh/route.test.ts src/lib/server/sync/manualRefresh.test.ts src/lib/server/sync/meta/incrementalWindow.test.ts src/lib/server/phase5Security.test.ts
 ```
 
-The opt-in real-database test uses the existing Phase 5 synthetic business. It
-requires `.env.local` and the ignored `.env.beta-phase5.json`. It temporarily extends
-the existing mock's measurement clock, retains truthful success timestamps and job
-history, then restores the provider controls. Run only when that fixture is stale;
-it deliberately refuses to fake a successful sync's age to force another run.
-
-```sh
-DEEPVISOR_META_SIMULATION=gkdyyjqepzayjdpvqnja DEEPVISOR_AUTO_SYNC_TEST=gkdyyjqepzayjdpvqnja node --env-file=.env.local node_modules/vitest/vitest.mjs run src/lib/server/sync/automaticRefresh.live.test.ts
-```
-
 ## Approved deployment progress (2026-10-28 UTC)
 
 - Three Edge deployments completed. Vault and Edge `CRON_SECRET` are aligned,

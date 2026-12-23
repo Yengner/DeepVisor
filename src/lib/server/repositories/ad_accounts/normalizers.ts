@@ -1,4 +1,3 @@
-
 import type { AdAccountAggregatedMetrics, AdAccountDailyMetricsRow, AdAccountPerformanceSummary } from '../types';
 
 const ZERO_METRICS: AdAccountAggregatedMetrics = {
@@ -16,10 +15,6 @@ const ZERO_METRICS: AdAccountAggregatedMetrics = {
 };
 
 export type { AdAccountDailyMetricsRow } from '../types';
-
-function sortDailyRows(rows: AdAccountDailyMetricsRow[]): AdAccountDailyMetricsRow[] {
-  return [...rows].sort((left, right) => left.day.localeCompare(right.day));
-}
 
 export function aggregateDailyMetricsRows(
   rows: AdAccountDailyMetricsRow[]
@@ -80,18 +75,4 @@ export function hasMeaningfulPerformance(
   metrics: AdAccountPerformanceSummary
 ): boolean {
   return hasMeaningfulMetrics(metrics);
-}
-
-export function sortAndAggregateDailyMetricsRows(
-  rows: AdAccountDailyMetricsRow[]
-): {
-  dailyRows: AdAccountDailyMetricsRow[];
-  summary: AdAccountPerformanceSummary;
-} {
-  const dailyRows = sortDailyRows(rows);
-
-  return {
-    dailyRows,
-    summary: aggregateDailyMetricsRows(dailyRows),
-  };
 }

@@ -3,7 +3,6 @@ import { asRecord } from '@/lib/shared';
 import type { Database } from '@/lib/shared/types/supabase';
 import type {
   TrendFinding,
-  TrendFindingDraft,
   TrendFindingRecommendedAction,
   TrendFindingView,
 } from '../types';
@@ -39,30 +38,6 @@ type TrendFindingRow = {
   updated_at: string;
 };
 
-type TrendFindingInsert = {
-  business_id: string;
-  platform_integration_id: string;
-  ad_account_id: string;
-  campaign_id: string | null;
-  adset_id: string | null;
-  ad_id: string | null;
-  finding_type: string;
-  severity: string;
-  confidence: string;
-  status: string;
-  title: string;
-  summary: string;
-  reason: string | null;
-  metric_snapshot_json: unknown;
-  recommended_action_json: unknown;
-  snapshot_hash: string;
-  dedupe_key: string;
-  detected_at: string;
-  first_detected_at: string;
-  last_detected_at: string;
-  updated_at: string;
-};
-
 function mapTrendFindingRow(row: TrendFindingRow): TrendFinding {
   return {
     id: row.id,
@@ -93,32 +68,6 @@ function mapTrendFindingRow(row: TrendFindingRow): TrendFinding {
     convertedToQueueAt: row.converted_to_queue_at,
     createdAt: row.created_at,
     updatedAt: row.updated_at,
-  };
-}
-
-function toInsert(draft: TrendFindingDraft, now: string): TrendFindingInsert {
-  return {
-    business_id: draft.businessId,
-    platform_integration_id: draft.platformIntegrationId,
-    ad_account_id: draft.adAccountId,
-    campaign_id: draft.campaignId,
-    adset_id: draft.adsetId,
-    ad_id: draft.adId,
-    finding_type: draft.findingType,
-    severity: draft.severity,
-    confidence: draft.confidence,
-    status: 'active',
-    title: draft.title,
-    summary: draft.summary,
-    reason: draft.reason,
-    metric_snapshot_json: draft.metricSnapshot,
-    recommended_action_json: draft.recommendedAction ?? {},
-    snapshot_hash: draft.snapshotHash,
-    dedupe_key: draft.dedupeKey,
-    detected_at: draft.detectedAt,
-    first_detected_at: now,
-    last_detected_at: draft.detectedAt,
-    updated_at: now,
   };
 }
 
@@ -220,98 +169,6 @@ export async function listTrendFindingsForBusiness(
   }
 
   const { data, error } = await query;
-
-  if (error) {
-    throw error;
-  }
-
-  return ((data ?? []) as TrendFindingRow[]).map(mapTrendFindingRow);
-}
-
-export async function syncTrendFindings(
-  supabase: IntelligenceClient,
-  input: {
-    businessId: string;
-    adAccountId: string;
-    drafts: TrendFindingDraft[];
-    resolveStale?: boolean;
-  }
-): Promise<TrendFinding[]> {
-  const now = new Date().toISOString();
-  const { data: existingRows, error: existingError } = await (supabase as any)
-    .schema('ai')
-    .from('trend_findings')
-    .select('*')
-    .eq('business_id', input.businessId)
-    .eq('ad_account_id', input.adAccountId)
-    .in('status', ['active', 'dismissed', 'converted_to_queue']);
-
-  if (existingError) {
-    throw existingError;
-  }
-
-  const existingByDedupeKey = new Map<string, TrendFindingRow>();
-  for (const row of (existingRows ?? []) as TrendFindingRow[]) {
-    existingByDedupeKey.set(row.dedupe_key, row);
-  }
-
-  const incomingKeys = new Set(input.drafts.map((draft) => draft.dedupeKey));
-  const staleIds =
-    input.resolveStale === false
-      ? []
-      : ((existingRows ?? []) as TrendFindingRow[])
-          .filter((row) => row.status === 'active' && !incomingKeys.has(row.dedupe_key))
-          .map((row) => row.id);
-
-  if (staleIds.length > 0) {
-    const { error: resolveError } = await (supabase as any)
-      .schema('ai')
-      .from('trend_findings')
-      .update({
-        status: 'resolved',
-        resolved_at: now,
-        updated_at: now,
-      })
-      .in('id', staleIds);
-
-    if (resolveError) {
-      throw resolveError;
-    }
-  }
-
-  const upsertRows = input.drafts.map((draft) => {
-    const existing = existingByDedupeKey.get(draft.dedupeKey);
-    const reactivated =
-      existing?.status === 'dismissed' && existing.snapshot_hash !== draft.snapshotHash;
-
-    return {
-      ...toInsert(draft, now),
-      status:
-        existing?.status === 'dismissed' && !reactivated
-          ? 'dismissed'
-          : existing?.status === 'converted_to_queue'
-            ? 'converted_to_queue'
-            : 'active',
-      first_detected_at: existing?.first_detected_at ?? now,
-      dismissed_at:
-        existing?.status === 'dismissed' && !reactivated ? existing.dismissed_at : null,
-      converted_to_queue_at:
-        existing?.status === 'converted_to_queue' ? existing.converted_to_queue_at : null,
-      resolved_at: null,
-    };
-  });
-
-  if (upsertRows.length === 0) {
-    return [];
-  }
-
-  const { data, error } = await (supabase as any)
-    .schema('ai')
-    .from('trend_findings')
-    .upsert(upsertRows, {
-      onConflict: 'business_id,ad_account_id,dedupe_key',
-    })
-    .select('*');
 
   if (error) {
     throw error;

@@ -47,7 +47,8 @@ The nullable-metrics migration was applied to development project
    historical values or changing RLS. Existing default zeros cannot reliably be
    reclassified as missing without refetching source data.
 2. Real persisted synthetic sync passed with DEEPVISOR_AUTO_SYNC_TEST and
-   DEEPVISOR_META_SIMULATION set to the project ref: six completed days totaled
+   DEEPVISOR_META_SIMULATION set to the project ref (that live test has since
+   been removed): six completed days totaled
    480 spend / 48 results; deduplication, completion, cooldown preservation and
    authenticated-client isolation/privileged RPC denial passed. External Meta was
    simulated; no advertising writes. Nullable-metrics migration regression passed.

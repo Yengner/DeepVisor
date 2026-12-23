@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { computeTrackingConfidence, computeTrendSnapshot } from './metrics';
+import { computeTrackingConfidence, computeTrendSnapshot } from './signals';
 
-describe('legacy assessment metrics', () => {
+describe('performance signals', () => {
   it('preserves legacy zero-baseline percentages', () => {
     expect(computeTrendSnapshot({ currentValue: 5, previousValue: 0 })).toEqual({
       direction: 'up', deltaAbsolute: 5, deltaPercent: 100, currentValue: 5, previousValue: 0,

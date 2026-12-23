@@ -40,5 +40,4 @@ only; the business comes from the session. `whatsapp_number_source` is `page_pho
 the number equals the Page phone, otherwise `manual` (the table allows no "detected" value);
 clearing stores `skipped` or `not_available`. A cleared number is not replaced by the Page phone.
 
-The number is one per business, not per ad account. `lib/server/actions/meta/whatsapp/actions.ts`
-is an older, unused lookup that merges every portfolio; do not use it for this screen.
+The number is one per business, not per ad account.

@@ -103,7 +103,7 @@ are outside those two gates and need their own runtime validation when changed.
 
 ## Coding and placement conventions
 
-1. Read `AGENTS.md`, check `git status`, inspect neighboring code/tests and the
+1. Read `CLAUDE.md`, check `git status`, inspect neighboring code/tests and the
    relevant module README. Reuse an existing route, repository, resolver or worker.
 2. Keep features cohesive. Pages/actions validate and authorize, services orchestrate,
    repositories persist, adapters call external services, pure modules calculate.
