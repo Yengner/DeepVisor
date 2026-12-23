@@ -12,6 +12,11 @@ function sourceFiles(root) {
   });
 }
 
+// src/modules/<name>/ keeps the protections its code had under src/lib:
+// shared.ts and shared/ are browser-safe; server.ts, pdf.ts, server/ and data/ are server-only.
+const MODULE_SHARED = /^src\/modules\/[^/]+\/shared(\.ts$|\/)/;
+const MODULE_SERVER = /^src\/modules\/[^/]+\/((server|pdf)\.ts$|(server|data)\/)/;
+
 /** Literal imports only; no evaluation of application modules or environment. */
 export function inspectArchitecture(root) {
   const paths = sourceFiles(join(root, 'src'));
@@ -73,10 +78,18 @@ export function inspectArchitecture(root) {
       if (source.startsWith('src/lib/shared/') && target && /^src\/(app|components|lib\/(server|client))\//.test(target)) {
         violations.add(`shared-boundary: ${source} -> ${target}`);
       }
-      if (source.startsWith('src/lib/server/') && target && /^src\/(app|components|lib\/client)\//.test(target)) {
+      if (source.startsWith('src/lib/shared/') && target?.startsWith('src/modules/')) {
+        violations.add(`shared-boundary: ${source} -> ${target}`);
+      }
+      if (MODULE_SHARED.test(source) && target
+        && (/^src\/(app|components|lib\/(server|client))\//.test(target) || MODULE_SERVER.test(target))) {
+        violations.add(`shared-boundary: ${source} -> ${target}`);
+      }
+      if ((source.startsWith('src/lib/server/') || MODULE_SERVER.test(source)) && target && /^src\/(app|components|lib\/client)\//.test(target)) {
         violations.add(`server-boundary: ${source} -> ${target}`);
       }
-      if (module.directives.has('use client') && target?.startsWith('src/lib/server/')
+      if (module.directives.has('use client') && target
+        && (target.startsWith('src/lib/server/') || MODULE_SERVER.test(target))
         && !modules.get(edge.target).directives.has('use server')) {
         violations.add(`client-boundary: ${source} -> ${target}`);
       }
