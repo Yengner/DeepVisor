@@ -1,7 +1,7 @@
 /** Isolated synthetic scenarios for tests and local previews. Never used as a live-data fallback. */
 import { buildDemoReportPayload, getDemoReportFilterOptions } from '@/lib/server/reports/demo';
 import type { ReportPayload, ReportTimeSeriesPoint } from '@/lib/server/reports/types';
-import { aggregateReportMetrics, buildReportKpis } from './metrics';
+import { aggregateReportMetrics, buildReportKpis } from '@/lib/shared/performance/reportMetrics';
 import { shiftReportDay } from '@/lib/shared/time/days';
 import { dailyCoverage } from './coverage';
 

@@ -1,5 +1,5 @@
 import { buildDemoSurfaceMeasurements } from './demoSurfaces';
-import { aggregateReportMetrics, buildReportKpis } from '@/lib/shared/reports/metrics';
+import { aggregateReportMetrics, buildReportKpis } from '@/lib/shared/performance/reportMetrics';
 import { resolveReportDates } from '@/lib/shared/reports/dates';
 import { dailyCoverage } from '@/lib/shared/reports/coverage';
 import type {

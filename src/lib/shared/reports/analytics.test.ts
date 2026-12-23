@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { buildReportFixture } from './fixtures';
 import { buildSnapshotBreakdown, snapshotMetric, snapshotWindows, BREAKDOWN_METRICS } from './breakdowns';
-import { PERFORMANCE_METRICS } from './performance';
+import { PERFORMANCE_METRICS } from '@/lib/shared/performance/reportMetrics';
 import { buildTimeAnalysis } from './timeAnalysis';
 import { advertisingGroups, advertisingMetricValue, reportDrilldownHref, sortAdvertising } from './advertising';
 import { filterFindings, findingEvidence } from './findings';

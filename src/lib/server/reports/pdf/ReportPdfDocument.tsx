@@ -1,8 +1,8 @@
 import React from 'react';
 import { Document, Page, StyleSheet, Text, View } from '@react-pdf/renderer';
-import type { ReportPayload } from '../types';
+import type { ReportPayload } from '@/lib/server/reports/types';
 import { buildReportExportRecords } from '@/lib/shared/reports/exportRecords';
-import { formatReportMetric } from '@/lib/shared/reports/metrics';
+import { formatReportMetric } from '@/lib/shared/performance/reportMetrics';
 import { coverageLabel } from '@/lib/shared/reports/coverage';
 import { PdfFooter, ReportPdfSections } from './ReportPdfSections';
 const styles = StyleSheet.create({

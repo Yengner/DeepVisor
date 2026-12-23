@@ -1,7 +1,7 @@
-import { metricDirection, reportMetricDelta, reportMetricValue } from '@/lib/shared/reports/metrics';
+import { metricDirection, reportMetricDelta, reportMetricValue } from '@/lib/shared/performance/reportMetrics';
 import { nextPeriod, previousPeriod, settling, type RecapPeriod } from '@/lib/shared/reports/recap';
 import { shiftReportDay } from '@/lib/shared/time/days';
-import type { ReportBreakdownRow, ReportMetricTotals, ReportPayload } from '../types';
+import type { ReportBreakdownRow, ReportMetricTotals, ReportPayload } from '@/lib/server/reports/types';
 
 export type RecapWork = { day: string; who: string | null; photoUrl: string | null; summary: string; linkUrl: string | null };
 export type RecapAd = {

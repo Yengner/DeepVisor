@@ -9,7 +9,7 @@ import { loadReportSurfaces } from './surfaces';
 import { parseReportQueryInput } from '../../reports/query';
 
 import { buildReportPdfPayload } from './buildReportPdfPayload';
-import { reportMetricValue } from '@/lib/shared/reports/metrics';
+import { reportMetricValue } from '@/lib/shared/performance/reportMetrics';
 import { reportWorkspaceCsvRows } from '../../reports/csv';
 
 const transport = vi.fn<typeof fetch>();

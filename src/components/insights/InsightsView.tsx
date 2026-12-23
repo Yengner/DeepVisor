@@ -14,7 +14,7 @@ import { recapChart } from '@/lib/shared/insights/hourly';
 import { issueLevel, urgentIssues, headlineMessage, lifecycleKind, relatedLifecycle } from '@/lib/shared/insights/model';
 import { runPlan } from '@/lib/shared/insights/runPlan';
 import type { Issue, LifecycleCard, LifecycleKind, Presentation, Recap, SavedPresentation } from '@/lib/shared/insights/model';
-import { formatHourShort } from '@/lib/shared/reports/labels';
+import { formatHourShort } from '@/lib/shared/performance/labels';
 import { isReportDate } from '@/lib/shared/time/days';
 import { causeFromCode } from '@/lib/shared/insights/health';
 import { leadUp, leadUpTrend } from '@/lib/shared/insights/leadUp';

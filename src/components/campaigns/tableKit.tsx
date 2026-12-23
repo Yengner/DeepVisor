@@ -13,7 +13,7 @@ import classes from './CampaignDashboard.module.css';
 /** Shared presentation helpers for the Campaigns, Ad sets and Ads tables. */
 
 /** Meta enum (e.g. OUTCOME_LEADS) → readable label. Shared with Reports. */
-export { humanizeObjective } from '@/lib/shared/reports/labels';
+export { humanizeObjective } from '@/lib/shared/performance/labels';
 
 export function formatCount(value: number | null | undefined, available = true): string {
   return !available || value == null || !Number.isFinite(value) ? '—' : Math.round(value).toLocaleString('en-US');

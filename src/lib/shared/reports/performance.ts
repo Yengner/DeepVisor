@@ -1,13 +1,7 @@
 import type { ReportMetricKey, ReportPayload, ReportTimeSeriesPoint } from '@/lib/server/reports/types';
 import { reportDayCount, shiftReportDay } from '@/lib/shared/time/days';
-import { reportMetricValue } from './metrics';
+import { reportMetricValue, type PerformanceMetric } from '@/lib/shared/performance/reportMetrics';
 
-export const PERFORMANCE_METRICS = [
-  ['spend', 'Spend'], ['conversion', 'Results'], ['costPerResult', 'Cost per result'],
-  ['impressions', 'Impressions'], ['clicks', 'Clicks'], ['linkClicks', 'Link clicks'],
-  ['ctr', 'CTR'], ['cpc', 'CPC'], ['cpm', 'CPM'],
-] as const satisfies ReadonlyArray<readonly [ReportMetricKey, string]>;
-export type PerformanceMetric = typeof PERFORMANCE_METRICS[number][0];
 export interface PerformancePoint {
   date: string; endDate: string; previousDate: string | null; previousEndDate: string | null;
   current: number | null; previous: number | null;

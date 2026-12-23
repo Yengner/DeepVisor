@@ -1,7 +1,7 @@
 import { listReportCreatives, reportCreativePreview } from './creatives';
 import 'server-only';
 import { ReportScopeError } from '@/lib/server/reports/access';
-import { aggregateReportMetrics, sourceUnavailable, buildReportKpis as buildKpis } from '@/lib/shared/reports/metrics';
+import { aggregateReportMetrics, sourceUnavailable, buildReportKpis as buildKpis } from '@/lib/shared/performance/reportMetrics';
 import { resolveReportDates } from '@/lib/shared/reports/dates';
 import { previousReportRange as getPreviousPeriodRange } from '@/lib/shared/time/days';
 import { dailyCoverage } from '@/lib/shared/reports/coverage';

@@ -58,3 +58,14 @@ export interface ReportTimeSeriesPoint extends ReportMetricTotals {
   endDate: string;
 }
 
+export interface ReportSnapshotMeasurement {
+  entityId: string | null;
+  entityLevel: 'adset' | 'ad';
+  breakdownType: string;
+  dimension1: { key: string; value: string };
+  dimension2: { key: string; value: string };
+  dateFrom: string | null;
+  dateTo: string | null;
+  currencyCode: string | null;
+  values: Partial<Record<ReportMetricKey, number | null>>;
+}

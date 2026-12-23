@@ -1,8 +1,14 @@
 import { z } from 'zod';
 import { accountToday, isReportDate, previousReportRange, reportDayCount, shiftReportDay } from '@/lib/shared/time/days';
-import { aggregateReportMetrics, reportMetricValue, reportMetricDelta, metricDirection, formatReportMetric } from '@/lib/shared/reports/metrics';
-import type { ReportMetricInput } from '@/lib/shared/reports/metrics';
-import type { ReportMetricKey, ReportMetricTotals } from '@/lib/shared/reports/types';
+import {
+  aggregateReportMetrics,
+  reportMetricValue,
+  reportMetricDelta,
+  metricDirection,
+  formatReportMetric,
+  type ReportMetricInput,
+} from '@/lib/shared/performance/reportMetrics';
+import type { ReportMetricKey, ReportMetricTotals } from '@/lib/shared/performance/types';
 import { todayEligible } from '@/lib/server/dashboard/insights/comparisons';
 
 export const analyticsArguments = z.object({

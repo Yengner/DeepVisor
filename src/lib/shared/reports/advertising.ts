@@ -1,6 +1,6 @@
 import type { ReportBreakdownRow, ReportMetricKey, ReportPayload } from '@/lib/server/reports/types';
 import { moneyMetrics } from './breakdowns';
-import { reportMetricValue } from './metrics';
+import { reportMetricValue } from '@/lib/shared/performance/reportMetrics';
 export function advertisingGroups(payload: ReportPayload) {
   return [
     { key: 'selection', label: payload.breakdown.title, context: 'Selected scope', rows: payload.breakdown.rows },

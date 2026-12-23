@@ -2,9 +2,9 @@
 import { useState } from 'react';
 import { IconChevronRight, IconInfoCircle, IconSpeakerphone, IconStack2 } from '@tabler/icons-react';
 import type { ReportPayload } from '@/lib/server/reports/types';
-import { PERFORMANCE_METRICS, type PerformanceMetric } from '@/lib/shared/reports/performance';
+import { PERFORMANCE_METRICS, type PerformanceMetric } from '@/lib/shared/performance/reportMetrics';
 import { advertisingGroups, advertisingMetricValue, reportDrilldownHref, sortAdvertising } from '@/lib/shared/reports/advertising';
-import { humanizeContext } from '@/lib/shared/reports/labels';
+import { humanizeContext } from '@/lib/shared/performance/labels';
 import { useLabels } from '@/lib/client/hooks/useLabels';
 import { useReportFormat } from '../useReportFormat';
 import StatusBadge from '@/components/product/StatusBadge';

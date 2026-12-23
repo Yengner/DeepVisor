@@ -2,7 +2,7 @@ import type { ReportBreakdownRow, ReportPayload } from '@/lib/server/reports/typ
 import { advertisingGroups, advertisingMetricValue, sortAdvertising } from './advertising';
 import { buildSnapshotBreakdown, snapshotWindows } from './breakdowns';
 import { buildTimeAnalysis } from './timeAnalysis';
-import { segmentLabel } from './labels';
+import { segmentLabel } from '@/lib/shared/performance/labels';
 
 /**
  * Overview highlights. Each one reuses the section's own calculation and only selects from it,

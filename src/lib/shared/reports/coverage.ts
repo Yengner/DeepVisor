@@ -1,4 +1,4 @@
-import type { ReportCoverage } from '@/lib/shared/reports/types';
+import type { ReportCoverage } from '@/lib/shared/performance/types';
 import { isReportDate, reportDayCount } from '@/lib/shared/time/days';
 
 type Window = { first_day: string | null; last_day: string | null };

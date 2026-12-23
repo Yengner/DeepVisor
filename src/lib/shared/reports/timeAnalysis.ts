@@ -1,4 +1,4 @@
-import type { PerformanceMetric } from './performance';
+import type { PerformanceMetric } from '@/lib/shared/performance/reportMetrics';
 import { moneyMetrics } from './breakdowns';
 import { isReportDate } from '@/lib/shared/time/days';
 export const WEEKDAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];

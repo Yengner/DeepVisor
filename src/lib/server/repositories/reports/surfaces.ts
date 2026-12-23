@@ -4,7 +4,7 @@ import type { Database } from '@/lib/shared/types/supabase';
 import type { DashboardAudienceMetricRow, DashboardTrendPoint } from '@/lib/server/dashboard/types';
 import type { ReportSurfaceContext } from '@/lib/server/reports/types';
 import { buildAudienceBreakdowns, buildPlatformBreakdowns } from '@/lib/server/dashboard/buildPayload';
-import { aggregateReportMetrics, reportMetricValue } from '@/lib/shared/reports/metrics';
+import { aggregateReportMetrics, reportMetricValue } from '@/lib/shared/performance/reportMetrics';
 import { dailyCoverage, snapshotCoverage } from '@/lib/shared/reports/coverage';
 import { chunkArray } from '../utils';
 

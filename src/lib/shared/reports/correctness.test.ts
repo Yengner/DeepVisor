@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { accountToday, completedReportRange, previousReportRange, isReportDate } from '@/lib/shared/time/days';
 import { resolveReportDates } from './dates';
 import { snapshotCoverage, dailyCoverage, coverageLabel } from './coverage';
-import { aggregateReportMetrics, reportMetricValue, reportMetricDelta, metricDirection, sourceUnavailable, formatReportMetric } from './metrics';
+import { aggregateReportMetrics, reportMetricValue, reportMetricDelta, metricDirection, sourceUnavailable, formatReportMetric } from '@/lib/shared/performance/reportMetrics';
 
 import { parseReportQueryInput } from '@/lib/server/reports/query';
 

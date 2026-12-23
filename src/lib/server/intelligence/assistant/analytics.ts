@@ -5,7 +5,7 @@ import { isReportDate, shiftReportDay } from '@/lib/shared/time/days';
 import { analyticsArguments, analyticsRange, performanceAnswer, observationCoverage, values, windowRows, type AnalyticsArguments, type AnalyticsRow } from './analyticsModel';
 import { AssistantError, type AssistantAccess } from './access';
 import { readAllPages } from '@/lib/server/repositories/pagination';
-import { aggregateReportMetrics, reportMetricValue } from '@/lib/shared/reports/metrics';
+import { aggregateReportMetrics, reportMetricValue } from '@/lib/shared/performance/reportMetrics';
 import { selectAudienceLevel } from '@/lib/server/repositories/reports/surfaces';
 import { buildSnapshotBreakdown, snapshotWindows } from '@/lib/shared/reports/breakdowns';
 import type { ReportSurfaceContext } from '@/lib/server/reports/types';

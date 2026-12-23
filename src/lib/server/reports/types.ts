@@ -1,5 +1,5 @@
-import type { ReportMetricKey, ReportMetricAvailability, ReportCoverage, ReportMetricTotals, ReportKpi, ReportTimeSeriesPoint } from '@/lib/shared/reports/types';
-export type { ReportMetricKey, ReportMetricAvailability, ReportCoverage, ReportMetricTotals, ReportKpi, ReportTimeSeriesPoint } from '@/lib/shared/reports/types';
+import type { ReportMetricAvailability, ReportCoverage, ReportMetricTotals, ReportKpi, ReportSnapshotMeasurement, ReportTimeSeriesPoint } from '@/lib/shared/performance/types';
+export type { ReportMetricKey, ReportMetricAvailability, ReportCoverage, ReportMetricTotals, ReportKpi, ReportTimeSeriesPoint } from '@/lib/shared/performance/types';
 import type { SyncCoverage } from '@/lib/shared/types/integrations';
 import type {
   DashboardAudienceBreakdowns,
@@ -104,17 +104,6 @@ export interface ReportExportMetadata {
   }>;
 }
 
-export interface ReportSnapshotMeasurement {
-  entityId: string | null;
-  entityLevel: 'adset' | 'ad';
-  breakdownType: string;
-  dimension1: { key: string; value: string };
-  dimension2: { key: string; value: string };
-  dateFrom: string | null;
-  dateTo: string | null;
-  currencyCode: string | null;
-  values: Partial<Record<ReportMetricKey, number | null>>;
-}
 export interface ReportSurfaceContext {
   measurements?: ReportSnapshotMeasurement[];
   isMeta: boolean;

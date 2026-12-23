@@ -3,10 +3,10 @@ import { useState } from 'react';
 import { IconInfoCircle } from '@tabler/icons-react';
 import type { ReportPayload } from '@/lib/server/reports/types';
 import { buildTimeAnalysis } from '@/lib/shared/reports/timeAnalysis';
-import { PERFORMANCE_METRICS, type PerformanceMetric } from '@/lib/shared/reports/performance';
+import { PERFORMANCE_METRICS, type PerformanceMetric } from '@/lib/shared/performance/reportMetrics';
 import { useReportFormat } from '../useReportFormat';
 import { MIN_HOUR_OBSERVATIONS } from '@/lib/shared/reports/highlights';
-import { formatHourShort } from '@/lib/shared/reports/labels';
+import { formatHourShort } from '@/lib/shared/performance/labels';
 import classes from '../Workspace.module.css';
 import styles from './Sections.module.css';
 

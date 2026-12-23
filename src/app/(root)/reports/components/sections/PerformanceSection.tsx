@@ -2,7 +2,8 @@
 import { useId, useMemo } from 'react';
 import { Area, AreaChart, CartesianGrid, Line, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import type { ReportPayload } from '@/lib/server/reports/types';
-import { buildPerformanceChart, type PerformanceMetric, type PerformancePoint } from '@/lib/shared/reports/performance';
+import { buildPerformanceChart, type PerformancePoint } from '@/lib/shared/reports/performance';
+import type { PerformanceMetric } from '@/lib/shared/performance/reportMetrics';
 import { useReportFormat } from '../useReportFormat';
 import classes from '../Workspace.module.css';
 

@@ -1,7 +1,7 @@
 import type { ReportMetricKey, ReportMetricTotals, ReportPayload } from '@/lib/server/reports/types';
-import { reportMetricDelta, reportMetricValue } from './metrics';
+import { reportMetricDelta, reportMetricValue, PERFORMANCE_METRICS } from '@/lib/shared/performance/reportMetrics';
 import { BREAKDOWN_METRICS, buildSnapshotBreakdown, snapshotWindows, moneyMetrics } from './breakdowns';
-import { buildPerformanceChart, PERFORMANCE_METRICS } from './performance';
+import { buildPerformanceChart } from './performance';
 import { advertisingGroups } from './advertising';
 import { buildTimeAnalysis, WEEKDAYS } from './timeAnalysis';
 import { findingEvidence } from './findings';

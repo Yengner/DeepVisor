@@ -1,10 +1,16 @@
-import type { ReportMetricKey, ReportMetricTotals, ReportMetricAvailability } from '@/lib/shared/reports/types';
+import type { ReportMetricKey, ReportMetricTotals, ReportMetricAvailability } from '@/lib/shared/performance/types';
 
 export type ReportMetricInput = {
   spend: number | null; impressions: number | null; clicks: number | null;
   inline_link_clicks: number | null; leads: number | null; messages: number | null; calls: number | null;
   reach?: number | null; currency_code: string | null; unavailable?: ReportMetricAvailability;
 };
+export const PERFORMANCE_METRICS = [
+  ['spend', 'Spend'], ['conversion', 'Results'], ['costPerResult', 'Cost per result'],
+  ['impressions', 'Impressions'], ['clicks', 'Clicks'], ['linkClicks', 'Link clicks'],
+  ['ctr', 'CTR'], ['cpc', 'CPC'], ['cpm', 'CPM'],
+] as const satisfies ReadonlyArray<readonly [ReportMetricKey, string]>;
+export type PerformanceMetric = typeof PERFORMANCE_METRICS[number][0];
 const additive = {
   spend: 'spend', impressions: 'impressions', clicks: 'clicks', linkClicks: 'inline_link_clicks',
   leads: 'leads', messages: 'messages', calls: 'calls',
@@ -76,7 +82,7 @@ export function buildReportKpis(input: {
   totals: ReportMetricTotals; previousTotals: ReportMetricTotals | null; currencyCode: string | null;
   /** Totals the change is measured from when only matched days are compared; defaults to `totals`. */
   comparisonTotals?: ReportMetricTotals | null;
-}): import('@/lib/shared/reports/types').ReportKpi[] {
+}): import('@/lib/shared/performance/types').ReportKpi[] {
   const definitions = [
     ['spend', 'Spend'], ['conversion', 'Results'], ['impressions', 'Impressions'], ['clicks', 'Clicks'],
     ['ctr', 'CTR'], ['cpc', 'CPC'], ['cpm', 'CPM'], ['costPerResult', 'Cost / Result'],

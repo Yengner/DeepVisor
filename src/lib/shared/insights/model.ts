@@ -1,5 +1,5 @@
 import { reportDayCount, shiftReportDay } from '@/lib/shared/time/days';
-import { formatReportDay } from '@/lib/shared/reports/labels';
+import { formatReportDay } from '@/lib/shared/performance/labels';
 import type { LifecycleBrief } from '@/lib/shared/lifecycle/types';
 import type { Observation } from '@/lib/shared/lifecycle/model';
 import type { IdleSuggestion } from '@/lib/shared/suggestions/idle';

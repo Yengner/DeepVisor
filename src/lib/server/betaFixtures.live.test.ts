@@ -14,7 +14,7 @@ import { createAdminClient } from './supabase/admin';
 import { buildReportPayload } from './repositories/reports/buildReportPayload';
 import { parseReportQueryInput } from './reports/query';
 import { loadOverviewDaily, loadOverviewEntities } from './dashboard/overview/load';
-import { reportMetricValue } from '@/lib/shared/reports/metrics';
+import { reportMetricValue } from '@/lib/shared/performance/reportMetrics';
 
 const enabled = process.env.DEEPVISOR_FIXTURES === 'gkdyyjqepzayjdpvqnja';
 describe.skipIf(!enabled)('real Supabase fixture application loaders (explicit opt-in)', () => {

@@ -1,5 +1,5 @@
 import { snapshotMetric, type AudienceView, type BreakdownMetric } from './breakdowns';
-import type { ReportSnapshotMeasurement } from '@/lib/server/reports/types';
+import type { ReportSnapshotMeasurement } from '@/lib/shared/performance/types';
 
 export const GENDERS = ['Female', 'Male', 'Unknown'] as const;
 export const AGE_BUCKET_ORDER = ['13-17', '18-24', '25-34', '35-44', '45-54', '55-64', '65+'] as const;

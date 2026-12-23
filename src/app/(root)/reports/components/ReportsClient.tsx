@@ -9,7 +9,7 @@ import { IconChevronRight } from '@tabler/icons-react';
 import Link from 'next/link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import type { ReportFilterOptions, ReportPayload } from '@/lib/server/reports/types';
-import type { PerformanceMetric } from '@/lib/shared/reports/performance';
+import type { PerformanceMetric } from '@/lib/shared/performance/reportMetrics';
 import ReportsHeader from './layout/ReportsHeader';
 import ReportsSidebar from './layout/ReportsSidebar';
 import { buildReportBreadcrumbs, getActiveFilterCount, updateReportParams } from './layout/reportNavigation';

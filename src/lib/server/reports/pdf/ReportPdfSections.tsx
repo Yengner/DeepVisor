@@ -1,6 +1,6 @@
 import React from 'react';
 import { Page, StyleSheet, Text, View } from '@react-pdf/renderer';
-import type { ReportMetricKey, ReportPayload } from '../types';
+import type { ReportMetricKey, ReportPayload } from '@/lib/server/reports/types';
 import { EXPORT_METRICS, type ReportExportRecord } from '@/lib/shared/reports/exportRecords';
 import { moneyMetrics } from '@/lib/shared/reports/breakdowns';
 export const pdfStyles = StyleSheet.create({

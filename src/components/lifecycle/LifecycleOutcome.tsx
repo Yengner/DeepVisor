@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { ArrowRight, Clock3 } from 'lucide-react';
 import type { LifecycleOutcome } from '@/lib/shared/lifecycle/outcome';
 import { MIN_OUTCOME_DAYS } from '@/lib/shared/lifecycle/outcome';
-import { formatReportDay, formatReportRange } from '@/lib/shared/reports/labels';
+import { formatReportDay, formatReportRange } from '@/lib/shared/performance/labels';
 import { shiftReportDay } from '@/lib/shared/time/days';
 import styles from './LifecycleOutcome.module.css';
 

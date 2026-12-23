@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { buildReportFixture } from './fixtures';
 import { busiestHour, MIN_HOUR_OBSERVATIONS, snapshotShares, topAdvertising } from './highlights';
 import { buildSnapshotBreakdown, snapshotWindows } from './breakdowns';
-import { coverageSentence, formatHour, formatReportRange, formatSnapshotWindow, formatTimezone, humanizeObjective, segmentLabel } from './labels';
+import { coverageSentence, formatHour, formatReportRange, formatSnapshotWindow, formatTimezone, humanizeObjective, segmentLabel } from '@/lib/shared/performance/labels';
 
 describe('report labels', () => {
   it('humanizes Meta enums and breakdown values without inventing data', () => {

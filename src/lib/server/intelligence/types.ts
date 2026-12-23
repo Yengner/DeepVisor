@@ -5,7 +5,7 @@ import type {
   ReportKpi,
   ReportMetricTotals,
   ReportTimeSeriesPoint,
-} from '@/lib/shared/reports/types';
+} from '@/lib/shared/performance/types';
 
 export type BusinessAssessmentRow =
   Database['ai']['Tables']['business_assessments']['Row'];

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { buildReportFixture } from './fixtures';
-import { buildPerformanceChart, performanceValueLabel, PERFORMANCE_METRICS } from './performance';
-import { reportMetricDelta } from './metrics';
+import { buildPerformanceChart, performanceValueLabel } from './performance';
+import { PERFORMANCE_METRICS, reportMetricDelta } from '@/lib/shared/performance/reportMetrics';
 
 describe('Performance workspace deterministic numerical fixtures', () => {
   it('has exact aggregate totals and weighted ratios across seven observed days', () => {

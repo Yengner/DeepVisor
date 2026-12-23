@@ -1,4 +1,4 @@
-import { formatReportRange } from './labels';
+import { formatReportRange } from '@/lib/shared/performance/labels';
 /** /reports parameters a saved view may keep. Everything else (demo, section hashes, junk) is dropped. */
 const KEYS = ['platform_integration_id', 'ad_account_id', 'campaign_id', 'adset_id', 'ad_id', 'scope', 'preset', 'date_from', 'date_to', 'range', 'group_by', 'compare'] as const;
 const ID = /^[A-Za-z0-9_-]{1,64}$/;
