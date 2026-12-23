@@ -3,12 +3,10 @@ import React from 'react';
 import { renderToBuffer } from '@react-pdf/renderer';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { createSupabaseClient } from '@/lib/server/supabase/server';
-import { reportExportError } from '@/lib/server/reports/access';
+import { reportExportError } from '@/modules/reports/server';
 import { getOrCreateOrganizationBusinessContext } from '@/lib/server/actions/business/context';
-import { loadRecap } from '@/lib/server/reports/recap/load';
-import { RecapPdfDocument } from '@/lib/server/reports/recap/pdf/RecapPdf';
-import { fetchPdfImage } from '@/lib/server/reports/recap/pdf/images';
-import { toReportFileName } from '@/lib/server/reports/pdf/renderReportPdf';
+import { loadRecap } from '@/modules/reports/server';
+import { RecapPdfDocument, fetchPdfImage, toReportFileName } from '@/modules/reports/pdf';
 
 export const runtime = 'nodejs';
 

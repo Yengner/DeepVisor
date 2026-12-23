@@ -2,8 +2,8 @@
 
 import { useRef, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
-import { buildTimeAnalysis, type HourlyObservation } from '@/lib/shared/reports/timeAnalysis';
-import type { PerformanceMetric } from '@/lib/shared/reports/performance';
+import { buildTimeAnalysis, type HourlyObservation } from '@/lib/shared/performance/timeAnalysis';
+import type { PerformanceMetric } from '@/lib/shared/performance/reportMetrics';
 import { hourText, metricText, weekdayText } from './format';
 import styles from './WhoWhen.module.css';
 

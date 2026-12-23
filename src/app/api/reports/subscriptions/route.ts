@@ -4,7 +4,7 @@ import { createAdminClient } from '@/lib/server/supabase/admin';
 import {
   getReportSubscription,
   upsertReportSubscription,
-} from '@/lib/server/intelligence/repositories/reportSubscriptions';
+} from '@/modules/reports/server';
 import type { ReportSubscriptionSetting } from '@/lib/server/intelligence/types';
 
 export async function GET() {

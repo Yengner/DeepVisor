@@ -3,7 +3,7 @@ import { NextIntlClientProvider } from 'next-intl';
 import messages from '../../../../../../messages/en.json';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
-import { buildReportFixture } from '@/lib/shared/reports/fixtures';
+import { buildReportFixture } from '@/modules/reports/shared/fixtures';
 import { TimeSection } from './TimeSection';
 
 const intl = { locale: 'en', messages } as ComponentProps<typeof NextIntlClientProvider>;

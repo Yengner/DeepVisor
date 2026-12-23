@@ -5,7 +5,7 @@ import { ActionIcon, Menu, Skeleton, Table, Text, Tooltip, UnstyledButton } from
 import { useTranslations } from 'next-intl';
 import { IconArrowDown, IconArrowUp, IconArrowsSort, IconChevronRight, IconDots, IconInfoCircle, IconTrendingUp } from '@tabler/icons-react';
 import { LiveIndicator } from '@/components/design/LiveIndicator';
-import { accountToday } from '@/lib/shared/reports/dates';
+import { accountToday } from '@/lib/shared/time/days';
 import StatusBadge from './StatusBadge';
 import { formatRecordedCurrency } from './metrics';
 import classes from './CampaignDashboard.module.css';
@@ -13,7 +13,7 @@ import classes from './CampaignDashboard.module.css';
 /** Shared presentation helpers for the Campaigns, Ad sets and Ads tables. */
 
 /** Meta enum (e.g. OUTCOME_LEADS) → readable label. Shared with Reports. */
-export { humanizeObjective } from '@/lib/shared/reports/labels';
+export { humanizeObjective } from '@/lib/shared/performance/labels';
 
 export function formatCount(value: number | null | undefined, available = true): string {
   return !available || value == null || !Number.isFinite(value) ? '—' : Math.round(value).toLocaleString('en-US');

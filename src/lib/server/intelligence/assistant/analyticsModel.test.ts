@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { analyticsArguments, analyticsRange, performanceAnswer, type AnalyticsArguments, type AnalyticsRow } from './analyticsModel';
-import { shiftReportDay } from '@/lib/shared/reports/dates';
+import { shiftReportDay } from '@/lib/shared/time/days';
 const args: AnalyticsArguments = { period: 'today', dateFrom: null, dateTo: null, platform: 'combined', level: 'account', entityId: null, metric: 'spend', order: 'highest', dimension: 'publisher_platform', visual: true };
 function rows(today: string, at: string, days = 60): AnalyticsRow[] {
   return Array.from({ length: days }, (_, i) => ({ day: shiftReportDay(today, -i), entity_id: 'one', updated_at: at, spend: i ? 10 : 20, impressions: i ? 100 : 1000, clicks: 10, inline_link_clicks: 5, leads: i ? 2 : 4, messages: 0, calls: 0, currency_code: 'USD' }));

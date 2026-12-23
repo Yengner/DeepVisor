@@ -64,9 +64,8 @@ Prioritize these as separately scoped work, with characterization tests first:
    disables also remain. The suppression baseline is a migration aid, not a clean-lint
    claim; counts can mask a replacement violation in the same file/rule. Shrink it as
    affected modules are improved. Do not regenerate it to accept new debt.
-7. **Architecture exceptions.** Deprecated marketing Benefits components retain a
-   circular animation constant import; report fixtures import the server demo builder.
-   The exact edges live in `scripts/architecture/baseline.json`. Type-only cycles and
+7. **Architecture exceptions.** None remain: `scripts/architecture/baseline.json` is
+   empty since the reports module move (2026-12-23). Type-only cycles and
    computed imports/transitive client bundles are outside this lightweight check.
 8. **Schema bootstrap is incomplete.** Migrations assume pre-existing organizations,
    businesses, integrations, Vault helpers and schemas. Generated bindings describe
@@ -186,5 +185,5 @@ deployment or advertising change was made.
 | Hidden features | `shared/productAvailability.ts` |
 | Unverified callers | `api/integrations/refresh`, `refetch-ad-accounts`, `sync-jobs/[jobId]/dispatch`, `notifications/[id]/read`: no in-repository caller; check hosting logs |
 | External leftovers | Deployed Edge `process_meta_backfill_jobs` and `process_calendar_queue` (source now removed); DB `invoke_*` and `accept_calendar_queue_workflow` functions; calendar tables, storage bucket and paused cron |
-| Possible data correctness | Report breakdown helpers return `0` for a zero denominator (`dashboard/buildPayload.ts`, `repositories/reports/surfaces.ts`); on-screen effect not traced |
+| Possible data correctness | Report breakdown helpers return `0` for a zero denominator (`modules/reports/data/breakdowns.ts`, `modules/reports/data/surfaces.ts`); on-screen effect not traced |
 

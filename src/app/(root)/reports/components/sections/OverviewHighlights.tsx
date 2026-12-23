@@ -1,10 +1,9 @@
 'use client';
 import { IconChevronRight, IconPhoto, IconSpeakerphone, IconStack2 } from '@tabler/icons-react';
-import type { ReportPayload } from '@/lib/server/reports/types';
+import { type ReportPayload, busiestHour, MIN_HOUR_OBSERVATIONS, snapshotShares, topAdvertising, type SnapshotHighlight } from '@/modules/reports/shared';
 import { useLabels } from '@/lib/client/hooks/useLabels';
 import { useReportFormat, type ReportFormat } from '../useReportFormat';
-import { busiestHour, MIN_HOUR_OBSERVATIONS, snapshotShares, topAdvertising, type SnapshotHighlight } from '@/lib/shared/reports/highlights';
-import { humanizeContext } from '@/lib/shared/reports/labels';
+import { humanizeContext } from '@/lib/shared/performance/labels';
 import { previewSources } from '@/lib/shared/media/preview';
 import type { ReportSection } from '../layout/ReportSections';
 import classes from '../Workspace.module.css';

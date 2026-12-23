@@ -1,9 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createSupabaseClient } from '@/lib/server/supabase/server';
-import { reportExportError } from '@/lib/server/reports/access';
+import { reportExportError } from '@/modules/reports/server';
 import { getOrCreateOrganizationBusinessContext } from '@/lib/server/actions/business/context';
-import { resolveReportRequest } from '@/lib/server/reports/request';
-import { renderReportPdfBuffer } from '@/lib/server/reports/pdf/renderReportPdf';
+import { resolveReportRequest } from '@/modules/reports/server';
+import { renderReportPdfBuffer } from '@/modules/reports/pdf';
 
 export const runtime = 'nodejs';
 

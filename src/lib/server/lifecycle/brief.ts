@@ -3,7 +3,7 @@ import {isDeepStrictEqual} from 'node:util';
 import {mediaFor} from '@/lib/server/campaigns/exploration/model';
 import {createAdminClient} from '@/lib/server/supabase/admin';
 import {readAllPages} from '@/lib/server/repositories/pagination';
-import {accountToday,shiftReportDay} from '@/lib/shared/reports/dates';
+import {accountToday,shiftReportDay} from '@/lib/shared/time/days';
 import type {LifecycleBrief} from '@/lib/shared/lifecycle/types';
 import {forecast} from '@/lib/shared/lifecycle/model';
 import {asRecord} from '@/lib/shared/utils/format';

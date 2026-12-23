@@ -25,7 +25,7 @@ feature cohesion is retained:
 | --- | --- |
 | Presentation | `src/app` pages/layouts and `src/components`; browser state/hooks in `lib/client`. Server Components may compose authorized loaders; Client Components receive DTOs or call routes/server actions. |
 | Application | `app/api`, route-local actions, `lib/server/actions`, and domain `service.ts`/`load.ts` modules. Resolve authentication, validate scope, sequence work and shape responses. |
-| Domain | `server/features`, `decisions/policy`, decision validation/contracts, `shared/campaigns`, `shared/performance`, `shared/reports`. Calculations do not own credentials or fetch data. |
+| Domain | `server/features`, `decisions/policy`, decision validation/contracts, `shared/campaigns`, `shared/performance`, `modules/reports/shared`. Calculations do not own credentials or fetch data. |
 | Infrastructure | Supabase clients/repositories, `integrations/adapters`, `sync/meta`, Jev provider and `advertising` adapters. Persistence implements business-scoped operations and durable claims. |
 | Shared | Browser-safe contracts, domain calculations and genuinely reusable formatting. Generated DB bindings are transport types, not the product domain model. |
 
@@ -34,6 +34,26 @@ not import UI; shared domain logic must not import server workflows. Use explici
 type-only imports for cross-layer DTOs. Persistence lives in `server/repositories`
 and domain-owned repositories; import the declaring module. See the
 [map](CODEBASE_MAP.md).
+
+## Feature modules
+
+Backend code is moving into `src/modules/<name>`, one feature at a time. `reports` is
+the first; everything else is still in `src/lib`. Pages, API routes and components stay
+in `src/app` and `src/components`.
+
+| Path in a module | Contents | Who may import it |
+| --- | --- | --- |
+| `server.ts` | Named exports for other server code | Any server code |
+| `shared.ts` | Named exports that are safe in a browser | Anyone, including Client Components |
+| `pdf.ts` (reports only) | PDF rendering; loads `@react-pdf/renderer` | `src/app/api` only |
+| `server/` | Requests, exports, workflows | Files in the same module |
+| `data/` | Database reads and writes | Files in the same module |
+| `shared/` | Pure rules, types and fixtures | Files in the same module |
+
+Keep the entry files to explicit named exports, never `export *`. Code that several
+features use belongs in `src/lib/shared` (`time`, `performance`), which must not import
+a module. Tests may import module internals. `scripts/architecture/check.mjs` enforces
+these boundaries for non-test files in `src`.
 
 ## Identity, authorization and configuration
 

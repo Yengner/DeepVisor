@@ -1,4 +1,4 @@
-import { isReportDate } from '@/lib/shared/reports/dates';
+import { isReportDate } from '@/lib/shared/time/days';
 
 const intl = (locale: string) => (locale.startsWith('es') ? 'es-US' : 'en-US');
 

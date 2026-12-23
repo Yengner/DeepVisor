@@ -1,5 +1,5 @@
 import type { LifecycleBrief } from '@/lib/shared/lifecycle/types';
-import { accountToday } from '@/lib/shared/reports/dates';
+import { accountToday } from '@/lib/shared/time/days';
 
 export type RunPlan = {
   dailyBudget: number;

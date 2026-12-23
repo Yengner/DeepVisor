@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
-import { humanizeObjective } from '@/lib/shared/reports/labels';
+import { humanizeObjective } from '@/lib/shared/performance/labels';
 
 /**
  * Owner-facing labels for raw Meta values (statuses, objectives, devices) and the display dates

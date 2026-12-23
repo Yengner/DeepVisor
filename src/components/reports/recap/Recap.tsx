@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { IconDownload } from '@tabler/icons-react';
 import { getLocale, getTranslations } from 'next-intl/server';
-import type { RecapView } from '@/lib/server/reports/recap/model';
+import type { RecapView } from '@/modules/reports/shared';
 import { formatMoney } from './format';
 import AdThumb from './AdThumb';
 import DayBars, { type Bar } from './DayBars';

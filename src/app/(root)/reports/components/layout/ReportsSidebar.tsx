@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Button, Card, Group, MultiSelect, Select, Stack, Text } from '@mantine/core';
-import type { ReportFilterOptions, ReportQueryInput } from '@/lib/server/reports/types';
+import type { ReportFilterOptions, ReportQueryInput } from '@/modules/reports/shared';
 
 interface ReportsSidebarProps {
   query: ReportQueryInput;

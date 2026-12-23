@@ -1,6 +1,6 @@
 import 'server-only';
 import { createAdminClient } from '@/lib/server/supabase/admin';
-import { accountToday, shiftReportDay } from '@/lib/shared/reports/dates';
+import { accountToday, shiftReportDay } from '@/lib/shared/time/days';
 import { asRecord } from '@/lib/shared/utils/format';
 import { assertSimulationEnabled } from '@/lib/server/integrations/simulation/meta';
 import { META_NORMALIZATION_VERSION } from '../meta/normalization';

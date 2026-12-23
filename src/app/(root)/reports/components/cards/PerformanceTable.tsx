@@ -2,7 +2,7 @@
 
 import { Badge, Button, Card, Table, Text } from '@mantine/core';
 import { IconStarFilled } from '@tabler/icons-react';
-import type { ReportBreakdownRow } from '@/lib/server/reports/types';
+import type { ReportBreakdownRow } from '@/modules/reports/shared';
 import { useLabels } from '@/lib/client/hooks/useLabels';
 import { useReportFormat } from '../useReportFormat';
 import classes from './PerformanceTable.module.css';

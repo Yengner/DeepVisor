@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import type { ReportBreakdownRow } from '@/lib/server/reports/types';
+import type { ReportBreakdownRow } from '@/modules/reports/shared';
 import { previewSources, usablePreviewDimensions } from '@/lib/shared/media/preview';
 import { useTranslations } from 'next-intl';
 import styles from './Sections.module.css';

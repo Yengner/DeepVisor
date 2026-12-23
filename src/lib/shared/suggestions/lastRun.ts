@@ -1,4 +1,4 @@
-import { reportDayCount } from '@/lib/shared/reports/dates';
+import { reportDayCount } from '@/lib/shared/time/days';
 
 /**
  * Where a rerun plan starts: what the ad actually did last time and how it was set up. Plain

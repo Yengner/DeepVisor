@@ -2,8 +2,8 @@ import 'server-only';
 
 import { createHash } from 'crypto';
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { isLikelyActiveStatus } from '@/lib/server/dashboard/buildPayload';
-import { buildReportUrl } from '@/lib/shared';
+import { isLikelyActiveStatus } from '@/modules/reports/server';
+import { buildReportUrl } from '@/modules/reports/shared';
 import type { Database } from '@/lib/shared/types/supabase';
 import {
   createOrUpdateDeliveryLog,
@@ -13,7 +13,7 @@ import {
   buildDefaultNotificationPreference,
   listNotificationPreferencesForBusiness,
 } from '../repositories/notificationPreferences';
-import { getReportSubscription } from '../repositories/reportSubscriptions';
+import { getReportSubscription } from '@/modules/reports/server';
 import { syncTrendFindings } from '../repositories/trendFindings';
 import type {
   MetaTrendIntelligenceArtifacts,

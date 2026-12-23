@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { getRequiredAppContext } from '@/lib/server/actions/app/context';
 import { createAdminClient } from '@/lib/server/supabase/admin';
-import { deleteReportSavedView } from '@/lib/server/repositories/reports/savedViews';
+import { deleteReportSavedView } from '@/modules/reports/server';
 
 export async function DELETE(_request: Request, { params }: { params: Promise<{ id: string }> }) {
   const { businessId, user } = await getRequiredAppContext();

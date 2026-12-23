@@ -4,9 +4,9 @@ import { EmptyCampaignState } from '@/components/campaigns/EmptyStates';
 import DesignSurface from '@/components/design/DesignSurface';
 import Recap from '@/components/reports/recap/Recap';
 import { getRequiredAppContext } from '@/lib/server/actions/app/context';
-import { loadRecap } from '@/lib/server/reports/recap/load';
-import { ReportScopeError } from '@/lib/server/reports/access';
-import { detailsRedirect } from '@/lib/shared/reports/detailsRedirect';
+import { loadRecap } from '@/modules/reports/server';
+import { ReportScopeError } from '@/modules/reports/server';
+import { detailsRedirect } from '@/modules/reports/shared';
 
 export async function generateMetadata() {
   return { title: (await getTranslations('recap'))('title') };

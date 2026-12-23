@@ -1,10 +1,10 @@
 'use client';
 import { useState } from 'react';
 import { IconCalendarStats, IconInfoCircle } from '@tabler/icons-react';
-import type { ReportPayload } from '@/lib/server/reports/types';
-import { BREAKDOWN_METRICS, buildSnapshotBreakdown, snapshotWindows, type AudienceView, type BreakdownMetric } from '@/lib/shared/reports/breakdowns';
+import type { ReportPayload } from '@/modules/reports/shared';
+import { BREAKDOWN_METRICS, buildSnapshotBreakdown, snapshotWindows, type AudienceView, type BreakdownMetric } from '@/lib/shared/performance/breakdowns';
 import { useReportFormat } from '../useReportFormat';
-import { buildAudiencePyramid, type PyramidCell } from '@/lib/shared/reports/audience';
+import { buildAudiencePyramid, type PyramidCell } from '@/lib/shared/performance/audience';
 import classes from '../Workspace.module.css';
 import styles from './Sections.module.css';
 

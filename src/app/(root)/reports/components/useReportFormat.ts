@@ -1,19 +1,17 @@
 'use client';
 import { useMemo } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
-import type { ReportCoverage, ReportMetricKey, ReportMetricTotals } from '@/lib/server/reports/types';
-import { isReportDate } from '@/lib/shared/reports/dates';
-import { reportMetricValue } from '@/lib/shared/reports/metrics';
-import { segmentLabel } from '@/lib/shared/reports/labels';
-import type { PerformanceMetric } from '@/lib/shared/reports/performance';
-import type { ComparisonBasis } from '@/lib/shared/reports/comparison';
+import type { ReportCoverage, ReportMetricKey, ReportMetricTotals, ComparisonBasis } from '@/modules/reports/shared';
+import { isReportDate } from '@/lib/shared/time/days';
+import { reportMetricValue, type PerformanceMetric } from '@/lib/shared/performance/reportMetrics';
+import { segmentLabel } from '@/lib/shared/performance/labels';
 
 const MONETARY = new Set(['spend', 'costPerResult', 'cpc', 'cpm', 'cpl']);
 const WEEKDAY_BASE = Date.UTC(2024, 0, 1); // a Monday
 
 /**
  * Report labels, numbers, dates and hours in the reader's language. Mirrors the English helpers in
- * lib/shared/reports (labels, metrics, performance, coverage) so the server-side exports keep theirs.
+ * lib/shared/performance (labels, reportMetrics) and modules/reports/shared (performance, coverage) so the server-side exports keep theirs.
  */
 export function useReportFormat() {
   const t = useTranslations('reports');
@@ -63,7 +61,7 @@ export function useReportFormat() {
         return city ? t('zone', { city }) : t('zoneUnknown');
       },
       hour: (h: number) => new Intl.DateTimeFormat(intl, { hour: 'numeric', timeZone: 'UTC' }).format(new Date(Date.UTC(2000, 0, 1, ((h % 24) + 24) % 24))),
-      /** 0 = Monday … 6 = Sunday, matching lib/shared/reports/timeAnalysis WEEKDAYS. */
+      /** 0 = Monday … 6 = Sunday, matching lib/shared/performance/timeAnalysis WEEKDAYS. */
       weekday: (index: number, style: 'long' | 'short' = 'long') => new Intl.DateTimeFormat(intl, { weekday: style, timeZone: 'UTC' }).format(new Date(WEEKDAY_BASE + index * 86_400_000)),
       /** Breakdown segment ("45-54 · female", "US") in the reader's language. */
       segment: (dimension: string, label: string) => label.split(' · ').map(part => {

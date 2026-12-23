@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getRequiredAppContext } from '@/lib/server/actions/app/context';
 import { createAdminClient } from '@/lib/server/supabase/admin';
-import { createReportSavedView, listReportSavedViews } from '@/lib/server/repositories/reports/savedViews';
-import { normalizeSavedViewName, normalizeSavedViewQuery } from '@/lib/shared/reports/savedViews';
+import { createReportSavedView, listReportSavedViews } from '@/modules/reports/server';
+import { normalizeSavedViewName, normalizeSavedViewQuery } from '@/modules/reports/shared';
 
 export async function GET() {
   try {

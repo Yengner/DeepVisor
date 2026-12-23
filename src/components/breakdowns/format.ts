@@ -1,4 +1,4 @@
-import type { PerformanceMetric } from '@/lib/shared/reports/performance';
+import type { PerformanceMetric } from '@/lib/shared/performance/reportMetrics';
 
 const MONEY = new Set<string>(['spend', 'costPerResult', 'cpc']);
 

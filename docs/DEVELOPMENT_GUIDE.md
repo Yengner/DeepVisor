@@ -144,11 +144,12 @@ are outside those two gates and need their own runtime validation when changed.
 TypeScript parser to inspect literal imports/re-exports/dynamic imports/requires.
 It rejects new runtime shared→server, server→presentation, and direct
 Client Component→server imports (except explicit server actions), feature imports
-outside Features/shared, and runtime cycles. Type-only imports are excluded from
-runtime edges. Feature type dependencies are also checked.
+outside Features/shared, and runtime cycles. It also keeps outside code to a
+[module's entry files](ARCHITECTURE.md#feature-modules). Type-only imports are excluded
+from runtime edges, but are checked for Features and module entry files.
 
-Two exact exceptions are recorded in [the baseline](../scripts/architecture/baseline.json)
-and explained in [the audit](ARCHITECTURE_AUDIT.md). Both new violations and resolved
+[The baseline](../scripts/architecture/baseline.json) of accepted exceptions is empty.
+Both new violations and resolved
 but unremoved baseline entries fail. `--inventory` prints findings for review; it
 does not rewrite the baseline. This is not a complete bundler/security analysis:
 computed imports, package internals, type-only cycles, transitive client reachability

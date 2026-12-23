@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { AudienceObservation } from '@/lib/shared/reports/audience';
+import type { AudienceObservation } from '@/lib/shared/performance/audience';
 import { audienceTakeaway } from './takeaways';
 
 const audience = (gender: string, age: string, spend: number | null, conversion: number | null) =>

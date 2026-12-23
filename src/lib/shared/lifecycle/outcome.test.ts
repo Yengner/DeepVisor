@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { shiftReportDay } from '@/lib/shared/reports/dates';
+import { shiftReportDay } from '@/lib/shared/time/days';
 import { lifecycleOutcome } from './outcome';
 
 const range = (from: string, n: number, spend: number, results: number) =>

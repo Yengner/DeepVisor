@@ -1,4 +1,4 @@
-import { shiftReportDay } from '@/lib/shared/reports/dates';
+import { shiftReportDay } from '@/lib/shared/time/days';
 
 /** Same evidence bar as Reports' matched-day comparison and the card's lead-up. */
 export const MIN_OUTCOME_DAYS = 3;

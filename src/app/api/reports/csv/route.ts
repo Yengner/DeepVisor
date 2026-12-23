@@ -1,11 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createSupabaseClient } from '@/lib/server/supabase/server';
-import { reportExportError } from '@/lib/server/reports/access';
+import { reportExportError, buildReportPayload } from '@/modules/reports/server';
 import { getOrCreateOrganizationBusinessContext } from '@/lib/server/actions/business/context';
-import { buildDemoReportPayload } from '@/lib/server/reports/demo';
-import { resolveReportRequest } from '@/lib/server/reports/request';
-import { renderReportCsv } from '@/lib/server/reports/csv';
-import { buildReportPayload } from '@/lib/server/repositories/reports/buildReportPayload';
+import { buildDemoReportPayload } from '@/modules/reports/server';
+import { resolveReportRequest, renderReportCsv } from '@/modules/reports/server';
 
 function toFileName(value: string): string {
   return value

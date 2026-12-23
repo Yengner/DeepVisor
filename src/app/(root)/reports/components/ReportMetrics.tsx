@@ -1,9 +1,7 @@
 'use client';
 import { IconChevronRight } from '@tabler/icons-react';
-import type { ReportMetricKey, ReportPayload } from '@/lib/server/reports/types';
-import { metricDirection, reportMetricDelta } from '@/lib/shared/reports/metrics';
-import { PERFORMANCE_METRICS, type PerformanceMetric } from '@/lib/shared/reports/performance';
-import { comparisonBaseTotals } from '@/lib/shared/reports/comparison';
+import { type ReportMetricKey, type ReportPayload, comparisonBaseTotals } from '@/modules/reports/shared';
+import { metricDirection, reportMetricDelta, PERFORMANCE_METRICS, type PerformanceMetric } from '@/lib/shared/performance/reportMetrics';
 import classes from './Workspace.module.css';
 import { useReportFormat } from './useReportFormat';
 

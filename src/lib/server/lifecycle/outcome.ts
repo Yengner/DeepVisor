@@ -1,7 +1,7 @@
 import 'server-only';
 import { createAdminClient } from '@/lib/server/supabase/admin';
 import { readAllPages } from '@/lib/server/repositories/pagination';
-import { accountToday, shiftReportDay } from '@/lib/shared/reports/dates';
+import { accountToday, shiftReportDay } from '@/lib/shared/time/days';
 import { lifecycleOutcome, OUTCOME_WINDOW, type LifecycleOutcome, type OutcomeDay } from '@/lib/shared/lifecycle/outcome';
 
 /**

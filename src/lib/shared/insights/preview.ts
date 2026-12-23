@@ -4,7 +4,7 @@ import {summarizeHours} from './hourly';
 import type {Issue,LifecycleCard,Presentation,SavedPresentation} from './model';
 import type {Observation} from '@/lib/shared/lifecycle/model';
 import {accountHealthIssues} from './health';
-import {shiftReportDay} from '@/lib/shared/reports/dates';
+import {shiftReportDay} from '@/lib/shared/time/days';
 /** Add new scenarios within their category; the picker and navigation derive from this registry. */
 export const previewScenarioGroups=[
  {id:'performance',label:'Catch-Up & Performance',scenarios:[

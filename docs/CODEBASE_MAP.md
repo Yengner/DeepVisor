@@ -11,13 +11,13 @@ Source links below are relative to this checkout except explicitly commit-pinned
 | [`src/app`](../src/app) | Next layouts, pages, route handlers and route-owned actions/components. Route groups such as `(root)` do not appear in URLs. |
 | [`src/components`](../src/components) | Reusable presentation grouped by product area: campaigns, integrations, layout, product, design, brand, UI and marketing. Keep calculations out of large components. |
 | [`src/lib/client`](../src/lib/client) | Browser Supabase/auth, notifications, hooks and toasts. No service-role clients or provider credentials. |
-| [`src/lib/shared`](../src/lib/shared) | Stable DTOs, naming rules, report models, media utilities and pure performance calculations. Prefer narrow imports over the root barrel. |
+| [`src/lib/shared`](../src/lib/shared) | Stable DTOs, naming rules, media utilities and pure performance calculations. Prefer narrow imports over the root barrel. |
 | [`src/lib/server/actions`](../src/lib/server/actions) | App/business/user context, selection, onboarding/settings and explicit server actions. Not every file here is a client-callable action. |
 | [`src/lib/server/supabase`](../src/lib/server/supabase) | Request-cookie, privileged and proxy session clients. |
 | [`src/lib/server/auth`](../src/lib/server/auth) | Post-auth redirect decisions and authentication regression tests. |
 | [`src/lib/server/integrations`](../src/lib/server/integrations) | OAuth, connection/token lifecycle, account discovery/selection, Meta adapter and explicitly gated simulation. |
 | [`src/lib/server/sync`](../src/lib/server/sync) | Manual/visit/scheduled enqueue, dispatch, Meta reads, normalization and workers. |
-| [`src/lib/server/repositories`](../src/lib/server/repositories) | Active entity/performance persistence, sync state, report loading; shared pagination lives here. |
+| [`src/lib/server/repositories`](../src/lib/server/repositories) | Active entity/performance persistence, sync state; shared pagination lives here. |
 | [`src/lib/server/services/platforms`](../src/lib/server/services/platforms) | Existing provider read helpers, still referenced by integration/action paths. |
 | [`src/lib/server/features`](../src/lib/server/features) | Versioned snapshot contract and pure builder; runtime inputs supplied by caller. |
 | [`src/lib/server/intelligence`](../src/lib/server/intelligence) | Assistant, notification records, and kept assessment, signal and trend engines that sync does not run. Read its README before changing or deleting anything. |
@@ -26,12 +26,12 @@ Source links below are relative to this checkout except explicitly commit-pinned
 | [`src/lib/server/advertising`](../src/lib/server/advertising) | Explicit execution, Meta write adapters and Limited Auto. No UI or inference ownership. |
 | [`src/lib/server/organizer`](../src/lib/server/organizer) | Retired. Only the tests that protect the preserved Organizer tables and a note remain. |
 | [`src/lib/server/campaigns`](../src/lib/server/campaigns) | Draft and reuse workflows, budget guardrails, table delivery and visual exploration. |
-| [`src/lib/server/dashboard`](../src/lib/server/dashboard) | Current `overview` and insight read models, cached account/platform identity loaders and report breakdown builders. |
-| [`src/lib/server/reports`](../src/lib/server/reports) | Request/access handling, report DTO compatibility, demo data, CSV/PDF rendering and archived exports. |
+| [`src/lib/server/dashboard`](../src/lib/server/dashboard) | Current `overview` and insight read models, cached account/platform identity loaders. |
+| [`src/modules/reports`](../src/modules/reports) | All report backend code. Import it through `server.ts`, `shared.ts` or, in PDF routes, `pdf.ts`. `data/` has report queries, saved views and subscription settings; `server/` has request parsing, CSV/PDF rendering and recaps; `shared/` has report types, coverage, comparison, export models, demo data and fixtures. See [feature modules](ARCHITECTURE.md#feature-modules). |
 | [`src/lib/server/openai`](../src/lib/server/openai) | Structured assessment/provider transport and its server configuration; separate from Jev. |
 | [`src/lib/server/sdk`](../src/lib/server/sdk) | Existing Meta SDK client setup; not the decision/execution abstraction. |
-| [`src/lib/shared/performance`](../src/lib/shared/performance) | Rate derivation, daily aggregation and assessment signal heuristics reused by Features and compatibility repositories. |
-| [`src/lib/shared/reports`](../src/lib/shared/reports) | Report metrics/types, coverage, time analysis, comparison and export models. Fixture dependency exception is documented in the audit. |
+| [`src/lib/shared/performance`](../src/lib/shared/performance) | Rate derivation, daily aggregation, signal heuristics, and the metric types, labels, breakdowns, audience and time analysis that Reports, Campaigns, Insights, Overview and the assistant share. |
+| [`src/lib/shared/time`](../src/lib/shared/time) | Calendar-day helpers (`days.ts`) and account-timezone helpers (`zone.ts`). |
 | [`supabase/migrations`](../supabase/migrations) | Incremental schema/RLS/RPC changes. Existing remote schema has prerequisites absent from this history. |
 | [`supabase/functions`](../supabase/functions) | Deno sync queue and worker forwarding functions; excluded from application TypeScript checks. |
 | [`supabase/cron`](../supabase/cron), [`supabase/maintenance`](../supabase/maintenance), [`supabase/tests`](../supabase/tests) | Operator SQL/runbooks and RLS verification. Do not execute them as ordinary setup. |
@@ -53,7 +53,7 @@ Source links below are relative to this checkout except explicitly commit-pinned
 | Agency | [`agency/page.tsx`](../src/app/(root)/agency/page.tsx) → existing Overview/Decisions loaders; [`agency/objectives.ts`](../src/lib/server/agency/objectives.ts) supplies evaluation context |
 | Assistant question | [`api/intelligence/assistant`](../src/app/api/intelligence/assistant/route.ts) → [`intelligence/assistant`](../src/lib/server/intelligence/assistant) tools, evidence, persistence and drafts |
 | Approved advertising action | [`api/decisions/proposals/[proposalId]/execute`](../src/app/api/decisions/proposals/[proposalId]/execute/route.ts) → [`executeMetaProposal.ts`](../src/lib/server/advertising/executeMetaProposal.ts), [`ReviewExecutor.ts`](../src/lib/server/advertising/ReviewExecutor.ts) |
-| Reports/export | [`reports/page.tsx`](../src/app/(root)/reports/page.tsx), [`api/reports`](../src/app/api/reports) → [`buildReportPayload.ts`](../src/lib/server/repositories/reports/buildReportPayload.ts), report renderers |
+| Reports/export | [`reports/page.tsx`](../src/app/(root)/reports/page.tsx), [`api/reports`](../src/app/api/reports) → [`modules/reports/server.ts`](../src/modules/reports/server.ts), [`pdf.ts`](../src/modules/reports/pdf.ts) → [`buildReportPayload.ts`](../src/modules/reports/data/buildReportPayload.ts), report renderers |
 | Draft creation/reuse | [`campaigns/create`](../src/app/(root)/campaigns/create), [`api/campaign-drafts`](../src/app/api/campaign-drafts/route.ts), [`api/campaigns/reuse-draft`](../src/app/api/campaigns/reuse-draft/route.ts) → [`campaigns/drafts.ts`](../src/lib/server/campaigns/drafts.ts), `reuse.ts` |
 
 ## Webhook addition (`e9bf2cd`)
