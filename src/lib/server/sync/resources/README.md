@@ -87,10 +87,10 @@ npm test -- src/lib/server/sync src/lib/server/dashboard/insights src/lib/server
 npm run typecheck
 DEEPVISOR_RESOURCE_TEST=gkdyyjqepzayjdpvqnja DEEPVISOR_META_SIMULATION=gkdyyjqepzayjdpvqnja DEEPVISOR_RESOURCE_REFRESH=true node --env-file=.env.local node_modules/vitest/vitest.mjs run src/lib/server/sync/resourceRefresh.live.test.ts
 DEEPVISOR_META_SIMULATION=gkdyyjqepzayjdpvqnja DEEPVISOR_RESOURCE_REFRESH=true NEXT_PUBLIC_BASE_URL=http://localhost:3016 npm run dev -- --port 3016
-DEEPVISOR_META_SIMULATION=gkdyyjqepzayjdpvqnja node --env-file=.env.local scripts/resource-refresh/browser.mjs
 ```
 
-Requires existing gated Phase 5 synthetic users in `.env.beta-phase5.json`; do not
+Requires existing gated Phase 5 synthetic users in `.env.beta-phase5.json` (the
+script that created them is in git history under `scripts/beta-phase5/`); do not
 publish that credential file. The live test contacts real Supabase and forbids Graph
 requests; it preserves audit records and restores synthetic provider settings. It
 requires no recent covering full sync, because freshness eligibility must not be falsified

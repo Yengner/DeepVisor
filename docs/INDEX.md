@@ -12,7 +12,6 @@ Deployment, configuration and enabled execution require separate evidence.
 | [Flows](FLOWS.md) | Workflow sequences and entry points |
 | [Development guide](DEVELOPMENT_GUIDE.md) | Setup, validation, configuration and migration process |
 | [Architecture audit](ARCHITECTURE_AUDIT.md) | Historical findings; recheck before treating as current debt |
-| [Jira backlog proposal](JIRA_BACKLOG_PROPOSAL.md) | Review-only candidates; no authority to create or change Jira issues |
 
 ## Maintenance
 
@@ -22,7 +21,3 @@ date; distinguish source inspection, automated checks and live verification.
 Keep operational credentials and customer data out of documentation. Keep generated
 screenshots/logs in ignored local evidence; allowlist maintained documents explicitly.
 Historical audits retain their dated results rather than claiming current test counts.
-
-Jira proposals stay local until the user reviews the exact issues and explicitly
-authorizes the destination project and mutations. Before applying, verify project
-metadata and duplicates; do not infer a project from similarly named sample issues.

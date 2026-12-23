@@ -86,6 +86,3 @@ Raw AI output was not shipped because it had 54–57 noisy colours and was not s
 `PixelCompanion` remains a compatibility wrapper for existing auth, marketing,
 Dashboard, and Decisions placements (default 32px). It maps analyzing→scanning,
 planning→thinking, completed→success. New interfaces should import `SpiderMascot`.
-`/mascot-preview` (development only, behind the normal auth middleware) shows every state
-on light and dark surfaces at 32/64/96/128px. `review-v2/` assets are a superseded
-exploration and are no longer loaded.

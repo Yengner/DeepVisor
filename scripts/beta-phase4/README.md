@@ -26,8 +26,5 @@ For a fresh rerun, execute `clean.sql` through the authorized development SQL/MC
 connection first. The test refuses to overwrite an existing audit chain. Cleanup
 preserves users, original accounts and the business policy. No screenshots are retained.
 
-Focused browser check (running development server on port 3011, existing external
-Playwright tools): `node scripts/beta-phase4/browser.mjs`. It checks branding,
-icons, login and persisted Decisions at 1440/390px without taking screenshots by
-default. Local Review is enabled with the deterministic mock provider; production
+Local Review is enabled with the deterministic mock provider; production
 requires explicit real-provider configuration, independently of execution gates.

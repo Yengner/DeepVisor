@@ -77,26 +77,12 @@ application clock override or production fixture switch.
 
 ## Schema audit and bindings
 
-The Phase 1 audit used live MCP catalogs. `audit-contract.mjs` reconstructs only
-five additive AI migrations in PGlite and compares them to MCP-exported
-`/tmp/dv-audit-{columns,constraints,functions,indexes,policies}.json` files. It is
-not a baseline migration and never writes to Supabase. The comparison checked
-10 tables, 63 constraints (nullability checked in columns), 17 functions,
-31 indexes and 7 RLS policies. Result: zero differences. The five missing ledger
-entries were then recorded with the exact repository SQL; their DDL was not replayed.
 The historical May baseline still exists only in the remote migration ledger;
 this repository does not support building a complete fresh stack with `db reset`.
 
 `npm run types:supabase` requires Supabase CLI login/access token and a linked
-project. It now preserves existing bindings on failure and includes intelligence.
-The CLI access token was unavailable during Phase 1. Public types were generated
-through MCP instead, with ai/intelligence generated from live catalog metadata
-using `reconcile-types.mjs public-types.ts catalog.json output.ts`. Function
-arguments permit SQL NULL; defaults determine optional arguments. Catalog input
-includes columns, FK relationships, unique keys and function signatures. Never
-regenerate bindings from the minimal PGlite test dependency tables.
-
-Read `docs/beta-readiness/STATUS.md` for exact migrations, findings and validation.
+project. It preserves existing bindings on failure and includes intelligence.
+Never regenerate bindings from the minimal PGlite test dependency tables.
 
 Run `supabase/tests/beta_fixture_rls.sql` with MCP `execute_sql` after seeding to
 verify positive and negative RLS on the six decision tables and signals. This SQL

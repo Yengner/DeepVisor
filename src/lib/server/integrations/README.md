@@ -139,7 +139,7 @@ contains the explicit isolated-data workflow.
 `deepvisor-meta-phase2` is a distinct, gated development/test provider. It exercises
 the real queue with controlled responses while preserving Auth/RLS. Untargeted
 workers skip its integrations; simulated credentials cannot enter live execution.
-See [Phase 2 scenarios](../../../../scripts/beta-phase2/README.md). Organizer name
+Organizer name
 simulation is separate and described in its own runbook.
 
 ## Verification
