@@ -1,6 +1,6 @@
 
 
-import type { DashboardAudienceBreakdowns, DashboardAudienceMetricRow, DashboardAudienceSlice, DashboardPlatformBreakdowns, DashboardPlatformSlice } from './types';
+import type { DashboardAudienceBreakdowns, DashboardAudienceMetricRow, DashboardAudienceSlice, DashboardPlatformBreakdowns, DashboardPlatformSlice } from '../shared/breakdownTypes';
 
 type BreakdownAggregationSeed = {
   label: string;

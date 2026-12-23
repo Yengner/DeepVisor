@@ -16,7 +16,7 @@ import { STORED_FINDINGS_AVAILABLE } from '@/lib/shared/productAvailability';
 import {
   buildAudienceBreakdowns,
   buildPlatformBreakdowns,
-} from '@/lib/server/dashboard/buildPayload';
+} from './breakdowns';
 import { buildReportUrl } from '../shared/reportUrl';
 import type { Database } from '@/lib/shared/types/supabase';
 import type {

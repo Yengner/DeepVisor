@@ -5,7 +5,7 @@ import type {
   DashboardAudienceBreakdowns,
   DashboardPlatformBreakdowns,
   DashboardTrendPoint,
-} from '@/lib/server/dashboard/types';
+} from './breakdownTypes';
 import type { TrendFindingView } from '@/lib/server/intelligence/types';
 
 export type ReportScope = 'business' | 'platform' | 'ad_account' | 'campaign' | 'adset' | 'ad';

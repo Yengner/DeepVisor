@@ -1,9 +1,9 @@
 import 'server-only';
 import type { createSupabaseClient } from '@/lib/server/supabase/server';
 import type { Database } from '@/lib/shared/types/supabase';
-import type { DashboardAudienceMetricRow, DashboardTrendPoint } from '@/lib/server/dashboard/types';
+import type { DashboardAudienceMetricRow, DashboardTrendPoint } from '../shared/breakdownTypes';
 import type { ReportSurfaceContext } from '../shared/types';
-import { buildAudienceBreakdowns, buildPlatformBreakdowns } from '@/lib/server/dashboard/buildPayload';
+import { buildAudienceBreakdowns, buildPlatformBreakdowns } from './breakdowns';
 import { aggregateReportMetrics, reportMetricValue } from '@/lib/shared/performance/reportMetrics';
 import { dailyCoverage, snapshotCoverage } from '../shared/coverage';
 import { chunkArray } from '@/lib/server/repositories/utils';
