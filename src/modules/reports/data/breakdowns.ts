@@ -1,5 +1,3 @@
-
-
 import type { DashboardAudienceBreakdowns, DashboardAudienceMetricRow, DashboardAudienceSlice, DashboardPlatformBreakdowns, DashboardPlatformSlice } from '../shared/breakdownTypes';
 
 type BreakdownAggregationSeed = {
@@ -31,47 +29,6 @@ function computeCostPerResult(spend: number, results: number): number {
   }
 
   return toFixedNumber(spend / results, 2);
-}
-
-export function isLikelyActiveStatus(status: string | null | undefined): boolean {
-  const normalized = (status ?? '').trim().toLowerCase();
-
-  if (!normalized) {
-    return false;
-  }
-
-  const inactiveTokens = [
-    'paused',
-    'archived',
-    'completed',
-    'ended',
-    'disabled',
-    'inactive',
-    'deleted',
-    'removed',
-    'rejected',
-    'disapproved',
-    'error',
-    'failed',
-    'draft',
-  ];
-
-  if (inactiveTokens.some((token) => normalized.includes(token))) {
-    return false;
-  }
-
-  const activeTokens = [
-    'active',
-    'enabled',
-    'learning',
-    'limited',
-    'pending',
-    'review',
-    'running',
-    'serving',
-  ];
-
-  return activeTokens.some((token) => normalized.includes(token));
 }
 
 function titleizeSegment(value: string): string {

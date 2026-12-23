@@ -46,30 +46,17 @@
   },
   "src/lib/server/intelligence/repositories/notificationPreferences.ts": {
     "@typescript-eslint/no-explicit-any": {
-      "count": 3
+      "count": 2
     }
   },
   "src/lib/server/intelligence/repositories/notifications.ts": {
-    "@typescript-eslint/no-explicit-any": {
-      "count": 6
-    }
-  },
-  "src/lib/server/intelligence/repositories/signals.ts": {
     "@typescript-eslint/no-explicit-any": {
       "count": 3
     }
   },
   "src/lib/server/intelligence/repositories/trendFindings.ts": {
     "@typescript-eslint/no-explicit-any": {
-      "count": 6
-    }
-  },
-  "src/lib/server/intelligence/trends/service.ts": {
-    "@typescript-eslint/no-explicit-any": {
-      "count": 8
-    },
-    "prefer-const": {
-      "count": 1
+      "count": 3
     }
   },
   "src/lib/server/openai/structured.ts": {

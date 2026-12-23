@@ -18,21 +18,13 @@ with `insights`, `lifecycle` and `dashboard/insights` for what owners see.
 | `assistant/` | Ask DeepVisor (behind `DEEPVISOR_ASSISTANT`) |
 | `repositories/notifications.ts` | bell and Notifications page reads; trend engine writes |
 | `repositories/notificationPreferences.ts` (and `src/modules/reports/data/reportSubscriptions.ts`) | alert settings, hidden (`ALERT_PREFERENCES_AVAILABLE`) |
-| `repositories/trendFindings.ts` | trend engine storage. Decisions, Reports and the assistant stop reading it while `STORED_FINDINGS_AVAILABLE` is off |
+| `repositories/trendFindings.ts` | stored trend findings. Decisions, Reports and the assistant stop reading it while `STORED_FINDINGS_AVAILABLE` is off |
 
-## Kept engines
+## Removed engines
 
-| Path | What it can do | Entry point today |
-| --- | --- | --- |
-| `assessments/`, `repositories/assessments.ts` | account digest, state and maturity classification, creative fatigue, optional OpenAI summary | none |
-| `service.ts` | business-wide assessment orchestration and selection | none |
-| `signals/`, `repositories/signals.ts` | deterministic account signals from an assessment | none |
-| `trends/` | best-time, daily trend and stale-delivery findings, with notifications | none |
-
-Before reusing the assessments, paginate
-`repositories/ad_accounts/getAdAccountPerformance.ts`, which only they use. It reads
-every campaign day in one request, so a large account's totals can be silently cut at
-the API row limit.
+The assessment, signal and trend engines and `getAdAccountPerformance.ts` were removed in
+December 2026; git history has the code. Their database tables and migrations are unchanged.
+Nothing in the app now writes assessments, signals or trend findings.
 
 ## Calendar (deleted)
 

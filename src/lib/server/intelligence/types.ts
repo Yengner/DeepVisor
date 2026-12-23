@@ -1,15 +1,10 @@
 import type { DigestTrendSnapshot, TrackingConfidence } from '@/lib/shared/performance/signals';
 export type { DigestTrendSnapshot, DigestTrendDirection, TrackingConfidence } from '@/lib/shared/performance/signals';
-import type { Database } from '@/lib/shared/types/supabase';
 import type {
   ReportKpi,
   ReportMetricTotals,
   ReportTimeSeriesPoint,
 } from '@/lib/shared/performance/types';
-
-export type BusinessAssessmentRow =
-  Database['ai']['Tables']['business_assessments']['Row'];
-export type AdAccountAssessmentRow = BusinessAssessmentRow;
 
 export type BusinessIntelligencePlanningScope =
   | 'business'
@@ -28,12 +23,6 @@ export type AdAccountAssessmentState =
 export type DigestRiskLevel = 'low' | 'medium' | 'high';
 export type TestingVelocityLabel = 'none' | 'low' | 'healthy';
 
-export type AssessmentTrigger =
-  | 'integration'
-  | 'sync'
-  | 'manual'
-  | 'material_change';
-
 export type AdAccountSignalType =
   | 'dormant_account'
   | 'revive_best_historic_winner'
@@ -42,7 +31,6 @@ export type AdAccountSignalType =
   | 'weak_tracking';
 
 export type AdAccountSignalSeverity = 'info' | 'warning' | 'critical';
-export type AdAccountSignalStatus = 'active' | 'accepted' | 'dismissed' | 'resolved';
 export type TrendFindingType =
   | 'best_time_window'
   | 'delivery_drop_vs_efficiency'
@@ -253,56 +241,6 @@ export interface AdAccountDigest {
   digestHash: string;
 }
 
-export interface AdAccountSignalRecommendedAction {
-  type: RecommendedActionType;
-  label: string;
-  destination: 'campaign_draft' | 'dashboard' | 'reports' | 'settings';
-  href: string | null;
-  draftSource?: 'historic_clone' | 'fresh_relaunch' | 'manual_defaults' | null;
-  queueSuggested: boolean;
-  payload?: Record<string, unknown>;
-}
-
-export interface AdAccountSignalEvidence {
-  coverageStartDate: string | null;
-  coverageEndDate: string | null;
-  daysSinceLastActivity: number | null;
-  trackingConfidence: TrackingConfidence;
-  spendTrend: DigestTrendSnapshot;
-  resultTrend: DigestTrendSnapshot;
-  bestWindow30d: DigestWindowWinner | null;
-  bestWindow90d: DigestWindowWinner | null;
-  testingVelocity: DigestTestingVelocity;
-  creativeFatigueRisk: DigestCreativeFatigueRisk;
-  topCampaignIds: string[];
-  topObjective: string | null;
-  [key: string]: unknown;
-}
-
-export interface AdAccountSignalDraft {
-  businessId: string;
-  platformIntegrationId: string;
-  adAccountId: string;
-  sourceAssessmentId: string | null;
-  sourceDigestHash: string;
-  signalType: AdAccountSignalType;
-  severity: AdAccountSignalSeverity;
-  title: string;
-  reason: string;
-  evidence: AdAccountSignalEvidence;
-  recommendedAction: AdAccountSignalRecommendedAction;
-}
-
-export interface AdAccountSignal extends AdAccountSignalDraft {
-  id: string;
-  status: AdAccountSignalStatus;
-  firstDetectedAt: string;
-  lastDetectedAt: string;
-  resolvedAt: string | null;
-  createdAt: string;
-  updatedAt: string;
-}
-
 export interface AdAccountSignalView {
   id: string;
   signalType: AdAccountSignalType;
@@ -433,24 +371,6 @@ export interface ReportSubscriptionSetting {
   nextRunAt: string | null;
   createdAt: string | null;
   updatedAt: string | null;
-}
-
-export interface TrendFindingNotificationSummary {
-  findingId: string;
-  notificationCount: number;
-  emailQueuedCount: number;
-}
-
-export interface MetaTrendIntelligenceArtifacts {
-  findings: TrendFinding[];
-  notificationSummary: TrendFindingNotificationSummary[];
-  patternCount: number;
-  refreshMode: 'recomputed' | 'stored';
-}
-
-export interface MetaAccountIntelligenceArtifacts {
-  assessment: AdAccountAssessment;
-  signals: AdAccountSignal[];
 }
 
 export interface AdAccountAssessmentSummary {

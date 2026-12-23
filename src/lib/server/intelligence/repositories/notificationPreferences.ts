@@ -118,29 +118,3 @@ export async function upsertNotificationPreference(
 
   return mapRow(data as NotificationPreferenceRow);
 }
-
-export async function listNotificationPreferencesForBusiness(
-  supabase: IntelligenceClient,
-  input: {
-    businessId: string;
-    defaultTimeZone?: string | null;
-    userIds?: string[];
-  }
-): Promise<NotificationPreference[]> {
-  let query = (supabase as any)
-    .from('notification_preferences')
-    .select('*')
-    .eq('business_id', input.businessId);
-
-  if (input.userIds && input.userIds.length > 0) {
-    query = query.in('user_id', input.userIds);
-  }
-
-  const { data, error } = await query;
-
-  if (error) {
-    throw error;
-  }
-
-  return ((data ?? []) as NotificationPreferenceRow[]).map(mapRow);
-}

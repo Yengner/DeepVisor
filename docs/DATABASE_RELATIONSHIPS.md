@@ -213,8 +213,6 @@ A presentation's issue,
 lifecycle and daily evidence is an immutable **derived payload**, not a direct FK to
 each source row. Review/seen-source cursors are per user/account, distinct from issue
 resolution; notifications are a separate business/user-owned delivery store.
-[Assessments](../src/lib/server/intelligence/repositories/assessments.ts),
-[signals](../src/lib/server/intelligence/signals/service.ts),
 [Insights & Events](../src/lib/server/insights/README.md),
 [event migration](../supabase/migrations/20261109161829_insights_events.sql).
 Missing lifecycle capture does not imply no transition or a healthy account.

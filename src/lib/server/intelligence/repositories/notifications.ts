@@ -23,30 +23,7 @@ type NotificationRow = {
   updated_at: string;
 };
 
-type DeliveryLogRow = {
-  id: string;
-  business_id: string;
-  user_id: string;
-  channel: string;
-  source_type: string;
-  source_id: string | null;
-  dedupe_key: string;
-  status: string;
-  payload_json: unknown;
-  sent_at: string | null;
-  created_at: string;
-  updated_at: string;
-};
-
 type NotificationSurface = 'bell' | 'dashboard_banner' | 'both';
-
-function isDuplicateKeyError(error: unknown): boolean {
-  if (!error || typeof error !== 'object' || !('code' in error)) {
-    return false;
-  }
-
-  return (error as { code?: unknown }).code === '23505';
-}
 
 function resolveNotificationSurface(row: Pick<NotificationRow, 'payload_json'>): NotificationSurface {
   if (!row.payload_json || typeof row.payload_json !== 'object' || Array.isArray(row.payload_json)) {
@@ -149,84 +126,6 @@ export async function listUnreadNotificationIds(
     .map((row) => row.id);
 }
 
-export async function upsertNotification(
-  supabase: IntelligenceClient,
-  input: {
-    businessId: string;
-    userId: string;
-    sourceType: string;
-    sourceId: string | null;
-    dedupeKey: string;
-    severity: 'info' | 'warning' | 'critical';
-    type: string;
-    title: string;
-    message: string;
-    link: string | null;
-    surface?: NotificationSurface;
-    payload?: Record<string, unknown>;
-  }
-): Promise<NotificationFeedItem> {
-  const timestamp = new Date().toISOString();
-  const surface = input.surface ?? 'bell';
-  const baseRow = {
-    business_id: input.businessId,
-    user_id: input.userId,
-    source_type: input.sourceType,
-    source_id: input.sourceId,
-    dedupe_key: input.dedupeKey,
-    severity: input.severity,
-    type: input.type,
-    title: input.title,
-    message: input.message,
-    link: input.link,
-    payload_json: {
-      ...(input.payload ?? {}),
-      surface,
-    },
-    updated_at: timestamp,
-  };
-
-  async function updateExistingNotification(): Promise<NotificationFeedItem | null> {
-    const { data, error } = await (supabase as any)
-      .from('notifications')
-      .update(baseRow)
-      .eq('user_id', input.userId)
-      .eq('dedupe_key', input.dedupeKey)
-      .select('*')
-      .maybeSingle();
-
-    if (error) {
-      throw error;
-    }
-
-    return data ? mapNotificationRow(data as NotificationRow) : null;
-  }
-
-  const updatedNotification = await updateExistingNotification();
-  if (updatedNotification) {
-    return updatedNotification;
-  }
-
-  const { data, error } = await (supabase as any)
-    .from('notifications')
-    .insert(baseRow)
-    .select('*')
-    .single();
-
-  if (error) {
-    if (isDuplicateKeyError(error)) {
-      const retriedNotification = await updateExistingNotification();
-      if (retriedNotification) {
-        return retriedNotification;
-      }
-    }
-
-    throw error;
-  }
-
-  return mapNotificationRow(data as NotificationRow);
-}
-
 export async function markNotificationRead(
   supabase: IntelligenceClient,
   input: {
@@ -254,48 +153,4 @@ export async function markNotificationRead(
   }
 
   return data ? mapNotificationRow(data as NotificationRow) : null;
-}
-
-export async function createOrUpdateDeliveryLog(
-  supabase: IntelligenceClient,
-  input: {
-    businessId: string;
-    userId: string;
-    channel: 'in_app' | 'email';
-    sourceType: string;
-    sourceId: string | null;
-    dedupeKey: string;
-    status: 'queued' | 'sent' | 'skipped' | 'failed';
-    payload?: Record<string, unknown>;
-    sentAt?: string | null;
-  }
-): Promise<DeliveryLogRow> {
-  const timestamp = new Date().toISOString();
-  const { data, error } = await (supabase as any)
-    .from('notification_delivery_log')
-    .upsert(
-      {
-        business_id: input.businessId,
-        user_id: input.userId,
-        channel: input.channel,
-        source_type: input.sourceType,
-        source_id: input.sourceId,
-        dedupe_key: input.dedupeKey,
-        status: input.status,
-        payload_json: input.payload ?? {},
-        sent_at: input.sentAt ?? null,
-        updated_at: timestamp,
-      },
-      {
-        onConflict: 'user_id,channel,dedupe_key',
-      }
-    )
-    .select('*')
-    .single();
-
-  if (error) {
-    throw error;
-  }
-
-  return data as DeliveryLogRow;
 }
