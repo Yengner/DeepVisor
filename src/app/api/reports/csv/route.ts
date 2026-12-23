@@ -3,8 +3,7 @@ import { createSupabaseClient } from '@/lib/server/supabase/server';
 import { reportExportError, buildReportPayload } from '@/modules/reports/server';
 import { getOrCreateOrganizationBusinessContext } from '@/lib/server/actions/business/context';
 import { buildDemoReportPayload } from '@/modules/reports/server';
-import { resolveReportRequest } from '@/lib/server/reports/request';
-import { renderReportCsv } from '@/lib/server/reports/csv';
+import { resolveReportRequest, renderReportCsv } from '@/modules/reports/server';
 
 function toFileName(value: string): string {
   return value

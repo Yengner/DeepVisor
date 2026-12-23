@@ -2,12 +2,12 @@ import 'server-only';
 import { createAdminClient } from '@/lib/server/supabase/admin';
 import { resolveCurrentSelection } from '@/lib/server/actions/app/selection';
 import { listSharedWork } from '@/lib/server/creatives/store';
-import { buildReportPayload } from '@/modules/reports/data/buildReportPayload';
-import { buildDemoReportPayload } from '@/modules/reports/shared/demo';
-import { resolveReportRequest } from '@/lib/server/reports/request';
+import { buildReportPayload } from '../../data/buildReportPayload';
+import { buildDemoReportPayload } from '../../shared/demo';
+import { resolveReportRequest } from '../request';
 import { accountToday } from '@/lib/shared/time/days';
-import { parseRecapPeriod, previousPeriod, type RecapKind } from '@/modules/reports/shared/recap';
-import { toRecapView, type RecapView, type RecapWork } from '@/modules/reports/shared/recapModel';
+import { parseRecapPeriod, previousPeriod, type RecapKind } from '../../shared/recap';
+import { toRecapView, type RecapView, type RecapWork } from '../../shared/recapModel';
 
 const DEMO_WORK = (from: string): RecapWork[] => [
   { day: from, who: 'Ana', photoUrl: null, summary: 'Filmed 4 reels at the shop', linkUrl: null },

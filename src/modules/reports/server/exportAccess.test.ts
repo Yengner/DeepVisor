@@ -1,15 +1,15 @@
 import { describe, expect, it, vi } from 'vitest';
 import { NextRequest } from 'next/server';
-import { ReportScopeError } from '@/modules/reports/data/access';
+import { ReportScopeError } from '../data/access';
 
 vi.mock('server-only', () => ({}));
 const mocks = vi.hoisted(() => ({ auth: vi.fn(), context: vi.fn(), payload: vi.fn() }));
 vi.mock('@/lib/server/supabase/server', () => ({ createSupabaseClient: async () => ({ auth: { getUser: mocks.auth } }) }));
 vi.mock('@/lib/server/actions/business/context', () => ({ getOrCreateOrganizationBusinessContext: mocks.context }));
 vi.mock('./request', () => ({ resolveReportRequest: async () => ({}) }));
-vi.mock('@/modules/reports/shared/demo', () => ({ buildDemoReportPayload: mocks.payload }));
+vi.mock('../shared/demo', () => ({ buildDemoReportPayload: mocks.payload }));
 vi.mock('./csv', () => ({ renderReportCsv: () => 'csv' }));
-vi.mock('@/modules/reports/data/buildReportPayload', () => ({ buildReportPayload: mocks.payload }));
+vi.mock('../data/buildReportPayload', () => ({ buildReportPayload: mocks.payload }));
 vi.mock('./pdf/renderReportPdf', () => ({ renderReportPdfBuffer: mocks.payload }));
 import { GET as csv } from '@/app/api/reports/csv/route';
 import { GET as pdf } from '@/app/api/reports/pdf/route';

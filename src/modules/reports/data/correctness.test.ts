@@ -6,11 +6,11 @@ vi.mock('@/lib/server/supabase/server', () => ({ createSupabaseClient: vi.fn() }
 import { createSupabaseClient } from '@/lib/server/supabase/server';
 import { buildReportPayload, getReportFilterOptions } from './buildReportPayload';
 import { loadReportSurfaces } from './surfaces';
-import { parseReportQueryInput } from '@/lib/server/reports/query';
+import { parseReportQueryInput } from '../server/query';
 
 import { buildReportPdfPayload } from './buildReportPdfPayload';
 import { reportMetricValue } from '@/lib/shared/performance/reportMetrics';
-import { reportWorkspaceCsvRows } from '@/lib/server/reports/csv';
+import { reportWorkspaceCsvRows } from '../server/csv';
 
 const transport = vi.fn<typeof fetch>();
 const client = createClient<Database>('https://isolated.example.test', 'test', {

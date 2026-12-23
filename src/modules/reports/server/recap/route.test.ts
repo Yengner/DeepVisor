@@ -2,8 +2,8 @@ import { beforeEach, expect, it, vi } from 'vitest';
 import { NextRequest } from 'next/server';
 vi.mock('server-only', () => ({}));
 const getUser = vi.hoisted(() => vi.fn());
-vi.mock('../../supabase/server', () => ({ createSupabaseClient: async () => ({ auth: { getUser } }) }));
-vi.mock('../../actions/business/context', () => ({ getOrCreateOrganizationBusinessContext: vi.fn(async () => ({ businessId: 'b1', organizationName: 'Salon Ana' })) }));
+vi.mock('@/lib/server/supabase/server', () => ({ createSupabaseClient: async () => ({ auth: { getUser } }) }));
+vi.mock('@/lib/server/actions/business/context', () => ({ getOrCreateOrganizationBusinessContext: vi.fn(async () => ({ businessId: 'b1', organizationName: 'Salon Ana' })) }));
 vi.mock('./load', () => ({ loadRecap: vi.fn() }));
 vi.mock('next-intl/server', async () => {
   const en = (await import('../../../../../messages/en.json')).default;
@@ -12,9 +12,9 @@ vi.mock('next-intl/server', async () => {
 });
 import { loadRecap } from './load';
 import { GET } from '@/app/api/reports/recap/route';
-import { buildReportFixture } from '@/modules/reports/shared/fixtures';
-import { parseRecapPeriod } from '@/modules/reports/shared/recap';
-import { toRecapView } from '@/modules/reports/shared/recapModel';
+import { buildReportFixture } from '../../shared/fixtures';
+import { parseRecapPeriod } from '../../shared/recap';
+import { toRecapView } from '../../shared/recapModel';
 
 const today = '2026-10-19';
 const request = (qs = '') => new NextRequest(`http://localhost/api/reports/recap${qs}`);

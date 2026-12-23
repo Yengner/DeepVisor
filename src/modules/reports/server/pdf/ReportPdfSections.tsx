@@ -1,7 +1,7 @@
 import React from 'react';
 import { Page, StyleSheet, Text, View } from '@react-pdf/renderer';
-import type { ReportMetricKey, ReportPayload } from '@/modules/reports/shared/types';
-import { EXPORT_METRICS, type ReportExportRecord } from '@/modules/reports/shared/exportRecords';
+import type { ReportMetricKey, ReportPayload } from '../../shared/types';
+import { EXPORT_METRICS, type ReportExportRecord } from '../../shared/exportRecords';
 import { moneyMetrics } from '@/lib/shared/performance/breakdowns';
 export const pdfStyles = StyleSheet.create({
   page: { paddingTop: 90, paddingHorizontal: 30, paddingBottom: 44, fontSize: 8, color: '#102c46', fontFamily: 'Helvetica' },

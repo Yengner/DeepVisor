@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { buildReportFixture } from './fixtures';
 import { buildReportExportRecords } from './exportRecords';
 import { reportExportUrl } from './exportLinks';
-import { escapeReportCsv, REPORT_CSV_HEADERS, renderReportCsv, reportWorkspaceCsvRows } from '@/lib/server/reports/csv';
-import { exportValueLabel } from '@/lib/server/reports/pdf/ReportPdfSections';
+import { escapeReportCsv, REPORT_CSV_HEADERS, renderReportCsv, reportWorkspaceCsvRows } from '../server/csv';
+import { exportValueLabel } from '../server/pdf/ReportPdfSections';
 describe('complete workspace exports', () => {
   it('uses resolved query scope without carrying stale URL filters or presets', () => {
     const q = { ...buildReportFixture().query, platformIntegrationId: 'platform', campaignIds: ['campaign'], adsetIds: ['set'], adIds: ['ad'], scope: 'ad' as const };

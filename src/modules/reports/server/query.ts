@@ -4,7 +4,7 @@ import type {
   ReportGroupBy,
   ReportQueryInput,
   ReportScope,
-} from '@/modules/reports/shared/types';
+} from '../shared/types';
 
 function toArray(value: string | string[] | undefined): string[] {
   if (!value) {

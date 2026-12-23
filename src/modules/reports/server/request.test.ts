@@ -1,9 +1,9 @@
 import { describe, expect, it, vi } from 'vitest';
 vi.mock('server-only', () => ({}));
-vi.mock('../actions/app/selection', () => ({ resolveCurrentSelection: vi.fn() }));
-import { resolveCurrentSelection } from '../actions/app/selection';
+vi.mock('@/lib/server/actions/app/selection', () => ({ resolveCurrentSelection: vi.fn() }));
+import { resolveCurrentSelection } from '@/lib/server/actions/app/selection';
 import { resolveReportRequest } from './request';
-import { buildDemoReportPayload } from '@/modules/reports/shared/demo';
+import { buildDemoReportPayload } from '../shared/demo';
 import { parseReportQueryInput } from './query';
 
 describe('report request and demo boundary', () => {

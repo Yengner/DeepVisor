@@ -4,7 +4,7 @@ import { resolveReportDates } from './dates';
 import { snapshotCoverage, dailyCoverage, coverageLabel } from './coverage';
 import { aggregateReportMetrics, reportMetricValue, reportMetricDelta, metricDirection, sourceUnavailable, formatReportMetric } from '@/lib/shared/performance/reportMetrics';
 
-import { parseReportQueryInput } from '@/lib/server/reports/query';
+import { parseReportQueryInput } from '../server/query';
 
 const now = new Date('2026-03-09T02:00:00Z');
 const raw = { spend: 20, impressions: 1000, clicks: 10, inline_link_clicks: 8, leads: 2, messages: 1, calls: 1, currency_code: 'USD' };

@@ -12,7 +12,7 @@ vi.mock('./dashboard/cache', () => ({ getCachedAdAccountShellData: vi.fn(), getC
 import { createSupabaseClient } from './supabase/server';
 import { createAdminClient } from './supabase/admin';
 import { buildReportPayload } from '@/modules/reports/data/buildReportPayload';
-import { parseReportQueryInput } from './reports/query';
+import { parseReportQueryInput } from '@/modules/reports/server/query';
 import { loadOverviewDaily, loadOverviewEntities } from './dashboard/overview/load';
 import { reportMetricValue } from '@/lib/shared/performance/reportMetrics';
 
