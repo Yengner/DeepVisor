@@ -27,6 +27,8 @@
 #   NEXT_PUBLIC_SUPABASE_ANON_KEY=ci-placeholder-anon-key
 #   NEXT_TELEMETRY_DISABLED=1
 #
+# Each section ends with a machine-readable line, e.g. "==> end lint status=0 duration=14s".
+#
 # Works with the bash 3.2 that ships on macOS and with bash on ubuntu-latest.
 
 set -euo pipefail
@@ -97,21 +99,40 @@ run_build() {
     npm run build
 }
 
-run_section() {
+section_fn() {
   case "$1" in
-    install)      header "install";      run_install ;;
-    lint)         header "lint";         run_lint ;;
-    typecheck)    header "typecheck";    run_typecheck ;;
-    architecture) header "architecture"; run_architecture ;;
-    arch-tests)   header "arch-tests";   run_arch_tests ;;
-    migrations)   header "migrations";   run_migrations ;;
-    test)         header "test";         run_test ;;
-    build)        header "build";        run_build ;;
-    *)
-      echo "Unknown section: $1 (sections: $ALL_SECTIONS install)" >&2
-      exit 2
-      ;;
+    install)      echo run_install ;;
+    lint)         echo run_lint ;;
+    typecheck)    echo run_typecheck ;;
+    architecture) echo run_architecture ;;
+    arch-tests)   echo run_arch_tests ;;
+    migrations)   echo run_migrations ;;
+    test)         echo run_test ;;
+    build)        echo run_build ;;
+    *)            return 1 ;;
   esac
+}
+
+# Prints "==> <name>" before and "==> end <name> status=<code> duration=<s>s" after each
+# section, then stops at the first failure with that section's exit code.
+run_section() {
+  local fn start status
+  if ! fn="$(section_fn "$1")"; then
+    echo "Unknown section: $1 (sections: $ALL_SECTIONS install)" >&2
+    exit 2
+  fi
+  header "$1"
+  start=$SECONDS
+  # Re-enable `set -e` inside the subshell (outside any `||`/`if`, where bash would ignore it) so a
+  # multi-command section stops at its first failing command.
+  set +e
+  ( set -e; "$fn" )
+  status=$?
+  set -e
+  printf '==> end %s status=%d duration=%ds\n' "$1" "$status" "$((SECONDS - start))"
+  if [ "$status" -ne 0 ]; then
+    exit "$status"
+  fi
 }
 
 if [ "${1:-}" = "--list" ]; then
